@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Converts simple Markdown into the Lexical JSON that Payload's rich text field stores.
-// Supports: ## / ### headings, paragraphs, "- " and "1. " lists, **bold**, *italic*, [text](url), > quotes.
+// Supports: "::video <id>" / "::image <id>" (CMS uploads), ## / ### headings, paragraphs, "- " and "1. " lists, **bold**, *italic*, [text](url), > quotes.
 // Usage: node md2lexical.mjs article.md content.json   (or without the second argument: prints the JSON)
 import fs from "node:fs";
+import crypto from "node:crypto";
 import { SITE_URL } from "./siteconf.mjs";
 
 const OWN_HOST = SITE_URL ? new URL(SITE_URL).hostname.replace(/^www\./, "") : "";
@@ -51,6 +52,21 @@ for (const raw of md.split("\n")) {
   const line = raw.trim();
   if (!line) {
     flushList();
+    continue;
+  }
+  // "::video <id>" / "::image <id>": a video from Videos or a photo from Media, by its CMS id
+  const embed = line.match(/^::(video|image)\s+([a-f0-9]{24})$/);
+  if (embed) {
+    flushList();
+    children.push({
+      type: "upload",
+      version: 3,
+      format: "",
+      id: crypto.randomBytes(12).toString("hex"),
+      fields: null,
+      relationTo: embed[1] === "video" ? "videos" : "media",
+      value: embed[2],
+    });
     continue;
   }
   const heading = line.match(/^(#{2,4})\s+(.*)$/);
