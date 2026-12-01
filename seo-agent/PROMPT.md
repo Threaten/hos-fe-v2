@@ -101,7 +101,8 @@ Run `node <tools>/i18n.mjs` (from the frontend folder). It lists `missing`: Engl
   before other code work.
 - `menuText`: the menu as text ("## Section" lines, then "Name | short description | price"). Transcribe it
   faithfully from the branch's menu file: download it with `curl -s -o <state>/menu-<branch>.pdf <url>` and
-  Read it. Copy names and prices exactly; never add dishes, descriptions or prices that are not in the menu.
+  Read it. Copy names and prices exactly; never add dishes, descriptions or prices that are not in the menu. A dish marked with a heart on the menu (most loved) gets " ♥" after its name, e.g.
+  "Kobe Steak ♥ | Bò Kobe (200g) áp chảo, rau củ & khoai tây nghiền | 315.000"; write prices in full (165.000, not 165).
   Re-check it when the menu file changes (its id or updatedAt in the tenant changes).
 - Factual text fixes in visible copy only when clearly wrong (e.g. the Red Space introduction and About
   headline say "Red Bistro"): keep the brand's short, warm, handmade voice (see the frontend `PRODUCT.md`).
