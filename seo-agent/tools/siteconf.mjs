@@ -35,14 +35,30 @@ export function stateFile(name, defaultName) {
   return file;
 }
 
-/** Target keywords from state/keywords.txt ("#" lines are comments) */
-export function keywords() {
+/** state/keywords.txt as [{ keyword, target }]: "keyword | /target-page" lines, "#" starts a comment, target optional */
+export function keywordTargets() {
   try {
     return fs.readFileSync(stateFile("keywords.txt", "keywords.default.txt"), "utf8")
-      .split("\n").map((l) => l.replace(/#.*/, "").trim()).filter(Boolean);
+      .split("\n")
+      .map((l) => l.replace(/#.*/, "").trim())
+      .filter(Boolean)
+      .map((l) => {
+        const [keyword, target] = l.split("|").map((x) => x.trim());
+        return { keyword, target: target || null };
+      });
   } catch {
     return [];
   }
+}
+
+/** Target keywords from state/keywords.txt */
+export function keywords() {
+  return keywordTargets().map((k) => k.keyword);
+}
+
+/** A keyword without its place name ("hoc bartender tphcm" → "hoc bartender"), folded */
+export function core(keyword) {
+  return fold(keyword).replace(LOCATION, "").replace(/\b(o|tai)\s*$/, "").replace(/\s+/g, " ").trim();
 }
 
 /** Lower case, no Vietnamese accents, one spelling for Ho Chi Minh City: for matching keywords in page text */
@@ -54,7 +70,7 @@ export function fold(text) {
     .replace(/\b(?:district|dist\.?|q\.)\s*(\d{1,2})\b/g, "quan $1")
     .replace(/\s+/g, " ");
 }
-const LOCATION = /\b(tphcm|ha noi|hanoi|da nang|quan \d+|q\d+)\b/g;
+const LOCATION = /\b(tphcm|ha noi|hanoi|da nang|quan \d+|q\d+|phu nhuan|go vap|binh thanh|tan binh)\b/g;
 
 /**
  * How often each target keyword appears in a text: accent variants count as one keyword;

@@ -30,6 +30,21 @@ on page 10. So:
   say them, once or twice, never as a list of keywords. Group close searches on the same page; don't make a
   page per keyword.
 
+Owner goal 2026-12-02: page 1, as fast as possible, for everything about eating out in District 3 and HCMC:
+dinner (ăn tối), dates (hẹn hò, date night), romantic evenings (lãng mạn), parties and celebrations (tiệc, sinh nhật,
+kỷ niệm), dining, and the plain "nhà hàng / quán ăn / chỗ ăn" searches, with every way people name the place: quận 3,
+quan 3, q3, district 3, phường Xuân Hòa, Võ Thị Sáu, near Tân Định church, TP.HCM / Sài Gòn. The new lines in
+`keywords.default.txt` carry "| page" targets (host/path for a branch). Group them on the branch home guide (English)
+and `/vi` (Vietnamese) as real sections people would read: an evening for two (candlelight, quiet alley, what to order
+to share), birthdays and group dinners (how to arrange it, what the room suits), eating late (open as long as there are
+guests). Each section says only what is true (facts.md, menu, photos). Google ranks the accented and unaccented forms
+separately: `ranks.mjs` shows the gap; see "Searches typed without accents".
+
+Google Maps matters more than anything on the website for "nhà hàng / quán ăn quận 3": the local pack sits at the top
+of page 1. Red Space's listing still uses the old name "Red Bistro" (4.9 stars, about 960 reviews) and is managed by a
+partner, not the owner: keep suggestions for it (name, hours, website link, categories, menu, photos, posts) in
+owner-todo.md under "For the partner managing Google Maps", once, not every run.
+
 Keyword → page map (one main keyword per page; never make two pages compete for the same keyword):
 | Page | Main keyword |
 | Branch home (English) `/` | "<what the branch is> in District 3, Ho Chi Minh City" (restaurant / bistro / trattoria: only what is true for that branch's menu) |
@@ -145,7 +160,11 @@ wrote it for a friend:
 
 ## Tools
 - `node <tools>/audit.mjs` (whole sitemap, all branches) and `node <tools>/audit.mjs page <url>`.
-- `node <tools>/gsc.mjs queries|pages|inspect <url>` (Search Console, if configured; the property covers all subdomains).
+- `node <tools>/gsc.mjs queries|pages|inspect <url>|coverage|sitemaps|submit-sitemap` (Search Console; the property covers all subdomains).
+- `node <tools>/ranks.mjs` every run: positions per target keyword with trend, the page Google shows (host/path for a
+  branch), WRONG PAGE, OTHER SEARCHES NEAR PAGE 1 and ACCENT GAP; it saves `state/ranks.csv`. `ranks.mjs history <keyword>`.
+- `node <tools>/fixinline.mjs check` after CMS text edits: Markdown shown as plain text on a page is a bug
+  (`fixinline.mjs fix tenants <id> <state>/fix.json`, then PATCH it).
 - `node <tools>/competitors.mjs fetch|report|page <url>` (weekly competitor research).
 - WebSearch is US-based and does not show Google Vietnam rankings; never report rankings from it.
 
@@ -155,7 +174,8 @@ wrote it for a friend:
 
 ## Every run
 1. Read `state/journal.md`, `state/facts.md`, `state/keywords.txt`, `state/owner-todo.md`, and `state/ALERT.md` if it exists (an unresolved failed deploy means: no code deploys this run).
-2. Measure: `gsc.mjs queries`, then `audit.mjs`. Note positions and impressions per branch.
+2. Measure: `ranks.mjs`, then `audit.mjs`. Work in this order: CLOSE (11-30), WRONG PAGE, ACCENT GAP, then NO
+   IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
 3. Pick the 1–3 highest-impact tasks not done recently. Rough priority:
    a. Broken things: non-200 pages, a branch missing from the sitemap, wrong canonical, noindex by mistake, pages not indexed (`gsc.mjs inspect`).
    b. Local SEO data: the Restaurant structured data must match the CMS (name, address, phone, hours, geo, menu URL, reservation URL). Fix code if it doesn't.
@@ -166,6 +186,26 @@ wrote it for a friend:
    f. Small technical improvements: structured data, metadata, sitemap, canonical/hreflang, headings, internal links between the group site and branches, performance.
 4. Do them, verify on the live site (`audit.mjs page <url>`; the site refreshes CMS content within about a minute).
 5. Append a short factual entry to `state/journal.md` (date, measurements, changes with URLs/ids/commits, next steps). Add things only the owner can do to `state/owner-todo.md` (deduplicated): Google Business Profile per branch with photos, hours and the website link; asking guests for Google reviews; listings on Foody, Google Maps, TripAdvisor; the same name, address and phone everywhere.
+
+## Getting better on your own (owner goal 2026-12-02: keep improving until the targets are on page 1)
+You are expected to learn from your own results, not to repeat the same moves. Two files in the state folder are yours:
+- `state/experiments.md`: every change meant to move a ranking gets one line when you make it:
+  `- <date> | <page> | <keywords> | <what changed> | <what you expect> | open`.
+- `state/playbook.md` (run.sh puts it into your prompt every night): what works for these sites, with evidence. Under
+  80 lines, three parts: "Works here" (tactic, keywords, positions before → after, dates), "Did not work", and
+  "Current priorities" (the 3–5 keyword clusters you are pushing now and the next move for each).
+Every Monday (or the first run after 7 days without one), before other work: review every open experiment older than
+10 days (`ranks.mjs history <keyword>`, `gsc.mjs pages`), mark it `worked`, `no effect` or `worse` with the numbers;
+update the playbook; repeat what worked on the next keywords it fits; undo what made a page worse; one journal line
+"weekly review: N experiments closed, playbook updated". The playbook never overrides the hard rules or the owner's
+decisions. If a rule or a missing tool or CMS field is holding the sites back, write the idea with evidence to
+`state/owner-todo.md` under "Agent proposals" (the owner decides).
+
+## Searches typed without accents
+People type "nha hang quan 3", "quan an q3", "an toi hen ho" as often as the accented forms, and Google ranks them
+apart. Make one page the clear answer for both forms (same target, internal links to it), write titles and
+descriptions that earn the click (the phrase at the start, a concrete fact: open from 4pm, Võ Thị Sáu, prices), and
+never write unaccented Vietnamese in visible text: visible text is always correct Vietnamese.
 
 ## Learning from competitors (weekly)
 Competitors are listed in `state/competitors.txt`. About once a month, use WebSearch for the main keywords

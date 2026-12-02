@@ -33,8 +33,12 @@ if (cmd === "mark" && code) {
   else console.log(`${fresh.length} new of ${posts.length} posts.\n`);
   for (const p of fresh) {
     console.log(`## ${p.date} ${p.code} (${p.type}) ${p.url}`);
+    console.log(`posted on Instagram: ${p.takenAt ?? p.date} (use as the article's publishedAt)`);
     if (p.video) console.log(`video: ${path.join(DIR, p.video)}`);
-    if (p.image) console.log(`image: ${path.join(DIR, p.image)}`);
+    const photos = p.images?.length ? p.images : p.image ? [p.image] : [];
+    for (const v of p.videos ?? []) if (v !== p.video) console.log(`video: ${path.join(DIR, v)}`);
+    if (p.type === "video" && p.image) console.log(`cover: ${path.join(DIR, p.image)}`);
+    else for (const f of photos) console.log(`photo: ${path.join(DIR, f)}`);
     console.log(`${p.caption}\n`);
   }
 }

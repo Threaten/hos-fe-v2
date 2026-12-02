@@ -18,9 +18,15 @@ case "$collection" in videos) field=title ;; media) field=alt ;; *) echo "Only v
 real="$(readlink -f "$file")"
 [[ -f "$real" && "$real" == "$(readlink -f "$HOME_DIR/state")"/* ]] || { echo "File must be inside $HOME_DIR/state" >&2; exit 2; }
 [ -n "${PAYLOAD_API_KEY:-}" ] || { echo "PAYLOAD_API_KEY is not set; uploads are disabled." >&2; exit 3; }
+# curl sends unknown extensions as application/octet-stream, which the CMS rejects (400): name the type.
+case "${real,,}" in
+  *.mp4) mime=video/mp4 ;; *.webm) mime=video/webm ;; *.mov) mime=video/quicktime ;;
+  *.jpg | *.jpeg) mime=image/jpeg ;; *.png) mime=image/png ;; *.webp) mime=image/webp ;; *.gif) mime=image/gif ;;
+  *) echo "Unknown file type: $real" >&2; exit 2 ;;
+esac
 payload="$(node -e 'process.stdout.write(JSON.stringify({[process.argv[1]]: process.argv[2]}))' "$field" "$label")"
 curl -sS --fail-with-body -X POST \
   -H "Authorization: ${PAYLOAD_AUTH_COLLECTION:-users} API-Key $PAYLOAD_API_KEY" \
-  -F "file=@$real" --form-string "_payload=$payload" \
+  -F "file=@$real;type=$mime" --form-string "_payload=$payload" \
   "${PAYLOAD_URL%/}/api/$collection"
 echo

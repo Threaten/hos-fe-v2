@@ -3,7 +3,7 @@
 // Usage: node audit.mjs [https://site]          whole site (default: SITE in site.conf)
 //        node audit.mjs page https://site/x     one page in detail
 // Keyword counts use state/keywords.txt.
-import { SITE_URL, keywords, keywordCounts } from "./siteconf.mjs";
+import { SITE_URL, keywordCounts, keywordTargets, keywords } from "./siteconf.mjs";
 const KEYWORDS = keywords();
 
 const decode = (s) =>
@@ -37,6 +37,7 @@ async function inspect(url) {
     h2: [...clean.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => strip(m[1])),
     words: body.split(" ").filter(Boolean).length,
     keywords: keywordCounts(body, KEYWORDS),
+    body,
     imagesMissingAlt: imgs.filter((i) => !/\balt="[^"]+"/.test(i)).length,
     images: imgs.length,
     internalLinks: [...main.matchAll(/href="(\/[^"#]*)"/g)].length,
@@ -46,7 +47,8 @@ async function inspect(url) {
 
 const [mode, arg] = process.argv.slice(2);
 if (mode === "page") {
-  console.log(JSON.stringify(await inspect(arg), null, 2));
+  const { body, ...rest } = await inspect(arg);
+  console.log(JSON.stringify(rest, null, 2));
 } else {
   const site = (mode ?? SITE_URL).replace(/\/$/, "");
   const xml = await (await fetch(`${site}/sitemap.xml`)).text();
@@ -55,7 +57,10 @@ if (mode === "page") {
   for (const url of urls) {
     try {
       const r = await inspect(url);
-      const kw = Object.entries(r.keywords).filter(([, n]) => n && n !== "0 (without place: 0)").map(([k, n]) => `${k}: ${n}`).join(" | ");
+      // Whole-site mode: only the keywords this page is the target for (state/keywords.txt "keyword | /path").
+      const path = new URL(url).pathname.replace(/\/$/, "") || "/";
+      const own = keywordTargets().filter((k) => k.target === path).map((k) => k.keyword);
+      const kw = own.length ? Object.entries(keywordCounts(r.body, own)).map(([k, n]) => `${k}: ${n}`).join(" | ") : "";
       const flags = [
         r.status !== 200 && `STATUS ${r.status}`,
         r.noindex && "NOINDEX",
@@ -69,7 +74,7 @@ if (mode === "page") {
       console.log(`  T: ${r.title}`);
       console.log(`  D: ${r.description}`);
       console.log(`  H1: ${r.h1.join(" | ")}`);
-      console.log(`  kw: ${kw || "-"}   schema: ${r.schema.join(",") || "-"}`);
+      console.log(`  target kw: ${kw || "-"}   schema: ${r.schema.join(",") || "-"}`);
       if (flags.length) console.log(`  !! ${flags.join(", ")}`);
     } catch (error) {
       console.log(`${url}  ERROR ${error.message}`);

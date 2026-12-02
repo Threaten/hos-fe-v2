@@ -87,3 +87,92 @@ group dinner district 3 saigon
 birthday dinner saigon
 vegetarian options district 3 saigon
 casual dinner saigon
+
+# Added 2026-12-02 (owner): everything about eating out, dinner, dates, parties and celebrations, romantic evenings,
+# with District 3 / Quận 3 / Q3 / Xuân Hòa / TP.HCM. Each pair (with and without accents) is one search for Google's sake
+# but Google ranks them apart: both are listed. "| page" names the page that should answer it (Red Space is the open branch).
+# Romantic/date/party claims must stay true: candlelit dining room, groups and birthdays on request (facts.md, guide).
+ăn tối quận 3 | red-space.houseofsenses.vn/vi
+an toi quan 3 | red-space.houseofsenses.vn/vi
+chỗ ăn tối quận 3 | red-space.houseofsenses.vn/vi
+cho an toi quan 3 | red-space.houseofsenses.vn/vi
+quán ăn tối lãng mạn quận 3 | red-space.houseofsenses.vn/vi
+quan an toi lang man quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng lãng mạn quận 3 | red-space.houseofsenses.vn/vi
+nha hang lang man quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng lãng mạn sài gòn | red-space.houseofsenses.vn/vi
+nha hang lang man sai gon | red-space.houseofsenses.vn/vi
+nhà hàng hẹn hò quận 3 | red-space.houseofsenses.vn/vi
+nha hang hen ho quan 3 | red-space.houseofsenses.vn/vi
+quán hẹn hò quận 3 | red-space.houseofsenses.vn/vi
+quan hen ho quan 3 | red-space.houseofsenses.vn/vi
+chỗ hẹn hò quận 3 | red-space.houseofsenses.vn/vi
+cho hen ho quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng hẹn hò tphcm | red-space.houseofsenses.vn/vi
+nha hang hen ho tphcm | red-space.houseofsenses.vn/vi
+ăn tối hẹn hò sài gòn | red-space.houseofsenses.vn/vi
+an toi hen ho sai gon | red-space.houseofsenses.vn/vi
+nhà hàng kỷ niệm ngày cưới quận 3 | red-space.houseofsenses.vn/vi
+nha hang ky niem ngay cuoi quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng tổ chức tiệc quận 3 | red-space.houseofsenses.vn/vi
+nha hang to chuc tiec quan 3 | red-space.houseofsenses.vn/vi
+tiệc sinh nhật quận 3 | red-space.houseofsenses.vn/vi
+tiec sinh nhat quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng tiệc sinh nhật tphcm | red-space.houseofsenses.vn/vi
+nha hang tiec sinh nhat tphcm | red-space.houseofsenses.vn/vi
+tiệc nhóm quận 3 | red-space.houseofsenses.vn/vi
+tiec nhom quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng tiệc công ty quận 3 | red-space.houseofsenses.vn/vi
+nha hang tiec cong ty quan 3 | red-space.houseofsenses.vn/vi
+quán ăn q3 | red-space.houseofsenses.vn/vi
+quan an q3 | red-space.houseofsenses.vn/vi
+nhà hàng q3 | red-space.houseofsenses.vn/vi
+nha hang q3 | red-space.houseofsenses.vn/vi
+quán ăn ngon q3 | red-space.houseofsenses.vn/vi
+quan an ngon q3 | red-space.houseofsenses.vn/vi
+ăn tối q3 | red-space.houseofsenses.vn/vi
+an toi q3 | red-space.houseofsenses.vn/vi
+quán ăn phường xuân hòa | red-space.houseofsenses.vn/vi
+quan an phuong xuan hoa | red-space.houseofsenses.vn/vi
+nhà hàng phường xuân hòa tphcm | red-space.houseofsenses.vn/vi
+nha hang phuong xuan hoa tphcm | red-space.houseofsenses.vn/vi
+ăn gì ở quận 3 | red-space.houseofsenses.vn/vi
+an gi o quan 3 | red-space.houseofsenses.vn/vi
+quán ăn gần nhà thờ tân định | red-space.houseofsenses.vn/vi
+quan an gan nha tho tan dinh | red-space.houseofsenses.vn/vi
+nhà hàng gần nhà thờ tân định | red-space.houseofsenses.vn/vi
+nha hang gan nha tho tan dinh | red-space.houseofsenses.vn/vi
+quán ăn hẻm quận 3 | red-space.houseofsenses.vn/vi
+quan an hem quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng ấm cúng quận 3 | red-space.houseofsenses.vn/vi
+nha hang am cung quan 3 | red-space.houseofsenses.vn/vi
+quán ăn yên tĩnh quận 3 | red-space.houseofsenses.vn/vi
+quan an yen tinh quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng tphcm | red-space.houseofsenses.vn/vi
+nha hang tphcm | red-space.houseofsenses.vn/vi
+quán ăn ngon tphcm | red-space.houseofsenses.vn/vi
+quan an ngon tphcm | red-space.houseofsenses.vn/vi
+nhà hàng ăn tối tphcm | red-space.houseofsenses.vn/vi
+nha hang an toi tphcm | red-space.houseofsenses.vn/vi
+chỗ ăn uống quận 3 | red-space.houseofsenses.vn/vi
+cho an uong quan 3 | red-space.houseofsenses.vn/vi
+quán ăn uống quận 3 | red-space.houseofsenses.vn/vi
+quan an uong quan 3 | red-space.houseofsenses.vn/vi
+nhà hàng fusion quận 3 | red-space.houseofsenses.vn/vi
+nha hang fusion quan 3 | red-space.houseofsenses.vn/vi
+dining district 3 | red-space.houseofsenses.vn
+fine dining district 3 saigon | red-space.houseofsenses.vn
+dinner date district 3 | red-space.houseofsenses.vn
+romantic dinner saigon | red-space.houseofsenses.vn
+romantic restaurant ho chi minh city | red-space.houseofsenses.vn
+date night district 3 | red-space.houseofsenses.vn
+anniversary dinner saigon | red-space.houseofsenses.vn
+birthday party restaurant district 3 | red-space.houseofsenses.vn
+private party restaurant saigon | red-space.houseofsenses.vn
+restaurant near tan dinh church | red-space.houseofsenses.vn
+where to eat near tan dinh church | red-space.houseofsenses.vn
+cozy restaurant district 3 | red-space.houseofsenses.vn
+quiet restaurant district 3 saigon | red-space.houseofsenses.vn
+places to eat district 3 | red-space.houseofsenses.vn
+dinner in district 3 ho chi minh city | red-space.houseofsenses.vn
+restaurant xuan hoa ward | red-space.houseofsenses.vn
