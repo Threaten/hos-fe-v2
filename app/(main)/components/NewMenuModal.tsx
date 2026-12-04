@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { getImageProps } from "next/image";
 import SkeletonImage from "@/app/components/SkeletonImage";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { useT, useTranslated } from "@/app/i18n/useT";
@@ -23,6 +24,8 @@ interface NewMenuModalProps {
   tenantName?: string;
 }
 
+const MAIN_SIZES = "(max-width: 768px) 100vw, 80vw";
+
 export default function NewMenuModal({
   images: rawImages,
   isOpen,
@@ -35,6 +38,29 @@ export default function NewMenuModal({
   const images = useTranslated(rawImages);
   // Thumbnails wait for the main image so they don't compete with it for bandwidth
   const [mainLoaded, setMainLoaded] = useState(false);
+  const currentHasImage = Boolean(images[currentIndex]?.src?.url);
+  // A slide without a picture has nothing to wait for
+  const firstShown = mainLoaded || (isOpen && images.length > 0 && !currentHasImage);
+
+  // Once the first slide is on screen, fetch the other slides' pictures (next one first) so
+  // moving through the slides shows them at once instead of loading each one on arrival.
+  // Same src, srcset and sizes as the slide itself, so the browser reuses the cached file.
+  useEffect(() => {
+    if (!isOpen || !firstShown) return;
+    const order = images.map((_, i) => (currentIndex + i) % images.length).slice(1);
+    order
+      .map((i) => images[i]?.src)
+      .filter((src): src is NonNullable<UpdateSlide["src"]> => Boolean(src?.url))
+      .forEach((src) => {
+        const { props } = getImageProps({ src: resolveBackendMediaUrl(src), alt: "", fill: true, sizes: MAIN_SIZES });
+        const img = new window.Image();
+        if (props.sizes) img.sizes = props.sizes;
+        if (props.srcSet) img.srcset = props.srcSet;
+        img.src = props.src;
+      });
+    // Only when the pop-up first has something on screen, not on every slide change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, firstShown, images]);
 
   const handleNext = useCallback(() => {
     setCurrentIndex((prev) => (prev + 1) % images.length);
@@ -132,7 +158,7 @@ export default function NewMenuModal({
                 alt={slide.title?.trim() || `${tenantName || "Update"} ${currentIndex + 1}`}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 80vw"
+                sizes={MAIN_SIZES}
                 className="object-contain"
                 onLoad={() => setMainLoaded(true)}
               />
@@ -197,7 +223,7 @@ export default function NewMenuModal({
                   }}
                 >
                   {image.src?.url ? (
-                    mainLoaded && (
+                    firstShown && (
                       <SkeletonImage
                         src={resolveBackendMediaUrl(image.src)}
                         alt=""
