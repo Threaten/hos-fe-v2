@@ -5,14 +5,7 @@ import Link from "next/link";
 import type { GuideContent } from "@/api/queries";
 import { ArrowRight } from "../../components/Icons";
 import { useTranslated } from "@/app/i18n/useT";
-
-/** Paragraphs are separated by an empty line in the CMS textarea */
-function paragraphs(text?: string | null): string[] {
-  return (text ?? "")
-    .split(/\n\s*\n/)
-    .map((p) => p.replace(/\s+/g, " ").trim())
-    .filter(Boolean);
-}
+import CmsText, { hasText, type CmsRichText } from "@/app/components/CmsText";
 
 function GuideLink({ href, label }: { href: string; label: string }) {
   const isInternal = href.startsWith("/");
@@ -28,9 +21,9 @@ function GuideLink({ href, label }: { href: string; label: string }) {
 }
 
 export function usableFaq(content?: GuideContent | null) {
-  return (content?.faq ?? []).filter((q) => q.question?.trim() && q.answer?.trim()) as Array<{
+  return (content?.faq ?? []).filter((q) => q.question?.trim() && hasText(q.answer)) as Array<{
     question: string;
-    answer: string;
+    answer: CmsRichText;
     id?: string | null;
   }>;
 }
@@ -52,10 +45,10 @@ export default function BranchGuide({
 }) {
   const content = useTranslated(source);
   if (!content) return null;
-  const sections = (content.sections ?? []).filter((s) => s.heading?.trim() || s.body?.trim());
+  const sections = (content.sections ?? []).filter((s) => s.heading?.trim() || hasText(s.body));
   const faq = usableFaq(content);
-  const intro = paragraphs(content.intro);
-  if (!content.title?.trim() && !intro.length && !sections.length && !faq.length) return null;
+  const intro = hasText(content.intro);
+  if (!content.title?.trim() && !intro && !sections.length && !faq.length) return null;
 
   const Heading = asPage ? "h1" : "h2";
 
@@ -77,11 +70,7 @@ export default function BranchGuide({
             {content.title}
           </Heading>
         )}
-        {intro.map((p, i) => (
-          <p key={i} className="hs-lead mt-6 max-w-[62ch]">
-            {p}
-          </p>
-        ))}
+        <CmsText value={content.intro} paragraphClassName="hs-lead mt-6 max-w-[62ch]" />
         {children}
 
         {sections.length > 0 && (
@@ -96,11 +85,7 @@ export default function BranchGuide({
                     {s.heading}
                   </h3>
                 )}
-                {paragraphs(s.body).map((p, j) => (
-                  <p key={j} className="hs-lead mt-3 first:mt-0">
-                    {p}
-                  </p>
-                ))}
+                <CmsText value={s.body} paragraphClassName="hs-lead mt-3 first:mt-0" />
                 {s.linkHref?.trim() && s.linkLabel?.trim() && (
                   <div className="mt-6">
                     <GuideLink href={s.linkHref.trim()} label={s.linkLabel} />
@@ -122,7 +107,9 @@ export default function BranchGuide({
               {faq.map((q, i) => (
                 <div key={q.id ?? i} className="border-t py-5" style={{ borderColor: "var(--line)" }}>
                   <dt className="text-[1.125rem] font-medium">{q.question}</dt>
-                  <dd className="mt-2 opacity-80 leading-snug">{q.answer}</dd>
+                  <dd className="mt-2 opacity-80 leading-snug">
+                    <CmsText value={q.answer} paragraphClassName="mt-2 first:mt-0" />
+                  </dd>
                 </div>
               ))}
             </dl>

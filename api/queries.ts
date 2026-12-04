@@ -1,3 +1,4 @@
+import type { CmsRichText } from "@/app/components/CmsText";
 /**
  * API URL Configuration
  * Uses environment variables with sensible defaults
@@ -120,7 +121,7 @@ export interface Tenant {
   shortAboutTitle?: string;
   shortAboutText?: string;
   galleryTitle?: string;
-  galleryText?: string;
+  galleryText?: CmsRichText;
   ctaTitle?: string;
   ctaText?: string;
   aboutTitle?: string;
@@ -163,7 +164,7 @@ export interface Tenant {
       filename: string;
     } | null;
     title?: string | null;
-    text?: string | null;
+    text?: CmsRichText;
     id?: string;
   }>;
   logo?: {
@@ -209,16 +210,16 @@ export interface Tenant {
 export interface GuideContent {
   label?: string | null;
   title?: string | null;
-  intro?: string | null;
+  intro?: CmsRichText;
   sections?: Array<{
     heading?: string | null;
-    body?: string | null;
+    body?: CmsRichText;
     linkLabel?: string | null;
     linkHref?: string | null;
     id?: string | null;
   }> | null;
   faqTitle?: string | null;
-  faq?: Array<{ question?: string | null; answer?: string | null; id?: string | null }> | null;
+  faq?: Array<{ question?: string | null; answer?: CmsRichText; id?: string | null }> | null;
 }
 
 export interface HomeInformation {

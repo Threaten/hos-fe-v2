@@ -1,3 +1,4 @@
+import { plainText } from "@/app/components/CmsText";
 import type { Metadata } from "next";
 import type { Tenant } from "@/api/queries";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
@@ -325,7 +326,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
 
   // Questions written in the CMS, on the page that shows them
   const faqSource = path === "vi" ? (hasVietnamesePage(tenant) ? translateDeep(tenant.guide) : null) : path ? null : tenant.guide;
-  const faq = (faqSource?.faq ?? []).filter((q) => q.question?.trim() && q.answer?.trim());
+  const faq = (faqSource?.faq ?? []).filter((q) => q.question?.trim() && plainText(q.answer).trim());
   if (faq.length) {
     graph.push({
       "@type": "FAQPage",
@@ -334,7 +335,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
       mainEntity: faq.map((q) => ({
         "@type": "Question",
         name: q.question!.trim(),
-        acceptedAnswer: { "@type": "Answer", text: q.answer!.trim() },
+        acceptedAnswer: { "@type": "Answer", text: plainText(q.answer).trim() },
       })),
     });
   }

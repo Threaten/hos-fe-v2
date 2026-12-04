@@ -5,6 +5,7 @@ import { getImageProps } from "next/image";
 import SkeletonImage from "@/app/components/SkeletonImage";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { useT, useTranslated } from "@/app/i18n/useT";
+import CmsText, { hasText, type CmsRichText } from "@/app/components/CmsText";
 
 /** One "What's new" slide from the CMS: a poster, a title and text, or any of them */
 export interface UpdateSlide {
@@ -13,7 +14,7 @@ export interface UpdateSlide {
     filename: string;
   } | null;
   title?: string | null;
-  text?: string | null;
+  text?: CmsRichText;
   id?: string;
 }
 
@@ -97,7 +98,7 @@ export default function NewMenuModal({
   }
 
   const slide = images[currentIndex];
-  const hasWords = Boolean(slide?.title?.trim() || slide?.text?.trim());
+  const hasWords = Boolean(slide?.title?.trim() || hasText(slide?.text));
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -175,13 +176,11 @@ export default function NewMenuModal({
                   {slide.title}
                 </h3>
               )}
-              {slide?.text?.trim() && (
-                <p
-                  className={`hs-lead mx-auto whitespace-pre-line ${slide?.src?.url ? "mt-3" : "mt-5 !max-w-[52ch]"}`}
-                >
-                  {slide.text}
-                </p>
-              )}
+              <CmsText
+                value={slide?.text}
+                className={`mx-auto ${slide?.src?.url ? "mt-3" : "mt-5 max-w-[52ch]"}`}
+                paragraphClassName="hs-lead mx-auto mt-3 first:mt-0"
+              />
             </div>
           )}
 

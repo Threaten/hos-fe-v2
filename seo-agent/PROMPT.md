@@ -90,12 +90,17 @@ before writing, so you send the right fields. `PATCH /api/tenants/<id>` with onl
   Title about 50–60 characters, description 120–155, the branch name and the most relevant keyword early,
   written for people.
 - `guide` (tab "Guide & FAQ", English, shown at the bottom of the branch home page; see `src/collections/Tenants/guide.ts`):
-  `label`, `title` (an H2 with the home page keyword), `intro`, `sections[]` (`heading`, `body` with an empty
-  line between paragraphs, optional `linkLabel` + `linkHref` such as `/menu` or `/reservation`), `faqTitle`,
+  `label`, `title` (an H2 with the home page keyword), `intro`, `sections[]` (`heading`, `body`, optional `linkLabel` + `linkHref` such as `/menu` or `/reservation`), `faqTitle`,
   `faq[]` (`question`, `answer`; also sent to Google as FAQ data). Aim for 400–700 useful words: what the branch
   serves (from the menu), the room and the evening, where it is in District 3 and how to get there (streets,
   landmarks that are certainly nearby), booking, and real questions guests ask. Only facts from the CMS, the
   menu or `state/facts.md`.
+- Rich text (since 2026-12-04): `intro`, `sections[].body`, `faq[].answer` (in `guide` and `vi`), `galleryText`
+  and `newMenu[].text` are rich text. GET returns them as Lexical JSON (`{root:{children:[paragraphs]}}`); to
+  write, send plain text, one paragraph per line, and the CMS turns it into rich text. To keep the owner's
+  formatting (bold, links), PATCH only the fields you change. In `vi.json`, every paragraph is its own key.
+- Dish names: when you name dishes from the menu (What's new, guide, FAQ, articles), write them as the
+  printed menu does, in title case ("Bò Kho Lasagna", "Beef Tataki"), never in lower case (owner, 2026-12-04).
 - `vi.enabled`: turns on `/vi` for a branch. Only for an open branch, and only once `node <tools>/i18n.mjs`
   shows nothing missing for it. Arrays (`guide.sections`, `guide.faq`) replace the whole list when you PATCH
   them: always send the complete list, existing items included (GET the tenant first), or you will erase the

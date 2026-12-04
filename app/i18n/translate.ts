@@ -68,7 +68,9 @@ export function format(key: string, values: Record<string, string> = {}, lang: L
 }
 
 /** Text fields of a branch that people read; everything else (names, links, numbers) is left alone */
-const SKIP = new Set(["id", "name", "domain", "slug", "url", "filename", "mainColor", "status", "openingHours", "weekendHours", "address", "phone", "email", "facebook", "instagram", "tiktok", "youtube", "createdAt", "updatedAt", "linkHref", "mimeType", "menuText"]);
+const SKIP = new Set(["id", "name", "domain", "slug", "url", "filename", "mainColor", "status", "openingHours", "weekendHours", "address", "phone", "email", "facebook", "instagram", "tiktok", "youtube", "createdAt", "updatedAt", "linkHref", "mimeType", "menuText",
+  // rich text structure: only its "text" leaves are words
+  "type", "format", "direction", "mode", "style", "textStyle", "tag", "listType", "rel", "target", "linkType"]);
 
 /** A copy of a branch (or any CMS object) with every translatable string in Vietnamese */
 export function translateDeep<T>(value: T, lang: Lang = "vi"): T {

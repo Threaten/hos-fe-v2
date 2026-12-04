@@ -1,4 +1,5 @@
 "use client";
+import CmsText, { hasText } from "@/app/components/CmsText";
 
 import React from "react";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export default function Story({ tenant: source }: { tenant?: Tenant | null }) {
     tenant?.shortAboutText && tenant.shortAboutText !== tenant.heroDescription ? tenant.shortAboutText : null;
   const noteTitle = tenant?.galleryTitle || t("It's always more than good food");
   const noteText =
-    tenant?.galleryText ||
+    (hasText(tenant?.galleryText) ? tenant?.galleryText : null) ||
     t("Meals unfold slowly here and conversations linger a little longer. Good food is only part of it; the rest lives in the room, the people around the table, and the moments between courses.");
 
   return (
@@ -41,7 +42,7 @@ export default function Story({ tenant: source }: { tenant?: Tenant | null }) {
             <h3 className="hs-title mb-4" style={{ color: "var(--pen)" }}>
               {noteTitle}
             </h3>
-            <p className="hs-lead">{noteText}</p>
+            <CmsText value={noteText} paragraphClassName="hs-lead mt-3 first:mt-0" />
             <div className="flex flex-wrap gap-2.5 mt-7">
               <Link href="/about" className="hs-btn hs-btn-sm">
                 {t("Read our story")} <ArrowRight />
