@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   getBranchStatus,
   getOpeningState,
+  hoursSchedule,
   type BranchHours,
   type OpeningKind,
 } from "@/app/utils/openingStatus";
@@ -70,12 +71,7 @@ export default function OpeningStatus({
             <span>{tr(status.label)}</span>
           </>
         )}
-        {status.hours && (
-          <>
-            {status.label && <span aria-hidden="true">·</span>}
-            <span>{tr(status.hours)}</span>
-          </>
-        )}
+        {status.hours && <Hours branch={branch} separator={!!status.label} tr={tr} />}
       </span>
     );
   }
@@ -101,12 +97,51 @@ export default function OpeningStatus({
           <span>{tr(state.detail)}</span>
         </>
       )}
-      {showHours && state.hours && (
-        <>
-          {state.label && <span aria-hidden="true">·</span>}
-          <span>{tr(state.hours)}</span>
-        </>
-      )}
+      {showHours && state.hours && <Hours branch={branch} separator={!!state.label} tr={tr} />}
+    </span>
+  );
+}
+
+/**
+ * The hours after the status: on the same line when every day is the same ("· 15:30–23:30"),
+ * otherwise weekdays and weekend each on a line of their own under it.
+ */
+function Hours({ branch, separator, tr }: { branch: BranchHours; separator: boolean; tr: (text: string) => string }) {
+  const schedule = hoursSchedule(branch);
+  if (!schedule.length) return null;
+  if (schedule.length === 1) {
+    return (
+      <>
+        {separator && <span aria-hidden="true">·</span>}
+        <span>{schedule[0].hours}</span>
+      </>
+    );
+  }
+  return (
+    <span className="basis-full grid grid-cols-[auto_auto] justify-start gap-x-3 mt-0.5">
+      {schedule.map((part) => (
+        <span key={part.days} className="contents">
+          <span>{tr(part.days ?? "")}</span>
+          <span className="tabular-nums">{part.hours}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Weekday and weekend hours, one line each (for places that show them under a sentence) */
+export function OpeningHoursLines({ branch, className = "" }: { branch: BranchHours; className?: string }) {
+  const lang = useLang();
+  const schedule = hoursSchedule(branch);
+  if (!schedule.length) return null;
+  return (
+    <span className={`grid grid-cols-[auto_auto] gap-x-3 ${className}`}>
+      {schedule.map((part, i) => (
+        <span key={part.days ?? i} className="contents">
+          <span>{translate(part.days ?? "", lang)}</span>
+          <span className="tabular-nums">{part.hours}</span>
+        </span>
+      ))}
     </span>
   );
 }

@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import OpeningStatus from "@/app/components/OpeningStatus";
+import OpeningStatus, { OpeningHoursLines } from "@/app/components/OpeningStatus";
+import { hoursSchedule } from "@/app/utils/openingStatus";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { mapsEmbedUrl, mapsUrl } from "@/app/utils/maps";
 import SocialIcons from "./SocialIcons";
@@ -61,7 +62,8 @@ const Footer: React.FC = () => {
                 {t("contacts")}
               </h2>
               <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]" style={{ color: "var(--ink)" }}>
-                <OpeningStatus branch={tenant} showHours />
+                {/* With different weekend hours, the hours get their own two lines below */}
+                <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} />
                 {tenant.address && (
                   <>
                     {" "}{t("at")}{" "}
@@ -71,6 +73,12 @@ const Footer: React.FC = () => {
                   </>
                 )}
               </p>
+              {hoursSchedule(tenant).length > 1 && (
+                <OpeningHoursLines
+                  branch={tenant}
+                  className="mt-3 justify-center lg:justify-start text-[1rem]"
+                />
+              )}
               <SocialIcons tenant={tenant} className="mt-6 justify-center lg:justify-start" iconClassName="w-[18px] h-[18px]" />
               <ul className="hs-ui mt-7 flex flex-col items-center lg:items-start gap-2.5 text-[1rem]">
                 {tenant.phone && (
