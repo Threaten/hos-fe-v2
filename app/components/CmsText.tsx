@@ -25,7 +25,9 @@ type LinkFields = { url?: string | null; page?: string | null; newTab?: boolean 
 
 /** Links in CMS rich text: a page of the site picked from the list, or a typed address */
 export function linkHref(fields: LinkFields | undefined): string {
-  return fields?.url?.trim() || fields?.page || "#";
+  // The picked page wins: an address left at the editor's default "https://" goes nowhere
+  const url = fields?.url?.trim();
+  return fields?.page || (url && url !== "https://" ? url : "#");
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
