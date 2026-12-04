@@ -145,12 +145,14 @@ export default function NewMenuModal({
               }`}
             >
               {slide?.title?.trim() && (
-                <h3 className="hs-title" style={{ color: "var(--ink)", fontSize: slide?.src?.url ? undefined : "var(--step-3)" }}>
+                <h3 className="hs-title" style={{ color: "var(--ink)", fontSize: slide?.src?.url ? undefined : "clamp(2rem, 4vw, 3.25rem)", textWrap: "balance" }}>
                   {slide.title}
                 </h3>
               )}
               {slide?.text?.trim() && (
-                <p className="hs-lead mx-auto mt-3 whitespace-pre-line">
+                <p
+                  className={`hs-lead mx-auto whitespace-pre-line ${slide?.src?.url ? "mt-3" : "mt-5 !max-w-[52ch]"}`}
+                >
                   {slide.text}
                 </p>
               )}
