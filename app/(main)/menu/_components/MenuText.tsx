@@ -5,6 +5,8 @@
  * are "Name | short description | price" (description and price optional).
  * A heart (♥ or ❤) in the name marks a most-loved dish, as the hearts on the printed menu do.
  * Prices are in thousands of đồng, as on the printed menu: "165" shows as "165.000".
+ * A line starting with "> " is a note for the whole menu, shown above the dishes
+ * ("> Prices do not include 8% VAT").
  */
 type Item = { name: string; description?: string; price?: string; loved: boolean };
 type Section = { title?: string; items: Item[] };
@@ -16,12 +18,18 @@ function formatPrice(price: string): string {
   return price.replace(/(?<![\d.,])(\d{1,3})(?![\d.,])/g, "$1.000");
 }
 
-function parse(text: string): Section[] {
+function parse(text: string): { sections: Section[]; notes: string[] } {
   const sections: Section[] = [];
+  const notes: string[] = [];
   let current: Section = { items: [] };
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) continue;
+    const note = line.match(/^>\s*(.+)$/);
+    if (note) {
+      notes.push(note[1].trim());
+      continue;
+    }
     const heading = line.match(/^#{1,3}\s+(.+)$/);
     if (heading) {
       if (current.title || current.items.length) sections.push(current);
@@ -41,7 +49,7 @@ function parse(text: string): Section[] {
       });
   }
   if (current.title || current.items.length) sections.push(current);
-  return sections;
+  return { sections, notes };
 }
 
 function Heart({ className = "" }: { className?: string }) {
@@ -56,7 +64,7 @@ function Heart({ className = "" }: { className?: string }) {
 }
 
 export default function MenuText({ text, tenantName }: { text?: string | null; tenantName: string }) {
-  const sections = text ? parse(text) : [];
+  const { sections, notes } = text ? parse(text) : { sections: [], notes: [] };
   if (!sections.length) return null;
 
   const anchor = (i: number) => `menu-category-${i + 1}`;
@@ -86,10 +94,19 @@ export default function MenuText({ text, tenantName }: { text?: string | null; t
             </ul>
           </nav>
         )}
-        {anyLoved && (
-          <p className="hs-label flex items-center gap-2 -mt-4" style={{ color: "var(--ink-soft)" }}>
-            <Heart /> Most loved
-          </p>
+        {(anyLoved || notes.length > 0) && (
+          <div className="flex flex-col gap-1.5 -mt-4">
+            {anyLoved && (
+              <p className="hs-label flex items-center gap-2" style={{ color: "var(--ink-soft)" }}>
+                <Heart /> Most loved
+              </p>
+            )}
+            {notes.map((note, i) => (
+              <p key={i} className="hs-label" style={{ color: "var(--ink-soft)" }}>
+                {note}
+              </p>
+            ))}
+          </div>
         )}
         {sections.map((section, i) => (
           <div key={`${section.title ?? "menu"}-${i}`} id={anchor(i)} className="scroll-mt-[calc(var(--site-header-h,0px)+24px)]">
