@@ -40,6 +40,9 @@ export const linkConverter = ({ node, nodesToJSX }: any) => {
   );
 };
 
+const align = (format: unknown): React.CSSProperties | undefined =>
+  format === "center" || format === "right" || format === "justify" ? { textAlign: format } : undefined;
+
 export default function CmsText({
   value,
   className = "",
@@ -74,7 +77,16 @@ export default function CmsText({
         converters={({ defaultConverters }) => ({
           ...defaultConverters,
           link: linkConverter,
-          paragraph: ({ node, nodesToJSX }) => <p className={paragraphClassName}>{nodesToJSX({ nodes: node.children })}</p>,
+          // Paragraphs and lists take the page's text style; alignment chosen in the editor is kept
+          paragraph: ({ node, nodesToJSX }) => (
+            <p className={paragraphClassName} style={align(node.format)}>
+              {nodesToJSX({ nodes: node.children })}
+            </p>
+          ),
+          list: ({ node, nodesToJSX }) => {
+            const List = node.tag === "ol" ? "ol" : "ul";
+            return <List className={paragraphClassName}>{nodesToJSX({ nodes: node.children })}</List>;
+          },
         })}
       />
     </div>
