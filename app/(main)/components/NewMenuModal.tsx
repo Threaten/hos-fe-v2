@@ -3,32 +3,36 @@
 import React, { useState, useEffect, useCallback } from "react";
 import SkeletonImage from "@/app/components/SkeletonImage";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
-import { useT } from "@/app/i18n/useT";
+import { useT, useTranslated } from "@/app/i18n/useT";
 
-
-interface NewMenuImage {
+/** One "What's new" slide from the CMS: a poster, a title and text, or any of them */
+export interface UpdateSlide {
   src?: {
     url: string;
     filename: string;
-  };
+  } | null;
+  title?: string | null;
+  text?: string | null;
   id?: string;
 }
 
 interface NewMenuModalProps {
-  images: NewMenuImage[];
+  images: UpdateSlide[];
   isOpen: boolean;
   onClose: () => void;
   tenantName?: string;
 }
 
 export default function NewMenuModal({
-  images,
+  images: rawImages,
   isOpen,
   onClose,
   tenantName,
 }: NewMenuModalProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const t = useT();
+  // Titles and texts are CMS text: shown in the page's language like the rest of the branch
+  const images = useTranslated(rawImages);
   // Thumbnails wait for the main image so they don't compete with it for bandwidth
   const [mainLoaded, setMainLoaded] = useState(false);
 
@@ -65,6 +69,9 @@ export default function NewMenuModal({
   if (images.length === 0) {
     return null;
   }
+
+  const slide = images[currentIndex];
+  const hasWords = Boolean(slide?.title?.trim() || slide?.text?.trim());
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -114,19 +121,41 @@ export default function NewMenuModal({
         </div>
 
         <div className="relative px-5 md:px-9">
-          <div className="relative w-full h-[52vh] md:h-[60vh] flex items-center justify-center">
-            {images[currentIndex]?.src?.url && (
+          {slide?.src?.url && (
+            <div
+              className={`relative w-full flex items-center justify-center ${
+                hasWords ? "h-[40vh] md:h-[48vh]" : "h-[52vh] md:h-[60vh]"
+              }`}
+            >
               <SkeletonImage
-                src={resolveBackendMediaUrl(images[currentIndex].src)}
-                alt={`${tenantName || "Update"} page ${currentIndex + 1}`}
+                src={resolveBackendMediaUrl(slide.src)}
+                alt={slide.title?.trim() || `${tenantName || "Update"} ${currentIndex + 1}`}
                 fill
                 priority
                 sizes="(max-width: 768px) 100vw, 80vw"
                 className="object-contain"
                 onLoad={() => setMainLoaded(true)}
               />
-            )}
-          </div>
+            </div>
+          )}
+          {hasWords && (
+            <div
+              className={`mx-auto max-w-[62ch] ${slide?.src?.url ? "pt-6 text-center" : "py-10 md:py-16 text-center"} ${
+                images.length > 1 ? "px-12 md:px-14" : ""
+              }`}
+            >
+              {slide?.title?.trim() && (
+                <h3 className="hs-title" style={{ color: "var(--ink)", fontSize: slide?.src?.url ? undefined : "var(--step-3)" }}>
+                  {slide.title}
+                </h3>
+              )}
+              {slide?.text?.trim() && (
+                <p className="hs-lead mx-auto mt-3 whitespace-pre-line">
+                  {slide.text}
+                </p>
+              )}
+            </div>
+          )}
 
           {images.length > 1 && (
             <>
@@ -165,15 +194,24 @@ export default function NewMenuModal({
                     opacity: currentIndex === index ? 1 : 0.55,
                   }}
                 >
-                  {mainLoaded && image.src?.url && (
-                    <SkeletonImage
-                      src={resolveBackendMediaUrl(image.src)}
-                      alt=""
-                      fill
-                      quality={60}
-                      sizes="80px"
-                      className="object-cover"
-                    />
+                  {image.src?.url ? (
+                    mainLoaded && (
+                      <SkeletonImage
+                        src={resolveBackendMediaUrl(image.src)}
+                        alt=""
+                        fill
+                        quality={60}
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    )
+                  ) : (
+                    <span
+                      className="hs-label absolute inset-0 flex items-center justify-center p-1.5 text-center leading-tight overflow-hidden"
+                      style={{ border: "1px solid var(--line)", borderRadius: 3, color: "var(--ink)" }}
+                    >
+                      {image.title?.trim() || index + 1}
+                    </span>
                   )}
                 </button>
               ))}

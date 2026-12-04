@@ -294,14 +294,20 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
       longitude: tenant.location!.longitude,
     };
   }
-  // Publish hours only while the branch is operating normally
+  // Publish hours only while the branch is operating normally. Weekend hours, when set, apply to
+  // Saturday and Sunday and the main hours to Monday to Friday.
+  const weekend = parseOpeningHours(tenant.weekendHours ?? undefined);
   if (hours && !isTemporarilyClosed) {
-    restaurant.openingHoursSpecification = {
+    const spec = (days: string[], h: { open: number; close: number }) => ({
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: fmt(hours.open),
-      closes: fmt(hours.close),
-    };
+      dayOfWeek: days,
+      opens: fmt(h.open),
+      closes: fmt(h.close),
+    });
+    const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    restaurant.openingHoursSpecification = weekend
+      ? [spec(weekdays, hours), spec(["Saturday", "Sunday"], weekend)]
+      : spec([...weekdays, "Saturday", "Sunday"], hours);
   }
 
   const graph: object[] = [

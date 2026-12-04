@@ -54,6 +54,41 @@ export function parseOpeningHours(value?: string): ParsedHours | null {
   return { open, close };
 }
 
+/** A branch's hours: `openingHours` every day, or Monday to Friday when `weekendHours` is set. */
+export type BranchHours = { status?: string; openingHours?: string; weekendHours?: string | null };
+
+const isWeekend = (day: number) => day === 0 || day === 6;
+
+/** The hours text that applies on a day of the week (0 = Sunday … 6 = Saturday). */
+export function hoursTextForDay(branch: BranchHours, day: number): string | undefined {
+  const weekend = branch.weekendHours?.trim();
+  return isWeekend(day) && weekend && parseOpeningHours(weekend) ? weekend : branch.openingHours;
+}
+
+/** Day of the week (0 = Sunday) in the restaurants' time zone */
+export function restaurantDay(now: Date): number {
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: RESTAURANT_TIME_ZONE, weekday: "short" }).format(now);
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(name);
+}
+
+/**
+ * The hours for display. One line when every day is the same ("15:30–23:30"); otherwise weekdays and
+ * weekend separately, e.g. [{ days: "Mon–Fri", hours: "15:30–23:30" }, { days: "Sat–Sun", hours: "16:00–23:30" }].
+ */
+export function hoursSchedule(branch: BranchHours): { days?: string; hours: string }[] {
+  const fmt = (text?: string) => {
+    const parsed = parseOpeningHours(text);
+    return parsed ? `${formatMinutes(parsed.open)}–${formatMinutes(parsed.close)}` : text?.trim() || "";
+  };
+  const weekday = fmt(branch.openingHours);
+  const weekend = branch.weekendHours?.trim() && parseOpeningHours(branch.weekendHours) ? fmt(branch.weekendHours) : "";
+  if (!weekend || weekend === weekday) return weekday ? [{ hours: weekday }] : [];
+  return [
+    ...(weekday ? [{ days: "Mon–Fri", hours: weekday }] : []),
+    { days: "Sat–Sun", hours: weekend },
+  ];
+}
+
 /** Minutes since midnight right now in the restaurants' time zone */
 function restaurantMinutesNow(now: Date): number {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -79,7 +114,7 @@ export interface BranchStatus {
  * with a friendlier message for branches temporarily closed in the CMS.
  */
 export function getBranchStatus(
-  branch: { status?: string; openingHours?: string },
+  branch: BranchHours,
   now: Date = new Date(),
 ): BranchStatus {
   const state = getOpeningState(branch, now);
@@ -98,13 +133,17 @@ export function getBranchStatus(
 }
 
 export function getOpeningState(
-  branch: { status?: string; openingHours?: string },
+  branch: BranchHours,
   now: Date = new Date(),
 ): OpeningState {
-  const parsed = parseOpeningHours(branch.openingHours);
-  const hours = parsed
-    ? `${formatMinutes(parsed.open)}–${formatMinutes(parsed.close)}`
-    : branch.openingHours?.trim() || undefined;
+  const today = restaurantDay(now);
+  const parsed = parseOpeningHours(hoursTextForDay(branch, today));
+  const yesterday = parseOpeningHours(hoursTextForDay(branch, (today + 6) % 7));
+  const tomorrow = parseOpeningHours(hoursTextForDay(branch, (today + 1) % 7));
+  const hours =
+    hoursSchedule(branch)
+      .map((part) => (part.days ? `${part.days} ${part.hours}` : part.hours))
+      .join(", ") || undefined;
   const status = normalizeStatus(branch.status);
 
   // Anything other than "open" set in the CMS overrides the hours
@@ -129,13 +168,13 @@ export function getOpeningState(
 
   const nowMin = restaurantMinutesNow(now);
   // Also consider "yesterday's" window for hours that run past midnight
-  const isOpen =
-    (nowMin >= parsed.open && nowMin < parsed.close) ||
-    (parsed.close > 1440 && nowMin + 1440 < parsed.close);
-
-  return isOpen
-    ? { kind: "open", label: "Open now", detail: `until ${formatMinutes(parsed.close)}`, hours }
-    : { kind: "closed", label: "Closed", detail: `opens ${formatMinutes(parsed.open)}`, hours };
+  const openToday = nowMin >= parsed.open && nowMin < parsed.close;
+  const openFromYesterday = !!yesterday && yesterday.close > 1440 && nowMin + 1440 < yesterday.close;
+  if (openToday) return { kind: "open", label: "Open now", detail: `until ${formatMinutes(parsed.close)}`, hours };
+  if (openFromYesterday) return { kind: "open", label: "Open now", detail: `until ${formatMinutes(yesterday!.close)}`, hours };
+  // Closed: the next opening is later today, or tomorrow (whose hours may differ at the weekend)
+  const next = nowMin < parsed.open ? parsed.open : (tomorrow ?? parsed).open;
+  return { kind: "closed", label: "Closed", detail: `opens ${formatMinutes(next)}`, hours };
 }
 
 /**

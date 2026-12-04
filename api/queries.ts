@@ -156,11 +156,14 @@ export interface Tenant {
   }) | null;
   /** Lucky wheel slices, in order */
   spinWheelPrizes?: Array<{ label: string; id?: string }>;
+  /** "What's new" slides: a poster, a title and text, or any of them */
   newMenu?: Array<{
     src?: {
       url: string;
       filename: string;
-    };
+    } | null;
+    title?: string | null;
+    text?: string | null;
     id?: string;
   }>;
   logo?: {
@@ -186,6 +189,8 @@ export interface Tenant {
   status?: string;
   /** Free text from the CMS, e.g. "15:00–22:00" */
   openingHours?: string;
+  /** Saturday and Sunday, when different from `openingHours` */
+  weekendHours?: string | null;
   meta?: {
     title?: string;
     description?: string;
@@ -272,6 +277,7 @@ const GET_TENANTS = `
         mainColor
         status
         openingHours
+        weekendHours
         photoSets {
           id
           title
@@ -328,6 +334,8 @@ const GET_TENANTS = `
             url
             filename
           }
+          title
+          text
           id
         }
         logo {
@@ -371,6 +379,7 @@ const GET_TENANT = `
         mainColor
         status
         openingHours
+        weekendHours
         photoSets {
           id
           title
@@ -427,6 +436,8 @@ const GET_TENANT = `
             url
             filename
           }
+          title
+          text
           id
         }
         logo {

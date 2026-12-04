@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { isReservationClosed, parseOpeningHours } from "@/app/utils/openingStatus";
+import { hoursTextForDay, isReservationClosed, parseOpeningHours } from "@/app/utils/openingStatus";
 
 // ─── Calendar Picker ─────────────────────────────────────────────────────────
 
@@ -21,7 +21,8 @@ const MONTH_NAMES = [
 const DAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 /**
- * Bookable times follow the branch's opening hours in the CMS ("15:00–23:30"): the first slot is
+ * Bookable times follow the branch's opening hours in the CMS ("15:30–23:30", and the weekend hours on
+ * Saturday and Sunday when the branch has them): the first slot is
  * the opening time, the last one 30 minutes before closing ("Last order 30 minutes before
  * closing"), on 5-minute steps and within the same day. Without readable hours: 16:00 to 22:00.
  */
@@ -367,8 +368,15 @@ const ReservationForm = ({
 
   const activeTenant =
     currentBranchTenant || tenants.find((t) => t.name === selectedBranch) || null;
-  // Bookable times for the chosen branch, from its opening hours in the CMS
-  const slots = slotWindow(activeTenant?.openingHours);
+  // Bookable times for the chosen branch and day, from its opening hours in the CMS
+  const windowFor = (date: string) =>
+    slotWindow(
+      activeTenant
+        ? hoursTextForDay(activeTenant, (date ? toLocalDateTime(date) : new Date()).getDay())
+        : undefined,
+    );
+  const slots = windowFor(formData.date);
+  const todaySlots = windowFor("");
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -397,7 +405,7 @@ const ReservationForm = ({
 
     if (
       isSameLocalDay(selectedDate, today) &&
-      minutesSinceMidnight(new Date()) >= slots.last
+      minutesSinceMidnight(new Date()) >= todaySlots.last
     ) {
       return "Today's last booking time has passed. Please choose another day";
     }
@@ -414,8 +422,9 @@ const ReservationForm = ({
     return null;
   };
 
-  const validateTime = (time: string): string | null => {
+  const validateTime = (time: string, date = formData.date): string | null => {
     if (!time) return "Time is required";
+    const slots = windowFor(date);
 
     const [hours, minutes] = time.split(":").map(Number);
     const timeInMinutes = hours * 60 + minutes;
@@ -682,7 +691,7 @@ const ReservationForm = ({
               <div className="hs-field">
                 <label htmlFor="date" className="hs-label">Day</label>
                 <CalendarPicker
-                  lastSlot={slots.last}
+                  lastSlot={todaySlots.last}
                   value={formData.date}
                   hasError={!!errors.date}
                   onChange={(value) => {
@@ -690,7 +699,11 @@ const ReservationForm = ({
                     setErrors((prev) => ({
                       ...prev,
                       date: undefined,
-                      time: validateNotInPast(value, formData.time) ?? undefined,
+                      // Weekend hours can differ: a time chosen first may not fit the new day
+                      time:
+                        (formData.time ? validateTime(formData.time, value) : null) ??
+                        validateNotInPast(value, formData.time) ??
+                        undefined,
                     }));
                   }}
                 />

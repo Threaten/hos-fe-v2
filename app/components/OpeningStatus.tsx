@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import {
   getBranchStatus,
   getOpeningState,
+  type BranchHours,
   type OpeningKind,
 } from "@/app/utils/openingStatus";
 import { translate } from "@/app/i18n/translate";
@@ -28,7 +29,7 @@ function useNow(intervalMs = 60_000): Date | null {
 }
 
 interface OpeningStatusProps {
-  branch: { status?: string; openingHours?: string };
+  branch: BranchHours;
   /** Also show "until 22:00" / "opens 15:00" */
   showDetail?: boolean;
   /** Also show the full hours, e.g. "15:00–22:00" */
@@ -72,7 +73,7 @@ export default function OpeningStatus({
         {status.hours && (
           <>
             {status.label && <span aria-hidden="true">·</span>}
-            <span>{status.hours}</span>
+            <span>{tr(status.hours)}</span>
           </>
         )}
       </span>
@@ -103,7 +104,7 @@ export default function OpeningStatus({
       {showHours && state.hours && (
         <>
           {state.label && <span aria-hidden="true">·</span>}
-          <span>{state.hours}</span>
+          <span>{tr(state.hours)}</span>
         </>
       )}
     </span>

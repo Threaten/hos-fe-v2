@@ -1,22 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import NewMenuModal from "../../../(main)/components/NewMenuModal";
-
-interface NewMenuImage {
-  src?: {
-    url: string;
-    filename: string;
-  };
-  id?: string;
-}
+import NewMenuModal, { type UpdateSlide } from "../../../(main)/components/NewMenuModal";
 
 /** Client-only part of the branch home page: the "what's new" modal */
 export default function TenantHomeInteractive({
   newMenu,
   tenantName,
 }: {
-  newMenu: NewMenuImage[];
+  newMenu: UpdateSlide[];
   tenantName: string;
 }) {
   const [open, setOpen] = useState(newMenu != null && newMenu.length > 0);
