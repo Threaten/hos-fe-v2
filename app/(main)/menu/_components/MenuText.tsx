@@ -4,7 +4,7 @@
  * From the branch's "Menu as text" field: "## Section" lines start a section, other lines
  * are "Name | short description | price" (description and price optional).
  * A heart (♥ or ❤) in the name marks a most-loved dish, as the hearts on the printed menu do.
- * Prices are in thousands of đồng, as on the printed menu: "165" shows as "165.000".
+ * Prices show as written, in thousands of đồng like the printed menu ("165"); a note line says so.
  * A line starting with "> " is a note for the whole menu, shown above the dishes
  * ("> Prices do not include 8% VAT").
  */
@@ -12,11 +12,6 @@ type Item = { name: string; description?: string; price?: string; loved: boolean
 type Section = { title?: string; items: Item[] };
 
 const HEART = /\s*[♥❤♡💙]️?\s*/gu;
-
-/** "165" → "165.000", "110 / 180" → "110.000 / 180.000"; "115.000" and "1.250.000" stay as they are */
-function formatPrice(price: string): string {
-  return price.replace(/(?<![\d.,])(\d{1,3})(?![\d.,])/g, "$1.000");
-}
 
 function parse(text: string): { sections: Section[]; notes: string[] } {
   const sections: Section[] = [];
@@ -44,7 +39,7 @@ function parse(text: string): { sections: Section[]; notes: string[] } {
       current.items.push({
         name,
         description: description || undefined,
-        price: price ? formatPrice(price) : undefined,
+        price: price || undefined,
         loved,
       });
   }

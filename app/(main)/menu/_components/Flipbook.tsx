@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { fetchTenants, getMenuSource, type Tenant } from "@/api/queries";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
-import TenantFlipbook from "./TenantFlipbook";
+
+// The PDF reader (pdf.js) only runs in a browser: loaded on the server it throws
+// "DOMMatrix is not defined" and the page answers 500, so it is loaded in the browser only.
+const TenantFlipbook = dynamic(() => import("./TenantFlipbook"), {
+  ssr: false,
+  loading: () => <p className="hs-note mt-12 animate-pulse">Opening the menu…</p>,
+});
 
 const Flipbook = ({ initialBranch }: { initialBranch?: string }) => {
   const [tenants, setTenants] = useState<Tenant[]>([]);
