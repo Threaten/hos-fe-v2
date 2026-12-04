@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { isReservationClosed } from "@/app/utils/openingStatus";
+import { isReservationClosed, parseOpeningHours } from "@/app/utils/openingStatus";
 
 // ─── Calendar Picker ─────────────────────────────────────────────────────────
 
@@ -20,9 +20,25 @@ const MONTH_NAMES = [
 ];
 const DAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-// Bookable window: first slot 16:00, last slot 22:00
-const FIRST_SLOT_MINUTES = 16 * 60;
-const LAST_SLOT_MINUTES = 22 * 60;
+/**
+ * Bookable times follow the branch's opening hours in the CMS ("15:00–23:30"): the first slot is
+ * the opening time, the last one 30 minutes before closing ("Last order 30 minutes before
+ * closing"), on 5-minute steps and within the same day. Without readable hours: 16:00 to 22:00.
+ */
+const LAST_ORDER_BEFORE_CLOSE = 30;
+type SlotWindow = { first: number; last: number };
+const DEFAULT_WINDOW: SlotWindow = { first: 16 * 60, last: 22 * 60 };
+
+function slotWindow(openingHours?: string | null): SlotWindow {
+  const hours = parseOpeningHours(openingHours ?? undefined);
+  if (!hours) return DEFAULT_WINDOW;
+  const first = Math.ceil(hours.open / 5) * 5;
+  const last = Math.floor(Math.min(hours.close - LAST_ORDER_BEFORE_CLOSE, 23 * 60 + 55) / 5) * 5;
+  return last >= first ? { first, last } : DEFAULT_WINDOW;
+}
+
+const hhmm = (minutes: number) =>
+  `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
 
 /**
  * "YYYY-MM-DD" (+ "HH:MM") as a local Date. `new Date("YYYY-MM-DD")` parses
@@ -50,10 +66,13 @@ function CalendarPicker({
   value,
   onChange,
   hasError,
+  lastSlot,
 }: {
   value: string;
   onChange: (v: string) => void;
   hasError?: boolean;
+  /** Last bookable minute of the day: today can't be picked once it has passed */
+  lastSlot: number;
 }) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -108,7 +127,7 @@ function CalendarPicker({
     if (d < today) return true;
     // Today is closed once the last bookable slot is no longer in the future
     const now = new Date();
-    return isSameLocalDay(d, now) && minutesSinceMidnight(now) >= LAST_SLOT_MINUTES;
+    return isSameLocalDay(d, now) && minutesSinceMidnight(now) >= lastSlot;
   };
   const isSelected = (day: number) =>
     !!selected &&
@@ -346,6 +365,11 @@ const ReservationForm = ({
     }
   }, [selectedBranch]);
 
+  const activeTenant =
+    currentBranchTenant || tenants.find((t) => t.name === selectedBranch) || null;
+  // Bookable times for the chosen branch, from its opening hours in the CMS
+  const slots = slotWindow(activeTenant?.openingHours);
+
   const [errors, setErrors] = useState<FormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -373,7 +397,7 @@ const ReservationForm = ({
 
     if (
       isSameLocalDay(selectedDate, today) &&
-      minutesSinceMidnight(new Date()) >= LAST_SLOT_MINUTES
+      minutesSinceMidnight(new Date()) >= slots.last
     ) {
       return "Today's last booking time has passed. Please choose another day";
     }
@@ -396,8 +420,8 @@ const ReservationForm = ({
     const [hours, minutes] = time.split(":").map(Number);
     const timeInMinutes = hours * 60 + minutes;
 
-    if (timeInMinutes < FIRST_SLOT_MINUTES || timeInMinutes > LAST_SLOT_MINUTES) {
-      return "Time must be between 16:00 and 22:00";
+    if (timeInMinutes < slots.first || timeInMinutes > slots.last) {
+      return `Time must be between ${hhmm(slots.first)} and ${hhmm(slots.last)}`;
     }
 
     return null;
@@ -541,16 +565,19 @@ const ReservationForm = ({
   const isTodaySelected =
     !!formData.date && isSameLocalDay(toLocalDateTime(formData.date), now);
   const selectedHour = formData.time ? formData.time.split(":")[0] : "";
-  const lastMinuteOfHour = (h: number) => (h * 60 >= LAST_SLOT_MINUTES ? 0 : 55);
-  const isHourPast = (h: number) =>
-    isTodaySelected && h * 60 + lastMinuteOfHour(h) <= nowMinutes;
-  const isMinutePast = (m: string) =>
-    isTodaySelected &&
-    !!selectedHour &&
-    Number(selectedHour) * 60 + Number(m) <= nowMinutes;
+  const lastMinuteOfHour = (h: number) => Math.min(h * 60 + 55, slots.last);
+  const isHourPast = (h: number) => isTodaySelected && lastMinuteOfHour(h) <= nowMinutes;
+  // A minute is unavailable when it falls outside the opening hours or is already past
+  const isMinuteUnavailable = (m: string) => {
+    if (!selectedHour) return false;
+    const at = Number(selectedHour) * 60 + Number(m);
+    return at < slots.first || at > slots.last || (isTodaySelected && at <= nowMinutes);
+  };
+  const hours = Array.from(
+    { length: Math.floor(slots.last / 60) - Math.floor(slots.first / 60) + 1 },
+    (_, i) => Math.floor(slots.first / 60) + i,
+  );
 
-  const activeTenant =
-    currentBranchTenant || tenants.find((t) => t.name === selectedBranch) || null;
   const reservationsClosed = isReservationClosed(activeTenant);
   const hourValue = formData.time ? formData.time.split(":")[0] : "";
   const minuteValue = formData.time ? formData.time.split(":")[1] : "";
@@ -655,6 +682,7 @@ const ReservationForm = ({
               <div className="hs-field">
                 <label htmlFor="date" className="hs-label">Day</label>
                 <CalendarPicker
+                  lastSlot={slots.last}
                   value={formData.date}
                   hasError={!!errors.date}
                   onChange={(value) => {
@@ -681,7 +709,7 @@ const ReservationForm = ({
                       setFormData((prev) => ({ ...prev, time }));
                       setErrors((prev) => ({
                         ...prev,
-                        time: validateNotInPast(formData.date, time) ?? undefined,
+                        time: validateTime(time) ?? validateNotInPast(formData.date, time) ?? undefined,
                       }));
                     }}
                     className="hs-input tabular-nums"
@@ -691,7 +719,7 @@ const ReservationForm = ({
                     <option value="" disabled>
                       hour
                     </option>
-                    {[16, 17, 18, 19, 20, 21, 22].map((h) => (
+                    {hours.map((h) => (
                       <option key={h} value={String(h).padStart(2, "0")} disabled={isHourPast(h)}>
                         {String(h).padStart(2, "0")}
                       </option>
@@ -702,12 +730,13 @@ const ReservationForm = ({
                     aria-label="Minute"
                     value={minuteValue}
                     onChange={(e) => {
-                      const hour = formData.time ? formData.time.split(":")[0] : "16";
-                      const time = `${hour || "16"}:${e.target.value}`;
+                      const firstHour = String(Math.floor(slots.first / 60)).padStart(2, "0");
+                      const hour = formData.time ? formData.time.split(":")[0] : firstHour;
+                      const time = `${hour || firstHour}:${e.target.value}`;
                       setFormData((prev) => ({ ...prev, time }));
                       setErrors((prev) => ({
                         ...prev,
-                        time: validateNotInPast(formData.date, time) ?? undefined,
+                        time: validateTime(time) ?? validateNotInPast(formData.date, time) ?? undefined,
                       }));
                     }}
                     className="hs-input tabular-nums"
@@ -718,7 +747,7 @@ const ReservationForm = ({
                       min
                     </option>
                     {["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"].map((m) => (
-                      <option key={m} value={m} disabled={isMinutePast(m)}>
+                      <option key={m} value={m} disabled={isMinuteUnavailable(m)}>
                         {m}
                       </option>
                     ))}
