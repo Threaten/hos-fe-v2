@@ -1,6 +1,7 @@
 import React from "react";
 
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import { linkConverter } from "./CmsText";
 
 import { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 
@@ -47,7 +48,7 @@ export default function RichTextRenderer(props: Props) {
 
   return (
     <div className={wrapperClass} {...rest}>
-      <RichText data={normalized} />
+      <RichText data={normalized} converters={({ defaultConverters }) => ({ ...defaultConverters, link: linkConverter })} />
     </div>
   );
 }

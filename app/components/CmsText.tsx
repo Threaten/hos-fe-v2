@@ -21,6 +21,23 @@ export function plainText(value: CmsRichText): string {
 
 export const hasText = (value: CmsRichText) => Boolean(plainText(value).trim());
 
+type LinkFields = { url?: string | null; page?: string | null; newTab?: boolean | null };
+
+/** Links in CMS rich text: a page of the site picked from the list, or a typed address */
+export function linkHref(fields: LinkFields | undefined): string {
+  return fields?.url?.trim() || fields?.page || "#";
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export const linkConverter = ({ node, nodesToJSX }: any) => {
+  const fields = node.fields as LinkFields | undefined;
+  return (
+    <a href={linkHref(fields)} {...(fields?.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {nodesToJSX({ nodes: node.children })}
+    </a>
+  );
+};
+
 export default function CmsText({
   value,
   className = "",
@@ -54,6 +71,7 @@ export default function CmsText({
         disableContainer
         converters={({ defaultConverters }) => ({
           ...defaultConverters,
+          link: linkConverter,
           paragraph: ({ node, nodesToJSX }) => <p className={paragraphClassName}>{nodesToJSX({ nodes: node.children })}</p>,
         })}
       />
