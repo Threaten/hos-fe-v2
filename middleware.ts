@@ -47,10 +47,10 @@ export const config = {
      * - api (API routes)
      * - _next/static (static files)
      * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
+     * - favicon.ico, apple-touch-icon*.png (the site icon, from the CMS logo)
      * - public assets (media/, menu-images/, the pdf.js worker), which must
      *   resolve on tenant subdomains instead of being rewritten to /tenant/…
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|media/|menu-images/|pdf\\.worker\\.min\\.js).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|apple-touch-icon|media/|menu-images/|pdf\\.worker\\.min\\.js).*)",
   ],
 };
