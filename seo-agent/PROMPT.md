@@ -185,6 +185,10 @@ wrote it for a friend:
    e. Weekly competitor research (below), then work through `state/competitor-notes.md`.
    f. Small technical improvements: structured data, metadata, sitemap, canonical/hreflang, headings, internal links between the group site and branches, performance.
 4. Do them, verify on the live site (`audit.mjs page <url>`; the site refreshes CMS content within about a minute).
+   The key has Full permission in Search Console since 2026-12-04: after a run that changed pages (deploy or CMS write),
+   ask Google to read the sitemaps again, once each: `gsc.mjs submit-sitemap` (houseofsenses.vn), then
+   `gsc.mjs submit-sitemap https://<branch>.houseofsenses.vn/sitemap.xml` for every branch you changed. Not more than
+   once a day per sitemap. Requesting indexing of single pages is not possible through the API; leave that to the owner.
 5. Append a short factual entry to `state/journal.md` (date, measurements, changes with URLs/ids/commits, next steps). Add things only the owner can do to `state/owner-todo.md` (deduplicated): Google Business Profile per branch with photos, hours and the website link; asking guests for Google reviews; listings on Foody, Google Maps, TripAdvisor; the same name, address and phone everywhere.
 
 ## Getting better on your own (owner goal 2026-12-02: keep improving until the targets are on page 1)

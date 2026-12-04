@@ -9,6 +9,8 @@ export async function GET(
   const body = [
     "User-agent: *",
     "Allow: /",
+    // The site icon (favicon): Google must be able to fetch it to show it in results
+    "Allow: /api/icon",
     "Disallow: /api/",
     "Disallow: /tenant/",
     "",

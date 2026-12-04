@@ -91,6 +91,18 @@ function tenantImage(tenant: Tenant): string {
   );
 }
 
+/**
+ * A Vietnamese number as Google prefers it in structured data: "0795 077 886" -> "+84795077886".
+ * Anything that is not a plain local number is left as typed.
+ */
+function internationalPhone(phone: string): string {
+  const digits = phone.replace(/[\s.()-]/g, "");
+  if (/^\+\d{8,15}$/.test(digits)) return digits;
+  if (/^0\d{8,10}$/.test(digits)) return `+84${digits.slice(1)}`;
+  if (/^84\d{8,10}$/.test(digits)) return `+${digits}`;
+  return phone;
+}
+
 /** Collapse stray spaces typed into CMS titles ("Red Space  |  Restaurant") */
 function tidy(text: string): string {
   return text.replace(/\s+/g, " ").trim();
@@ -272,7 +284,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
       addressCountry: "VN",
     };
   }
-  if (tenant.phone) restaurant.telephone = tenant.phone;
+  if (tenant.phone) restaurant.telephone = internationalPhone(tenant.phone);
   if (tenant.email) restaurant.email = tenant.email;
   if (sameAs.length) restaurant.sameAs = sameAs;
   if (hasRealCoordinates(tenant)) {
@@ -391,7 +403,7 @@ export function buildRootJsonLd(branches: TenantSummary[], logoUrl?: string | nu
           ...(b.address
             ? { address: { "@type": "PostalAddress", streetAddress: b.address, addressCountry: "VN" } }
             : {}),
-          ...(b.phone ? { telephone: b.phone } : {}),
+          ...(b.phone ? { telephone: internationalPhone(b.phone) } : {}),
         })),
       },
     ],
