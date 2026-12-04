@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
 import { fetchTenantServer } from '@/app/utils/tenantServer'
+import { siteIcons } from '@/app/utils/siteIcon'
 import { JsonLd } from '@/app/components/JsonLd'
 
 interface SlugLayoutProps {
@@ -18,7 +19,10 @@ export async function generateMetadata({
   const { tenant: slug, slug: path } = await params
   const tenant = await fetchTenantServer(slug)
   if (!tenant) return { title: 'House of Senses', robots: { index: false } }
-  return buildTenantMetadata(tenant, path?.[0] ?? '')
+  const metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
+  // The branch's own logo as its tab icon (app/utils/siteIcon.ts)
+  const icons = siteIcons(tenant.logo)
+  return icons ? { ...metadata, icons } : metadata
 }
 
 export default async function SlugLayout({ children, params }: SlugLayoutProps) {
