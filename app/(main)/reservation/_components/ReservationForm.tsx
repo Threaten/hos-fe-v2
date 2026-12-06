@@ -279,6 +279,8 @@ import {
   type Tenant,
 } from "@/api/queries";
 import VisitNotes from "../../components/VisitNotes";
+import ConsentLine, { useConsentShown } from "@/app/(main)/privacy/ConsentLine";
+import { useLang } from "@/app/i18n/useT";
 
 interface FormData {
   name: string;
@@ -425,6 +427,9 @@ const ReservationForm = ({
   const todaySlots = windowFor("");
 
   const [errors, setErrors] = useState<FormErrors>({});
+  // The consent line above the send button: when shown, sending the form records the guest's consent
+  const consentShown = useConsentShown();
+  const lang = useLang();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -563,6 +568,7 @@ const ReservationForm = ({
         formData.quantity,
         formData.notes || undefined,
         selectedTenant.id,
+        { dataProcessing: consentShown, language: lang },
       );
 
       // Show success toast
@@ -873,6 +879,8 @@ const ReservationForm = ({
                 className="hs-input"
               />
             </div>
+
+            <ConsentLine className="mt-2" />
 
             <button
               type="submit"

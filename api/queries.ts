@@ -546,6 +546,7 @@ const CREATE_RESERVATION = `
         specialRequests: $specialRequests
         branch: $branch
         status: $status
+        __CONSENT__
       }
     ) {
       id
@@ -568,6 +569,7 @@ const CREATE_CONTACT_MESSAGE = `
         message: $message
         branch: $branch
         status: $status
+        __CONSENT__
       }
     ) {
       id
@@ -708,14 +710,25 @@ export const createCustomer = async (name: string, phone: string) => {
  * @param branchId - Branch/Tenant ID
  * @returns Promise with created reservation data
  */
+/** Whether the guest sent the form under the consent line (app/(main)/privacy/ConsentLine), and in which language */
+export interface FormConsent {
+  dataProcessing: boolean;
+  language: "en" | "vi";
+}
+
+/** The consent as a GraphQL object literal: a boolean and a fixed language, so nothing typed by the guest goes in */
+const consentLiteral = (c: FormConsent) =>
+  `consent: { dataProcessing: ${c.dataProcessing === true}, language: "${c.language === "vi" ? "vi" : "en"}" }`;
+
 export const createReservation = async (
   customerId: string,
   reservationDateTime: string,
   numberOfGuests: number,
   specialRequests: string | undefined,
   branchId: string,
+  consent: FormConsent,
 ) => {
-  return gqlMutate(CREATE_RESERVATION, {
+  return gqlMutate(CREATE_RESERVATION.replace("__CONSENT__", consentLiteral(consent)), {
     customer: customerId,
     reservationDateTime,
     numberOfGuests,
@@ -736,8 +749,9 @@ export const createContactMessage = async (
   customerId: string,
   message: string | undefined,
   branchId: string,
+  consent: FormConsent,
 ) => {
-  return gqlMutate(CREATE_CONTACT_MESSAGE, {
+  return gqlMutate(CREATE_CONTACT_MESSAGE.replace("__CONSENT__", consentLiteral(consent)), {
     customer: customerId,
     message: message || "",
     branch: branchId,

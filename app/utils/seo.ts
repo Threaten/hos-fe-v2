@@ -5,6 +5,7 @@ import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { parseOpeningHours } from "@/app/utils/openingStatus";
 import { format, translate, translateDeep, type Lang } from "@/app/i18n/translate";
 import { articlePath, coverOf, type Article } from "@/app/utils/articles";
+import { legalPath, type LegalKind, type LegalText } from "@/app/utils/privacy";
 import {
   SITE_URL,
   displayName,
@@ -386,6 +387,26 @@ export function buildArticleListMetadata(tenant: Tenant, lang: Lang): Metadata {
     alternates: { canonical: url },
     openGraph: { title, description, url, siteName: name, locale: lang === "vi" ? "vi_VN" : LOCALE, type: "website", images: [{ url: image, alt: name }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: INDEXABLE,
+  };
+}
+
+/** A legal page (privacy policy, terms of use): its own title, with its other language as an alternate */
+export function buildLegalMetadata(tenant: Tenant, kind: LegalKind, lang: Lang, policy: LegalText, other: LegalText | null): Metadata {
+  const name = displayName(tenant.name);
+  const baseUrl = getTenantBaseUrl(tenant.domain);
+  const url = `${baseUrl}${legalPath(kind, lang)}`;
+  const title = tidy(`${policy.title?.trim()} | ${name}`);
+  const description = clamp(policy.summary?.trim() || policy.title?.trim() || name);
+  const otherLang: Lang = lang === "vi" ? "en" : "vi";
+  const languages = other
+    ? { [lang]: url, [otherLang]: `${baseUrl}${legalPath(kind, otherLang)}`, "x-default": `${baseUrl}${legalPath(kind, "en")}` }
+    : undefined;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
+    openGraph: { title, description, url, siteName: name, locale: lang === "vi" ? "vi_VN" : LOCALE, type: "website" },
     robots: INDEXABLE,
   };
 }

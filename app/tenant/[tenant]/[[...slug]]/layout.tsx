@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
-import { buildArticleJsonLd, buildArticleListMetadata, buildArticleMetadata, buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
+import { buildArticleJsonLd, buildArticleListMetadata, buildArticleMetadata, buildLegalMetadata, buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
 import { fetchArticleServer, fetchArticlesServer, parseArticlePath, type Article } from '@/app/utils/articles'
 import { fetchTenantServer } from '@/app/utils/tenantServer'
+import { fetchLegalServer, legalIn, parseLegalPath } from '@/app/utils/privacy'
 import { siteIcons } from '@/app/utils/siteIcon'
 import { JsonLd } from '@/app/components/JsonLd'
 
@@ -30,6 +31,13 @@ export async function generateMetadata({
     // An empty list is not worth a place in search results
     const articles = await fetchArticlesServer(tenant.id, articleRoute.lang, 1)
     if (!articles.length) metadata = { ...metadata, robots: { index: false, follow: true } }
+  } else if (parseLegalPath(path ?? [])) {
+    const { kind, lang } = parseLegalPath(path ?? [])!
+    const pages = await fetchLegalServer()
+    const text = legalIn(pages, kind, lang)
+    metadata = text
+      ? buildLegalMetadata(tenant, kind, lang, text, legalIn(pages, kind, lang === 'vi' ? 'en' : 'vi'))
+      : { title: 'House of Senses', robots: { index: false } }
   } else {
     metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
   }

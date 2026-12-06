@@ -12,6 +12,8 @@ import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import { switchLanguageInPlace, useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
+import { legalPath, type LegalKind } from "@/app/utils/privacy";
+import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
 
 
 /** Wordmark, map and contacts for this branch, then every other home */
@@ -22,6 +24,13 @@ const Footer: React.FC = () => {
   const name = (tenant?.name ?? "House of Senses").toLowerCase();
   const t = useT();
   const lang = useLang();
+  const legal = usePrivacyLinks();
+  // The privacy policy and terms of use, in the page's language when written in it
+  const legalLinks = (["privacy", "terms"] as LegalKind[]).flatMap((kind) => {
+    const inLang = legal[kind][lang] ? lang : legal[kind].en ? "en" : null;
+    return inLang ? [{ kind, href: legalPath(kind, inLang), title: legal[kind][inLang]!.title }] : [];
+  });
+  const company = legal.company;
 
   return (
     <footer className="relative mt-[var(--section)] pb-8 overflow-x-clip">
@@ -184,7 +193,14 @@ const Footer: React.FC = () => {
 
       {/* Fine print */}
       <div className="hos-gutter mt-10 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center sm:text-left text-[1.125rem] tracking-[-0.01em]" style={{ color: "var(--ink-faint)" }}>
-        <p>&copy; {new Date().getFullYear()} House of Senses</p>
+        <p className="flex flex-wrap gap-x-5 justify-center sm:justify-start">
+          <span>&copy; {new Date().getFullYear()} House of Senses</span>
+          {legalLinks.map((link) => (
+            <Link key={link.kind} href={link.href} className="hover:opacity-60 transition-opacity duration-300">
+              {link.title}
+            </Link>
+          ))}
+        </p>
         <p className="sm:text-center">
           <a href="https://houseofsenses.vn" className="hover:opacity-60 transition-opacity duration-300">
             houseofsenses.vn
@@ -206,6 +222,18 @@ const Footer: React.FC = () => {
           <span>Saigon</span>
         </p>
       </div>
+      {/* The company behind the sites, as registered (CMS: Legal pages → Company) */}
+      {company && (
+        <p className="hos-gutter mt-4 text-center sm:text-left text-[0.9375rem] leading-relaxed" style={{ color: "var(--ink-faint)" }}>
+          {[
+            company.legalName,
+            company.taxCode && `${t("Tax code")} ${company.taxCode}`,
+            company.address,
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+        </p>
+      )}
     </footer>
   );
 };

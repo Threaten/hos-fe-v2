@@ -21,6 +21,8 @@ import ArticleList from "../../../(main)/journal/ArticleList";
 import ArticleView from "../../../(main)/journal/ArticleView";
 import JournalTeaser from "../../../(main)/journal/JournalTeaser";
 import { fetchArticleServer, fetchArticlesServer, parseArticlePath } from "@/app/utils/articles";
+import { companyOf, fetchLegalServer, legalIn, parseLegalPath } from "@/app/utils/privacy";
+import LegalView from "../../../(main)/privacy/LegalView";
 
 interface PageProps {
   params: Promise<{ tenant: string; slug?: string[] }>;
@@ -55,6 +57,15 @@ export default async function TenantPage({ params }: PageProps) {
     if (!article) notFound();
     const more = (await fetchArticlesServer(tenant.id, articleRoute.lang, 5)).filter((a) => a.id !== article.id).slice(0, 4);
     return <ArticleView article={article} lang={articleRoute.lang} more={more} />;
+  }
+
+  // Legal pages: /privacy and /terms (English), /vi/chinh-sach-bao-mat and /vi/dieu-khoan-su-dung (Vietnamese)
+  const legalRoute = parseLegalPath(slug);
+  if (legalRoute) {
+    const pages = await fetchLegalServer();
+    const text = legalIn(pages, legalRoute.kind, legalRoute.lang);
+    if (!text) notFound();
+    return <LegalView kind={legalRoute.kind} text={text} lang={legalRoute.lang} company={companyOf(pages)} branchId={tenant.id} />;
   }
 
   // Home (English and /vi): the newest articles in both languages, for the "From the journal" list
