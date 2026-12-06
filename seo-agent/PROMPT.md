@@ -41,8 +41,10 @@ guests). Each section says only what is true (facts.md, menu, photos). Google ra
 separately: `ranks.mjs` shows the gap; see "Searches typed without accents".
 
 Google Maps matters more than anything on the website for "nhà hàng / quán ăn quận 3": the local pack sits at the top
-of page 1. Red Space's listing still uses the old name "Red Bistro" (4.9 stars, about 960 reviews) and is managed by a
-partner, not the owner: keep suggestions for it (name, hours, website link, categories, menu, photos, posts) in
+of page 1. Red Space's listing is named "Red Bistro" (4.9 stars, about 960 reviews). Red Space and Red Bistro are the
+same restaurant and both names are in use (owner, 2026-12-06): never call Red Bistro an old or former name, and never
+suggest renaming the listing. It is managed by a partner, not the owner: keep suggestions for it (hours, website link
+https://red-space.houseofsenses.vn, categories, menu, photos, posts) in
 owner-todo.md under "For the partner managing Google Maps", once, not every run.
 
 Keyword → page map (one main keyword per page; never make two pages compete for the same keyword):

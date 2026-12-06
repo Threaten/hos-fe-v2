@@ -248,6 +248,14 @@ function normalizeSocial(value: string | undefined, base: string): string | null
 }
 
 /** schema.org graph for a branch page: WebSite + Restaurant (+ breadcrumbs on sub pages) */
+/** The branch's lowercase wordmark and the other names set in the CMS, without the display name or repeats */
+function otherNamesOf(tenant: Tenant, name: string): string[] {
+  const seen = new Set([name.toLowerCase()]);
+  return [tenant.name, ...(tenant.otherNames ?? [])]
+    .map((n) => n?.trim())
+    .filter((n): n is string => !!n && !seen.has(n.toLowerCase()) && !!seen.add(n.toLowerCase()));
+}
+
 export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
   const name = displayName(tenant.name);
   const baseUrl = getTenantBaseUrl(tenant.domain);
@@ -269,7 +277,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
     "@type": "Restaurant",
     "@id": restaurantId,
     name,
-    alternateName: tenant.name,
+    ...(otherNamesOf(tenant, name).length ? { alternateName: otherNamesOf(tenant, name) } : {}),
     url: `${baseUrl}/`,
     description: tenantHomeDescription(tenant, name, cityOf(tenant.address)),
     image: tenantImage(tenant),
@@ -317,7 +325,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
       name,
-      alternateName: [tenant.name, `${name} by House of Senses`],
+      alternateName: [...otherNamesOf(tenant, name), `${name} by House of Senses`],
       url: `${baseUrl}/`,
       inLanguage: ["en", "vi"],
       publisher: { "@id": ORGANIZATION_ID },

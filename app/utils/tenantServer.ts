@@ -24,6 +24,24 @@ export async function fetchTenantServer(slug: string): Promise<Tenant | null> {
   }
 }
 
+/**
+ * The branch that lists `slug` among its other addresses (CMS: Other addresses), e.g. red-bistro
+ * for Red Space, so an old or second subdomain can redirect to the branch's main address.
+ */
+export async function fetchTenantByOtherDomain(slug: string): Promise<Pick<Tenant, "domain"> | null> {
+  try {
+    const res = await fetch(
+      `${API_URL}/api/tenants?where[otherDomains][in]=${encodeURIComponent(slug)}&depth=0&limit=1&select[domain]=true`,
+      { next: { revalidate: 60 } },
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    return json?.docs?.[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export type TenantSummary = Pick<
   Tenant,
   "id" | "name" | "domain" | "address" | "phone" | "email" | "mainColor" | "status" | "openingHours" | "weekendHours" | "vi"

@@ -111,6 +111,10 @@ export interface Tenant {
   id: string;
   name: string;
   domain: string;
+  /** Other names guests know the branch by (e.g. Red Bistro), for search engines */
+  otherNames?: string[] | null;
+  /** Other subdomains that redirect to this branch's site */
+  otherDomains?: string[] | null;
   /** Ordered photo sets; each is one filter on the home page and Gallery */
   photoSets?: PhotoSet[];
   /** The two photos beside the About page story */

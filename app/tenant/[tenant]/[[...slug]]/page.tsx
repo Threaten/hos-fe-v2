@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import HomeSections from "../../../(main)/home/_components/HomeSections";
 import CTA from "../../../(main)/components/CTA";
 import TenantHomeInteractive from "./TenantHomeInteractive";
@@ -15,7 +15,8 @@ import ReservationLink from "../../../(main)/components/ReservationLink";
 import BranchGuide from "../../../(main)/home/_components/BranchGuide";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { getMenuSource } from "@/api/queries";
-import { displayName, fetchTenantServer } from "@/app/utils/tenantServer";
+import { displayName, fetchTenantByOtherDomain, fetchTenantServer } from "@/app/utils/tenantServer";
+import { getTenantBaseUrl } from "@/app/utils/seo";
 import ArticleList from "../../../(main)/journal/ArticleList";
 import ArticleView from "../../../(main)/journal/ArticleView";
 import JournalTeaser from "../../../(main)/journal/JournalTeaser";
@@ -30,7 +31,12 @@ export default async function TenantPage({ params }: PageProps) {
   const pathname = slug.join("/");
 
   const tenant = await fetchTenantServer(tenantSlug);
-  if (!tenant) notFound();
+  if (!tenant) {
+    // A second address of a branch (CMS: Other addresses) sends visitors and Google to its main one
+    const main = await fetchTenantByOtherDomain(tenantSlug);
+    if (main?.domain) permanentRedirect(`${getTenantBaseUrl(main.domain)}/${pathname}`);
+    notFound();
+  }
 
   // /voucher/<code>: a voucher's QR code opens here
   if (slug[0] === "voucher") {
