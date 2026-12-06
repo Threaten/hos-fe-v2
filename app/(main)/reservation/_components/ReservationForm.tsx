@@ -1,6 +1,14 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { hoursTextForDay, isReservationClosed, parseOpeningHours } from "@/app/utils/openingStatus";
+import {
+  closedRangeOn,
+  closedRanges,
+  hoursTextForDay,
+  isReservationClosed,
+  parseOpeningHours,
+  restaurantDateKey,
+  type ClosedRange,
+} from "@/app/utils/openingStatus";
 
 // ─── Calendar Picker ─────────────────────────────────────────────────────────
 
@@ -63,17 +71,34 @@ function minutesSinceMidnight(d: Date): number {
   return d.getHours() * 60 + d.getMinutes();
 }
 
+const dateKeyOf = (y: number, m: number, d: number) =>
+  `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+/** "24 Dec", or "31 Dec – 2 Jan" for a run of days */
+function rangeText(range: ClosedRange): string {
+  const fmt = (key: string) =>
+    toLocalDateTime(key).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  return range.to === range.from ? fmt(range.from) : `${fmt(range.from)} – ${fmt(range.to)}`;
+}
+
+/** Shown when a closed day is picked or listed: "Private event" or a plain sentence */
+const closedMessage = (range: ClosedRange) =>
+  `We're not taking bookings on ${rangeText(range)}${range.reason ? ` (${range.reason})` : ""}. Please choose another day.`;
+
 function CalendarPicker({
   value,
   onChange,
   hasError,
   lastSlot,
+  closed,
 }: {
   value: string;
   onChange: (v: string) => void;
   hasError?: boolean;
   /** Last bookable minute of the day: today can't be picked once it has passed */
   lastSlot: number;
+  /** Days the branch takes no bookings (a private event…) */
+  closed: ClosedRange[];
 }) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -122,10 +147,12 @@ function CalendarPicker({
     setOpen(false);
   };
 
+  const closedOn = (day: number) => closedRangeOn(closed, dateKeyOf(viewYear, viewMonth, day));
   const isDisabled = (day: number) => {
     const d = new Date(viewYear, viewMonth, day);
     d.setHours(0, 0, 0, 0);
     if (d < today) return true;
+    if (closedOn(day)) return true;
     // Today is closed once the last bookable slot is no longer in the future
     const now = new Date();
     return isSameLocalDay(d, now) && minutesSinceMidnight(now) >= lastSlot;
@@ -206,6 +233,7 @@ function CalendarPicker({
               ))}
             {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
               const disabled = isDisabled(day);
+              const closedRange = closedOn(day);
               const sel = isSelected(day);
               const tod = isToday(day);
               return (
@@ -215,7 +243,8 @@ function CalendarPicker({
                   disabled={disabled}
                   onClick={() => select(day)}
                   aria-pressed={sel}
-                  aria-label={`${day} ${MONTH_NAMES[viewMonth]}`}
+                  aria-label={`${day} ${MONTH_NAMES[viewMonth]}${closedRange ? `, no bookings${closedRange.reason ? ` (${closedRange.reason})` : ""}` : ""}`}
+                  title={closedRange ? `No bookings${closedRange.reason ? `: ${closedRange.reason}` : ""}` : undefined}
                   className="w-9 h-9 mx-auto flex items-center justify-center text-[0.9375rem] tabular-nums transition-colors"
                   style={{
                     color: sel ? "var(--on-pen)" : "var(--ink)",
@@ -376,6 +405,10 @@ const ReservationForm = ({
         : undefined,
     );
   const slots = windowFor(formData.date);
+  // Days the chosen branch takes no bookings, and the ones still ahead (listed under the calendar)
+  const closed = closedRanges(activeTenant);
+  const todayKey = restaurantDateKey(new Date());
+  const upcomingClosed = closed.filter((r) => r.to >= todayKey).slice(0, 4);
   const todaySlots = windowFor("");
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -402,6 +435,9 @@ const ReservationForm = ({
     if (selectedDate < today) {
       return "Date must be today or later";
     }
+
+    const closedRange = closedRangeOn(closed, date);
+    if (closedRange) return closedMessage(closedRange);
 
     if (
       isSameLocalDay(selectedDate, today) &&
@@ -533,9 +569,12 @@ const ReservationForm = ({
         notes: "",
       });
       setErrors({});
-    } catch {
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "";
       setToast({
-        message: "We could not submit the reservation. Please check the details and try again.",
+        message: /not taking bookings/i.test(message)
+          ? message
+          : "We could not submit the reservation. Please check the details and try again.",
         type: "error",
       });
     } finally {
@@ -692,6 +731,7 @@ const ReservationForm = ({
                 <label htmlFor="date" className="hs-label">Day</label>
                 <CalendarPicker
                   lastSlot={todaySlots.last}
+                  closed={closed}
                   value={formData.date}
                   hasError={!!errors.date}
                   onChange={(value) => {
@@ -708,6 +748,15 @@ const ReservationForm = ({
                   }}
                 />
                 {errors.date && <p className="hs-error">{errors.date}</p>}
+                {upcomingClosed.length > 0 && (
+                  <p className="hs-meta mt-1">
+                    No bookings on{" "}
+                    {upcomingClosed
+                      .map((r) => `${rangeText(r)}${r.reason ? ` (${r.reason})` : ""}`)
+                      .join(", ")}
+                    .
+                  </p>
+                )}
               </div>
 
               <div className="hs-field">

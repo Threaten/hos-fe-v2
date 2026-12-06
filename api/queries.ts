@@ -192,6 +192,8 @@ export interface Tenant {
   openingHours?: string;
   /** Saturday and Sunday, when different from `openingHours` */
   weekendHours?: string | null;
+  /** Days the branch takes no bookings from the website (a private event…); dates as ISO strings */
+  closedDates?: { from: string; to?: string | null; reason?: string | null }[] | null;
   meta?: {
     title?: string;
     description?: string;
@@ -279,6 +281,11 @@ const GET_TENANTS = `
         status
         openingHours
         weekendHours
+        closedDates {
+          from
+          to
+          reason
+        }
         photoSets {
           id
           title
@@ -381,6 +388,11 @@ const GET_TENANT = `
         status
         openingHours
         weekendHours
+        closedDates {
+          from
+          to
+          reason
+        }
         photoSets {
           id
           title

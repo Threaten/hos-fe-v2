@@ -185,3 +185,38 @@ export function isReservationClosed(branch?: { status?: string } | null): boolea
   const status = normalizeStatus(branch?.status);
   return status === "closed" || status === "temporarily-closed";
 }
+
+/**
+ * Days a branch takes no bookings from the website (CMS: Branch, Bookings tab). Each row is
+ * one day, or a run of days to `to`. The CMS stores them as moments; they are read as
+ * calendar days in Vietnam time and compared as "YYYY-MM-DD".
+ */
+export type ClosedDate = { from: string; to?: string | null; reason?: string | null };
+export type ClosedRange = { from: string; to: string; reason?: string };
+
+/** "YYYY-MM-DD" of a moment, in Vietnam time */
+export function restaurantDateKey(value: string | Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: RESTAURANT_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(value));
+}
+
+/** The closed days as day ranges, sorted, without unreadable rows */
+export function closedRanges(branch?: { closedDates?: ClosedDate[] | null } | null): ClosedRange[] {
+  const out: ClosedRange[] = [];
+  for (const row of branch?.closedDates ?? []) {
+    if (!row?.from || Number.isNaN(new Date(row.from).getTime())) continue;
+    const from = restaurantDateKey(row.from);
+    const to = row.to && !Number.isNaN(new Date(row.to).getTime()) ? restaurantDateKey(row.to) : from;
+    out.push({ from, to: to < from ? from : to, reason: row.reason?.trim() || undefined });
+  }
+  return out.sort((a, b) => a.from.localeCompare(b.from));
+}
+
+/** The range covering `dateKey` ("YYYY-MM-DD"), if the branch takes no bookings that day */
+export function closedRangeOn(ranges: ClosedRange[], dateKey: string): ClosedRange | null {
+  return ranges.find((r) => dateKey >= r.from && dateKey <= r.to) ?? null;
+}
