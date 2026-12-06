@@ -187,8 +187,8 @@ export function isReservationClosed(branch?: { status?: string } | null): boolea
 }
 
 /**
- * Days a branch takes no bookings from the website (CMS: Branch, Bookings tab). Each row is
- * one day, or a run of days to `to`. The CMS stores them as moments; they are read as
+ * Days a branch takes no bookings from the website (CMS: Days without bookings, under
+ * Reservations). Each record is one day, or a run of days to `to`. The CMS stores them as moments; they are read as
  * calendar days in Vietnam time and compared as "YYYY-MM-DD".
  */
 export type ClosedDate = { from: string; to?: string | null; reason?: string | null };
@@ -205,9 +205,9 @@ export function restaurantDateKey(value: string | Date): string {
 }
 
 /** The closed days as day ranges, sorted, without unreadable rows */
-export function closedRanges(branch?: { closedDates?: ClosedDate[] | null } | null): ClosedRange[] {
+export function closedRanges(rows?: ClosedDate[] | null): ClosedRange[] {
   const out: ClosedRange[] = [];
-  for (const row of branch?.closedDates ?? []) {
+  for (const row of rows ?? []) {
     if (!row?.from || Number.isNaN(new Date(row.from).getTime())) continue;
     const from = restaurantDateKey(row.from);
     const to = row.to && !Number.isNaN(new Date(row.to).getTime()) ? restaurantDateKey(row.to) : from;

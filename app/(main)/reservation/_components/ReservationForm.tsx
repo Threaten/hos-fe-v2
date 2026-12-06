@@ -274,6 +274,8 @@ import {
   getCustomerByPhone,
   createCustomer,
   createReservation,
+  fetchClosedDays,
+  type ClosedDay,
   type Tenant,
 } from "@/api/queries";
 import VisitNotes from "../../components/VisitNotes";
@@ -406,7 +408,18 @@ const ReservationForm = ({
     );
   const slots = windowFor(formData.date);
   // Days the chosen branch takes no bookings, and the ones still ahead (listed under the calendar)
-  const closed = closedRanges(activeTenant);
+  const [closedDays, setClosedDays] = useState<ClosedDay[]>([]);
+  useEffect(() => {
+    if (!activeTenant?.id) return;
+    let live = true;
+    fetchClosedDays(activeTenant.id)
+      .then((days) => live && setClosedDays(days))
+      .catch(() => live && setClosedDays([]));
+    return () => {
+      live = false;
+    };
+  }, [activeTenant?.id]);
+  const closed = closedRanges(closedDays);
   const todayKey = restaurantDateKey(new Date());
   const upcomingClosed = closed.filter((r) => r.to >= todayKey).slice(0, 4);
   const todaySlots = windowFor("");

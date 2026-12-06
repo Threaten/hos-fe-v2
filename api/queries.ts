@@ -192,8 +192,6 @@ export interface Tenant {
   openingHours?: string;
   /** Saturday and Sunday, when different from `openingHours` */
   weekendHours?: string | null;
-  /** Days the branch takes no bookings from the website (a private event…); dates as ISO strings */
-  closedDates?: { from: string; to?: string | null; reason?: string | null }[] | null;
   meta?: {
     title?: string;
     description?: string;
@@ -281,11 +279,6 @@ const GET_TENANTS = `
         status
         openingHours
         weekendHours
-        closedDates {
-          from
-          to
-          reason
-        }
         photoSets {
           id
           title
@@ -388,11 +381,6 @@ const GET_TENANT = `
         status
         openingHours
         weekendHours
-        closedDates {
-          from
-          to
-          reason
-        }
         photoSets {
           id
           title
@@ -644,6 +632,33 @@ export const getMenuSource = (tenant?: Pick<Tenant, "menu" | "menuPages"> | null
     .map((p) => p.image)
     .filter((img): img is NonNullable<typeof img> => Boolean(img?.url));
   return { file: pages[0] ?? tenant?.menu ?? null, pages };
+};
+
+/**
+ * Days a branch takes no bookings from the website (CMS: Days without bookings, under
+ * Reservations). Dates are ISO strings; the form reads them as days in Vietnam time.
+ */
+export type ClosedDay = { from: string; to?: string | null; reason?: string | null };
+
+const GET_CLOSED_DAYS = `
+  query getClosedDays($branch: JSON) {
+    ClosedDays(where: { branch: { equals: $branch } }, limit: 200, sort: "from") {
+      docs {
+        from
+        to
+        reason
+      }
+    }
+  }
+`;
+
+export const fetchClosedDays = async (branchId: string): Promise<ClosedDay[]> => {
+  const data = await gqlFetch<{ ClosedDays?: { docs: ClosedDay[] } }>(GET_CLOSED_DAYS, { branch: branchId });
+  if (data?.ClosedDays?.docs) return data.ClosedDays.docs;
+  const rest = await restFetch<{ docs: ClosedDay[] }>(
+    `/api/closed-days?where[branch][equals]=${encodeURIComponent(branchId)}&limit=200&depth=0&sort=from`,
+  );
+  return rest?.docs ?? [];
 };
 
 /* END OF QUERIES */
