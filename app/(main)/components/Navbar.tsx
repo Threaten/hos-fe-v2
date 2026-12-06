@@ -9,13 +9,16 @@ import OpeningStatus from "@/app/components/OpeningStatus";
 import BranchSwitcher, { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
-import { useT } from "@/app/i18n/useT";
+import { useLang, useT } from "@/app/i18n/useT";
+import { articlePath } from "@/app/utils/articles";
 
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/menu", label: "Menu" },
+  // The journal, in the page's language: /journal or /vi/bai-viet
+  { href: "journal", label: "Journal" },
   // { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
@@ -27,6 +30,9 @@ export default function Navbar() {
   const branches = useBranches();
   const brandName = (tenant?.name ?? "House of Senses").toLowerCase();
   const t = useT();
+  const lang = useLang();
+  const journal = articlePath(lang);
+  const navLinks = NAV_LINKS.map((link) => (link.href === "journal" ? { ...link, href: journal } : link));
 
   // Close the mobile menu on navigation and lock page scroll while it is open
   useEffect(() => setIsMenuOpen(false), [pathname]);
@@ -38,7 +44,8 @@ export default function Navbar() {
   }, [isMenuOpen]);
 
   const toggleMenu = () => setIsMenuOpen((v) => !v);
-  const isActive = (href: string) => (href === "/" ? pathname === "/" || pathname === "/home" : pathname === href);
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" || pathname === "/home" : href === journal ? pathname.startsWith(journal) : pathname === href;
 
   return (
     <>
@@ -46,7 +53,7 @@ export default function Navbar() {
         <div className="h-full grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
           {/* Desktop: page links on the left */}
           <ul className="hidden lg:flex items-center gap-6 justify-self-start">
-            {NAV_LINKS.map(({ href, label }) => (
+            {navLinks.map(({ href, label }) => (
               <li key={href}>
                 <Link
                   href={href}
@@ -121,7 +128,7 @@ export default function Navbar() {
 
         <nav aria-label={t("Main navigation menu")} className="flex-1 overflow-y-auto hos-gutter pt-10 pb-8 flex flex-col">
           <ul className="flex flex-col">
-            {NAV_LINKS.map(({ href, label }, i) => (
+            {navLinks.map(({ href, label }, i) => (
               <li key={href} className="hos-menu-item" style={{ "--i": i } as React.CSSProperties}>
                 <Link
                   href={href}
