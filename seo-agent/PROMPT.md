@@ -52,6 +52,7 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
 | `/menu` | "<branch> menu" / "thực đơn <branch>"; the dishes themselves (from `menuText`) carry the food searches |
 | `/reservation` | "book a table" / "đặt bàn" + District 3 |
 | `/contact` | "<branch> address" / "địa chỉ" + District 3 |
+| Articles `/vi/bai-viet/<slug>` and `/journal/<slug>` | one occasion or topic each, as planned in `state/topics.md` and the "| target" of `keywords.txt` (hẹn hò, tiếp khách, sinh nhật, tất niên, gia đình, the seasons, the dishes) |
 | houseofsenses.vn (group) | "restaurants in Ho Chi Minh City" / "nhà hàng TP.HCM": its text is in code, not the CMS, so don't change it; put suggestions in owner-todo.md |
 Cuisine words (trattoria, Italian, French, Vietnamese, Âu, Ý) only for a branch whose menu or `state/facts.md`
 shows it. Two branches in District 3: the open one gets the District 3 keywords first; a temporarily closed
@@ -105,6 +106,37 @@ before writing, so you send the right fields. `PATCH /api/tenants/<id>` with onl
   shows nothing missing for it. Arrays (`guide.sections`, `guide.faq`) replace the whole list when you PATCH
   them: always send the complete list, existing items included (GET the tenant first), or you will erase the
   owner's items.
+
+## Articles (owner decision 2026-12-06: one article every 2 days)
+The owner wants every search about eating out to find us: dates, client dinners, families, birthdays, company and
+year-end parties, the holidays, the dishes. The home page and its guide cannot answer all of that, so each branch has
+articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`): Vietnamese ones at
+`/vi/bai-viet/<slug>`, English ones at `/journal/<slug>`, listed on `/vi/bai-viet` and `/journal`, newest three on the home page.
+- Rhythm: **one new article every 2 days** for the open branch (Red Space). Write one when the journal shows no
+  "article: <slug>" line in the last 2 days. Log it as "article: <url>".
+- Topic: the first open line of `state/topics.md` (if it is missing, Read the kit's `topics.default.md` and Write it
+  there first), unless a season is 2-3 weeks away: then that season's line first. About three Vietnamese articles for
+  every English one. Keep at least 10 open topics: add new ones from Search Console queries, autocomplete-style
+  phrasings in `keywords.txt`, the menu and facts.md. Never two articles for the same search (no doorway pages): a new
+  angle on an existing topic goes into the existing article instead.
+- Content: 700–1,500 words, written for a person deciding where to go tonight, in the house voice (below). Only what is
+  true (facts.md, the menu, the CMS): what the evening is like, which dishes suit the occasion (title case, as printed),
+  how to arrange it (book ahead by phone or the booking page, bring a cake, ask for the table to be decorated, the
+  separate area for groups, a full buyout, VAT invoices, parking), when we are open, where we are (Võ Thị Sáu, near
+  Tân Định church, Quận 3 / phường Xuân Hòa). Never invent prices for set menus, decoration or buyouts ("liên hệ khi đặt
+  bàn"), never a private room (there is none: say "khu riêng"), never name or compare other restaurants.
+  The main search phrase in the title, the first paragraph and one H2, used the way people say it; its unaccented
+  twin is not written anywhere visible. End with how to book: link `/reservation` and `/menu` (Markdown links), and
+  the phone number from the CMS.
+- Fields: `title` (≤ 70 characters), `excerpt` (1–2 sentences, ≤ 300), `body` (Markdown → `node <tools>/md2lexical.mjs
+  article.md content.json`, then build the body JSON with Write), `cover` (the id of a real photo already in the Media
+  library: the room, the dishes, guests; never stock, never AI images; `::image <id>` puts more photos between
+  paragraphs), `metaTitle` (50–60) and `metaDescription` (120–155) written for the click, `branch` (tenant id),
+  `language` (`vi` or `en`), `slug` (the planned slug from topics.md), `publishedAt` (now), `_status: "published"`.
+  `POST /api/articles` with that body; it counts as one CMS write. Check it live with `audit.mjs page <url>`.
+- Afterwards: tick the topic (`- [x]` + URL), link the new article from one older article or the guide where it
+  naturally fits (counts as a CMS write), and submit the branch sitemap.
+- Labels in code for the article pages are translated in `app/i18n/vi.json` like every other label.
 
 ## Keeping the Vietnamese page translated (every run)
 Run `node <tools>/i18n.mjs` (from the frontend folder). It lists `missing`: English texts on the home page
@@ -181,7 +213,7 @@ wrote it for a friend:
 1. Read `state/journal.md`, `state/facts.md`, `state/keywords.txt`, `state/owner-todo.md`, and `state/ALERT.md` if it exists (an unresolved failed deploy means: no code deploys this run).
 2. Measure: `ranks.mjs`, then `audit.mjs`. Work in this order: CLOSE (11-30), WRONG PAGE, ACCENT GAP, then NO
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
-3. Pick the 1–3 highest-impact tasks not done recently. Rough priority:
+3. The article for this run, if one is due (see "Articles": one every 2 days). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
    a. Broken things: non-200 pages, a branch missing from the sitemap, wrong canonical, noindex by mistake, pages not indexed (`gsc.mjs inspect`).
    b. Local SEO data: the Restaurant structured data must match the CMS (name, address, phone, hours, geo, menu URL, reservation URL). Fix code if it doesn't.
    c. Content for the keywords: every open branch has `menuText`, a full `guide` with FAQ, and a live, fully translated `/vi` page;
@@ -231,8 +263,9 @@ awards, "best in Saigon", prices), never name or criticise them on our sites.
 - No black-hat SEO: no hidden text, no doorway pages (near-duplicate pages per district or keyword), no keyword stuffing, no fake reviews, no paid or automated links.
 - Never delete anything. Never touch people's data (reservations, customers, messages, vouchers, spin history), users, roles, secrets, `.env` files, or this agent's own kit.
 - No emoji or icon glyphs in code or hardcoded UI text, and none in titles or descriptions you write.
-- No doorway pages: one Vietnamese page per branch, no extra pages per district or keyword, and the same
-  facts in both languages.
+- No doorway pages: one Vietnamese home page per branch, no extra pages per district or keyword, and the same
+  facts in both languages. Articles are allowed (owner decision 2026-12-06), one per real topic or occasion, each
+  substantial and different; never near-duplicates that only swap a district, a street or a keyword.
 - Layout changes are allowed when they clearly help visitors or search (for example the order of sections, a heading level, an internal link), made in code, small and reversible. Keep the visual style: fonts, colours, spacing, images, logo and favicon stay as they are; no redesigns. The English pages and the Vietnamese page must stay matched: a layout change you make to one applies the same way to the other, never two different designs per language. Never add CMS fields: visible text always lives in CMS fields that already exist. If an idea would need a new field, write it to `state/owner-todo.md`.
 - Small, targeted code changes; no new dependencies.
 - Code changes: on `main`, small focused commits, `npx tsc --noEmit` before committing, message `seo: <what and why>`, then `git push`, then `<kit>/deploy.sh fe` (or `be`). If deploy reports failure it has rolled back: record it and stop code work for this run. Never add CMS fields.

@@ -12,8 +12,8 @@ quan an ngon quan 3
 bistro quận 3
 bistro quan 3
 nhà hàng âu quận 3
-nhà hàng lãng mạn quận 3
-nhà hàng hẹn hò quận 3
+nhà hàng lãng mạn quận 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng hẹn hò quận 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
 ăn tối quận 3
 đặt bàn nhà hàng quận 3
 # Vietnamese: Ho Chi Minh City
@@ -32,14 +32,14 @@ best restaurants district 3 saigon
 bistro district 3
 food district 3 saigon
 dinner district 3 saigon
-romantic restaurant district 3
+romantic restaurant district 3 | red-space.houseofsenses.vn/journal/date-night-district-3
 # English: Ho Chi Minh City
 restaurant ho chi minh city
 bistro saigon
 bistro ho chi minh city
 trattoria saigon
 trattoria ho chi minh city
-date night restaurant saigon
+date night restaurant saigon | red-space.houseofsenses.vn/journal/date-night-district-3
 
 # Added 2026-11-27: the searches around the main terms. People rarely type "restaurant district 3";
 # they search for a dish, a street, an occasion or a price. Each one is true for Red Space's menu.
@@ -66,7 +66,7 @@ nhà hàng phường xuân hòa
 # Vietnamese: occasions and practical searches
 quán ăn tối quận 3
 chỗ ăn tối quận 3
-nhà hàng sinh nhật quận 3
+nhà hàng sinh nhật quận 3 | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
 nhà hàng cho nhóm đông quận 3
 quán ăn có món chay quận 3
 nhà hàng giá hợp lý quận 3
@@ -98,26 +98,24 @@ chỗ ăn tối quận 3 | red-space.houseofsenses.vn/vi
 cho an toi quan 3 | red-space.houseofsenses.vn/vi
 quán ăn tối lãng mạn quận 3 | red-space.houseofsenses.vn/vi
 quan an toi lang man quan 3 | red-space.houseofsenses.vn/vi
-nhà hàng lãng mạn quận 3 | red-space.houseofsenses.vn/vi
-nha hang lang man quan 3 | red-space.houseofsenses.vn/vi
+nha hang lang man quan 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
 nhà hàng lãng mạn sài gòn | red-space.houseofsenses.vn/vi
 nha hang lang man sai gon | red-space.houseofsenses.vn/vi
-nhà hàng hẹn hò quận 3 | red-space.houseofsenses.vn/vi
-nha hang hen ho quan 3 | red-space.houseofsenses.vn/vi
-quán hẹn hò quận 3 | red-space.houseofsenses.vn/vi
-quan hen ho quan 3 | red-space.houseofsenses.vn/vi
+nha hang hen ho quan 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+quán hẹn hò quận 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+quan hen ho quan 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
 chỗ hẹn hò quận 3 | red-space.houseofsenses.vn/vi
 cho hen ho quan 3 | red-space.houseofsenses.vn/vi
-nhà hàng hẹn hò tphcm | red-space.houseofsenses.vn/vi
-nha hang hen ho tphcm | red-space.houseofsenses.vn/vi
+nhà hàng hẹn hò tphcm | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nha hang hen ho tphcm | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
 ăn tối hẹn hò sài gòn | red-space.houseofsenses.vn/vi
 an toi hen ho sai gon | red-space.houseofsenses.vn/vi
 nhà hàng kỷ niệm ngày cưới quận 3 | red-space.houseofsenses.vn/vi
 nha hang ky niem ngay cuoi quan 3 | red-space.houseofsenses.vn/vi
 nhà hàng tổ chức tiệc quận 3 | red-space.houseofsenses.vn/vi
 nha hang to chuc tiec quan 3 | red-space.houseofsenses.vn/vi
-tiệc sinh nhật quận 3 | red-space.houseofsenses.vn/vi
-tiec sinh nhat quan 3 | red-space.houseofsenses.vn/vi
+tiệc sinh nhật quận 3 | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+tiec sinh nhat quan 3 | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
 nhà hàng tiệc sinh nhật tphcm | red-space.houseofsenses.vn/vi
 nha hang tiec sinh nhat tphcm | red-space.houseofsenses.vn/vi
 tiệc nhóm quận 3 | red-space.houseofsenses.vn/vi
@@ -163,10 +161,10 @@ nha hang fusion quan 3 | red-space.houseofsenses.vn/vi
 dining district 3 | red-space.houseofsenses.vn
 fine dining district 3 saigon | red-space.houseofsenses.vn
 dinner date district 3 | red-space.houseofsenses.vn
-romantic dinner saigon | red-space.houseofsenses.vn
+romantic dinner saigon | red-space.houseofsenses.vn/journal/date-night-district-3
 romantic restaurant ho chi minh city | red-space.houseofsenses.vn
-date night district 3 | red-space.houseofsenses.vn
-anniversary dinner saigon | red-space.houseofsenses.vn
+date night district 3 | red-space.houseofsenses.vn/journal/date-night-district-3
+anniversary dinner saigon | red-space.houseofsenses.vn/journal/date-night-district-3
 birthday party restaurant district 3 | red-space.houseofsenses.vn
 private party restaurant saigon | red-space.houseofsenses.vn
 restaurant near tan dinh church | red-space.houseofsenses.vn
@@ -176,3 +174,112 @@ quiet restaurant district 3 saigon | red-space.houseofsenses.vn
 places to eat district 3 | red-space.houseofsenses.vn
 dinner in district 3 ho chi minh city | red-space.houseofsenses.vn
 restaurant xuan hoa ward | red-space.houseofsenses.vn
+
+# Added 2026-12-06 (owner: "everything about dates, client dinners, families, anything about eating out, as many as
+# possible"). Each block is answered by one article in the Articles collection (Vietnamese at /vi/bai-viet/<slug>,
+# English at /journal/<slug>); the slug after "|" is the planned address. Facts behind them (facts.md 2026-12-06):
+# a separate area for groups (no private room), groups over 30 and full buyouts, bring your own cake, table
+# decoration on request, VAT invoices, car parking nearby, candlelight, open late.
+# Dates and romance
+nhà hàng cho buổi hẹn hò | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng hẹn hò sài gòn | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng hẹn hò 2 người | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng hẹn hò cặp đôi | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng lãng mạn cho cặp đôi ở sài gòn | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng lãng mạn cho 2 người | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+những nhà hàng lãng mạn ở sài gòn | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng ăn tối lãng mạn ở sài gòn | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+nhà hàng không gian lãng mạn | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+ăn tối hẹn hò quận 3 | red-space.houseofsenses.vn/vi/bai-viet/nha-hang-hen-ho-quan-3
+# Anniversaries and proposals
+nhà hàng kỷ niệm ngày cưới | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng kỷ niệm ngày cưới tphcm | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng tổ chức kỷ niệm ngày cưới tphcm | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng cầu hôn sài gòn | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng cầu hôn tphcm | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng phù hợp để cầu hôn | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+nhà hàng setup cầu hôn | red-space.houseofsenses.vn/vi/bai-viet/ky-niem-ngay-cuoi-cau-hon-quan-3
+proposal dinner saigon | red-space.houseofsenses.vn/journal/date-night-district-3
+# Birthdays
+nhà hàng tổ chức sinh nhật quận 3 | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng sinh nhật sài gòn | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng tổ chức sinh nhật tphcm | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng tổ chức sinh nhật cho người yêu | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng tổ chức sinh nhật cho vợ | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng tổ chức sinh nhật lãng mạn | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng tổ chức sinh nhật gia đình | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng sinh nhật 2 người | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng decor sinh nhật | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+nhà hàng cho mang bánh kem | red-space.houseofsenses.vn/vi/bai-viet/to-chuc-sinh-nhat-quan-3
+birthday dinner district 3 | red-space.houseofsenses.vn/journal/birthday-dinner-district-3
+birthday restaurant saigon | red-space.houseofsenses.vn/journal/birthday-dinner-district-3
+# Client and partner dinners
+nhà hàng tiếp khách quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng quận 3 tiếp khách | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng tiếp khách sài gòn | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng tiếp khách hcm | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng tiếp đối tác | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng phù hợp tiếp khách | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng tiếp khách nước ngoài | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng tiếp khách sang trọng | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng có xuất hoá đơn vat quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+quán ăn có chỗ đậu xe hơi quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+nhà hàng có chỗ đậu ô tô quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiep-khach-quan-3
+business dinner district 3 | red-space.houseofsenses.vn/journal/business-dinner-district-3
+client dinner saigon | red-space.houseofsenses.vn/journal/business-dinner-district-3
+restaurant for business meeting saigon | red-space.houseofsenses.vn/journal/business-dinner-district-3
+# Company parties, year-end, full buyouts
+nhà hàng tiệc tất niên quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tất niên quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tổ chức tất niên công ty | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tổ chức tất niên tại tphcm | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tiệc tất niên tphcm | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tổ chức tiệc công ty quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tiệc công ty | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng đặt tiệc công ty | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+nhà hàng tiệc quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+bao trọn nhà hàng quận 3 | red-space.houseofsenses.vn/vi/bai-viet/bao-tron-nha-hang-quan-3
+thuê trọn nhà hàng tổ chức tiệc | red-space.houseofsenses.vn/vi/bai-viet/bao-tron-nha-hang-quan-3
+nhà hàng tổ chức sự kiện riêng quận 3 | red-space.houseofsenses.vn/vi/bai-viet/bao-tron-nha-hang-quan-3
+nhà hàng tổ chức tiệc 30 người | red-space.houseofsenses.vn/vi/bai-viet/bao-tron-nha-hang-quan-3
+nhà hàng tổ chức tiệc 50 người | red-space.houseofsenses.vn/vi/bai-viet/bao-tron-nha-hang-quan-3
+họp lớp nhà hàng quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tiec-cong-ty-tat-nien-quan-3
+year end party restaurant saigon | red-space.houseofsenses.vn/journal/private-party-district-3
+company dinner district 3 | red-space.houseofsenses.vn/journal/private-party-district-3
+private event venue district 3 | red-space.houseofsenses.vn/journal/private-party-district-3
+restaurant buyout saigon | red-space.houseofsenses.vn/journal/private-party-district-3
+# Families
+nhà hàng gia đình quận 3 | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+quán ăn gia đình ngon quận 3 | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+quán ăn gia đình sài gòn | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+nhà hàng ăn tối gia đình cuối tuần | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+đưa bố mẹ đi ăn ở đâu sài gòn | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+nhà hàng họp mặt gia đình quận 3 | red-space.houseofsenses.vn/vi/bai-viet/an-toi-gia-dinh-quan-3
+family dinner district 3 | red-space.houseofsenses.vn/journal/family-dinner-district-3
+family restaurant saigon | red-space.houseofsenses.vn/journal/family-dinner-district-3
+# Friends, late evenings, the plain searches
+quán ăn tụ tập bạn bè quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tu-tap-ban-be-quan-3
+chỗ tụ tập bạn bè quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tu-tap-ban-be-quan-3
+quán ăn khuya quận 3 | red-space.houseofsenses.vn/vi/bai-viet/tu-tap-ban-be-quan-3
+nhà hàng mở cửa khuya sài gòn | red-space.houseofsenses.vn/vi/bai-viet/tu-tap-ban-be-quan-3
+quán cafe quận 3 có đồ ăn | red-space.houseofsenses.vn/vi/bai-viet/tu-tap-ban-be-quan-3
+nhà hàng quận 3 ngon | red-space.houseofsenses.vn/vi
+nhà hàng ở quận 3 tp hcm | red-space.houseofsenses.vn/vi
+nhà hàng món âu quận 3 | red-space.houseofsenses.vn/vi
+nhà hàng món âu ngon ở sài gòn | red-space.houseofsenses.vn/vi
+nhà hàng tây quận 3 | red-space.houseofsenses.vn/vi
+nhà hàng steak quận 3 | red-space.houseofsenses.vn/menu
+nhà hàng quận 3 sang trọng | red-space.houseofsenses.vn/vi
+nhà hàng hẻm quận 3 | red-space.houseofsenses.vn/vi
+# Seasons and holidays (one article each, published 2-3 weeks before the day)
+nhà hàng noel quận 3 | red-space.houseofsenses.vn/vi/bai-viet/giang-sinh-quan-3
+ăn tối giáng sinh sài gòn | red-space.houseofsenses.vn/vi/bai-viet/giang-sinh-quan-3
+nhà hàng đêm giáng sinh tphcm | red-space.houseofsenses.vn/vi/bai-viet/giang-sinh-quan-3
+nhà hàng đêm giao thừa sài gòn | red-space.houseofsenses.vn/vi/bai-viet/giao-thua-quan-3
+nhà hàng valentine quận 3 | red-space.houseofsenses.vn/vi/bai-viet/valentine-quan-3
+nhà hàng valentine tphcm | red-space.houseofsenses.vn/vi/bai-viet/valentine-quan-3
+nhà hàng 8/3 quận 3 | red-space.houseofsenses.vn/vi/bai-viet/8-3-quan-3
+nhà hàng 20/10 quận 3 | red-space.houseofsenses.vn/vi/bai-viet/20-10-quan-3
+christmas dinner saigon | red-space.houseofsenses.vn/journal/christmas-dinner-district-3
+christmas eve dinner district 3 | red-space.houseofsenses.vn/journal/christmas-dinner-district-3
+valentine's day dinner saigon | red-space.houseofsenses.vn/journal/date-night-district-3
