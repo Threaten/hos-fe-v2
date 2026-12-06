@@ -191,15 +191,29 @@ const Footer: React.FC = () => {
         </section>
       )}
 
-      {/* Fine print */}
-      <div className="hos-gutter mt-10 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center sm:text-left text-[1.125rem] tracking-[-0.01em]" style={{ color: "var(--ink-faint)" }}>
-        <p>&copy; {new Date().getFullYear()} House of Senses</p>
-        <p className="sm:text-center">
-          <a href="https://houseofsenses.vn" className="hover:opacity-60 transition-opacity duration-300">
+      {/* Fine print: one line on wide screens (copyright, legal pages, site and language);
+          the legal pages drop to their own line where the row gets too narrow */}
+      <div
+        className="hos-gutter mt-10 flex flex-col items-center gap-y-2 sm:grid sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline xl:grid-cols-[auto_minmax(0,1fr)_auto] gap-x-10 text-center sm:text-left text-[1.125rem] tracking-[-0.01em]"
+        style={{ color: "var(--ink-faint)" }}
+      >
+        <p className="whitespace-nowrap sm:col-start-1 sm:row-start-1">&copy; {new Date().getFullYear()} House of Senses</p>
+        {legalLinks.length > 0 && (
+          <nav
+            aria-label={t("Legal")}
+            className="flex flex-wrap justify-center sm:justify-start xl:justify-center gap-x-6 gap-y-1 sm:col-span-2 sm:row-start-2 xl:col-span-1 xl:col-start-2 xl:row-start-1"
+          >
+            {legalLinks.map((link) => (
+              <Link key={link.kind} href={link.href} className="whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
+                {link.title}
+              </Link>
+            ))}
+          </nav>
+        )}
+        <p className="flex flex-wrap gap-x-5 justify-center sm:justify-end sm:col-start-2 sm:row-start-1 xl:col-start-3">
+          <a href="https://houseofsenses.vn" className="whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
             houseofsenses.vn
           </a>
-        </p>
-        <p className="sm:text-right flex gap-5 justify-center sm:justify-end">
           {/* Link to the branch's page in Vietnamese, when it is switched on in the CMS */}
           {lang === "vi" ? (
             <Link href="/" scroll={false} onClick={(e) => switchLanguageInPlace(e, "en")} hrefLang="en" lang="en" className="hover:opacity-60 transition-opacity duration-300">
@@ -207,7 +221,7 @@ const Footer: React.FC = () => {
             </Link>
           ) : (
             tenant?.vi?.enabled && (
-              <Link href="/vi" scroll={false} onClick={(e) => switchLanguageInPlace(e, "vi")} hrefLang="vi" lang="vi" className="hover:opacity-60 transition-opacity duration-300">
+              <Link href="/vi" scroll={false} onClick={(e) => switchLanguageInPlace(e, "vi")} hrefLang="vi" lang="vi" className="whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
                 Tiếng Việt
               </Link>
             )
@@ -215,23 +229,9 @@ const Footer: React.FC = () => {
           <span>Saigon</span>
         </p>
       </div>
-      {/* Privacy policy and terms of use: a row of their own, so the fine print above stays on one line */}
-      {legalLinks.length > 0 && (
-        <nav
-          aria-label={t("Legal")}
-          className="hos-gutter mt-3 flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-1 text-[0.9375rem]"
-          style={{ color: "var(--ink-faint)" }}
-        >
-          {legalLinks.map((link) => (
-            <Link key={link.kind} href={link.href} className="whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
-              {link.title}
-            </Link>
-          ))}
-        </nav>
-      )}
       {/* The company behind the sites, as registered (CMS: Legal pages → Company) */}
       {company && (
-        <p className="hos-gutter mt-2 text-center sm:text-left text-[0.9375rem] leading-relaxed" style={{ color: "var(--ink-faint)" }}>
+        <p className="hos-gutter mt-3 text-center sm:text-left text-[0.9375rem] leading-relaxed" style={{ color: "var(--ink-faint)" }}>
           {[
             company.legalName,
             company.taxCode && `${t("Tax code")} ${company.taxCode}`,
