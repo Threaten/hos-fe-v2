@@ -193,14 +193,7 @@ const Footer: React.FC = () => {
 
       {/* Fine print */}
       <div className="hos-gutter mt-10 grid grid-cols-1 sm:grid-cols-3 gap-2 text-center sm:text-left text-[1.125rem] tracking-[-0.01em]" style={{ color: "var(--ink-faint)" }}>
-        <p className="flex flex-wrap gap-x-5 justify-center sm:justify-start">
-          <span>&copy; {new Date().getFullYear()} House of Senses</span>
-          {legalLinks.map((link) => (
-            <Link key={link.kind} href={link.href} className="hover:opacity-60 transition-opacity duration-300">
-              {link.title}
-            </Link>
-          ))}
-        </p>
+        <p>&copy; {new Date().getFullYear()} House of Senses</p>
         <p className="sm:text-center">
           <a href="https://houseofsenses.vn" className="hover:opacity-60 transition-opacity duration-300">
             houseofsenses.vn
@@ -222,9 +215,23 @@ const Footer: React.FC = () => {
           <span>Saigon</span>
         </p>
       </div>
+      {/* Privacy policy and terms of use: a row of their own, so the fine print above stays on one line */}
+      {legalLinks.length > 0 && (
+        <nav
+          aria-label={t("Legal")}
+          className="hos-gutter mt-3 flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-1 text-[0.9375rem]"
+          style={{ color: "var(--ink-faint)" }}
+        >
+          {legalLinks.map((link) => (
+            <Link key={link.kind} href={link.href} className="whitespace-nowrap hover:opacity-60 transition-opacity duration-300">
+              {link.title}
+            </Link>
+          ))}
+        </nav>
+      )}
       {/* The company behind the sites, as registered (CMS: Legal pages → Company) */}
       {company && (
-        <p className="hos-gutter mt-4 text-center sm:text-left text-[0.9375rem] leading-relaxed" style={{ color: "var(--ink-faint)" }}>
+        <p className="hos-gutter mt-2 text-center sm:text-left text-[0.9375rem] leading-relaxed" style={{ color: "var(--ink-faint)" }}>
           {[
             company.legalName,
             company.taxCode && `${t("Tax code")} ${company.taxCode}`,
