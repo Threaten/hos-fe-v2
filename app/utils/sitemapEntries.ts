@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { TENANT_PAGES } from "@/app/utils/seo";
 import { tenantSiteUrl } from "@/app/utils/tenantServer";
+import { articlePath, type Article } from "@/app/utils/articles";
 
 /** Branch pages to list, most important first */
 const PAGE_PRIORITY: Record<string, number> = {
@@ -30,6 +31,21 @@ export function tenantSitemapEntries(
       ...(lastModified ? { lastModified } : {}),
       priority,
     }));
+}
+
+/** The article list pages (a language only once it has an article) and every published article */
+export function articleSitemapEntries(domain: string, articles: Article[]): MetadataRoute.Sitemap {
+  const base = tenantSiteUrl(domain);
+  const out: MetadataRoute.Sitemap = [];
+  for (const lang of ["vi", "en"] as const) {
+    const ofLang = articles.filter((a) => a.language === lang);
+    if (!ofLang.length) continue;
+    out.push({ url: `${base}${articlePath(lang)}`, lastModified: new Date(ofLang[0].updatedAt ?? ofLang[0].publishedAt), priority: 0.7 });
+    for (const a of ofLang) {
+      out.push({ url: `${base}${articlePath(lang, a.slug)}`, lastModified: new Date(a.updatedAt ?? a.publishedAt), priority: 0.6 });
+    }
+  }
+  return out;
 }
 
 const escapeXml = (s: string) =>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
+import { buildArticleJsonLd, buildArticleListMetadata, buildArticleMetadata, buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
+import { fetchArticleServer, fetchArticlesServer, parseArticlePath, type Article } from '@/app/utils/articles'
 import { fetchTenantServer } from '@/app/utils/tenantServer'
 import { siteIcons } from '@/app/utils/siteIcon'
 import { JsonLd } from '@/app/components/JsonLd'
@@ -19,7 +20,19 @@ export async function generateMetadata({
   const { tenant: slug, slug: path } = await params
   const tenant = await fetchTenantServer(slug)
   if (!tenant) return { title: 'House of Senses', robots: { index: false } }
-  const metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
+  const articleRoute = parseArticlePath(path ?? [])
+  let metadata: Metadata
+  if (articleRoute?.slug) {
+    const article = await fetchArticleServer(tenant.id, articleRoute.lang, decodeURIComponent(articleRoute.slug))
+    metadata = article ? buildArticleMetadata(tenant, article) : { title: 'House of Senses', robots: { index: false } }
+  } else if (articleRoute) {
+    metadata = buildArticleListMetadata(tenant, articleRoute.lang)
+    // An empty list is not worth a place in search results
+    const articles = await fetchArticlesServer(tenant.id, articleRoute.lang, 1)
+    if (!articles.length) metadata = { ...metadata, robots: { index: false, follow: true } }
+  } else {
+    metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
+  }
   // The branch's own logo as its tab icon (app/utils/siteIcon.ts)
   const icons = siteIcons(tenant.logo)
   return icons ? { ...metadata, icons } : metadata
@@ -29,6 +42,12 @@ export default async function SlugLayout({ children, params }: SlugLayoutProps) 
   const { tenant: slug, slug: path } = await params
   const tenant = await fetchTenantServer(slug)
   const mainColor = tenant?.mainColor?.trim()
+  // An article page describes the article (and the restaurant behind it), not a site page
+  const articleRoute = parseArticlePath(path ?? [])
+  const article: Article | null =
+    tenant && articleRoute?.slug
+      ? await fetchArticleServer(tenant.id, articleRoute.lang, decodeURIComponent(articleRoute.slug))
+      : null
 
   return (
     <>
@@ -36,7 +55,8 @@ export default async function SlugLayout({ children, params }: SlugLayoutProps) 
       {mainColor && HEX_COLOR.test(mainColor) && (
         <style>{`:root { --color-main: ${mainColor}; }`}</style>
       )}
-      {tenant && <JsonLd data={buildTenantJsonLd(tenant, path?.[0] ?? '')} />}
+      {tenant && !articleRoute && <JsonLd data={buildTenantJsonLd(tenant, path?.[0] ?? '')} />}
+      {tenant && article && <JsonLd data={buildArticleJsonLd(tenant, article)} />}
       {children}
     </>
   )

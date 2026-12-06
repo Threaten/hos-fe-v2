@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import type { Tenant } from "@/api/queries";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { parseOpeningHours } from "@/app/utils/openingStatus";
-import { translate, translateDeep } from "@/app/i18n/translate";
+import { format, translate, translateDeep, type Lang } from "@/app/i18n/translate";
+import { articlePath, coverOf, type Article } from "@/app/utils/articles";
 import {
   SITE_URL,
   displayName,
@@ -351,6 +352,103 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
   }
 
   return { "@context": "https://schema.org", "@graph": graph };
+}
+
+/* ── Articles: /journal (English) and /vi/bai-viet (Vietnamese) ── */
+
+const INDEXABLE: Metadata["robots"] = {
+  index: true,
+  follow: true,
+  googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+};
+
+/** The list of a branch's articles in one language */
+export function buildArticleListMetadata(tenant: Tenant, lang: Lang): Metadata {
+  const name = displayName(tenant.name);
+  const baseUrl = getTenantBaseUrl(tenant.domain);
+  const url = `${baseUrl}${articlePath(lang)}`;
+  const title = tidy(format("Journal | {name}", { name }, lang));
+  const description = clamp(
+    format("Date nights, birthdays, family dinners and what is new on the menu at {name}, District 3, Ho Chi Minh City.", { name }, lang),
+  );
+  const image = tenantImage(tenant);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, siteName: name, locale: lang === "vi" ? "vi_VN" : LOCALE, type: "website", images: [{ url: image, alt: name }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: INDEXABLE,
+  };
+}
+
+function articleImage(tenant: Tenant, article: Article): string {
+  const cover = coverOf(article);
+  return (cover && resolveBackendMediaUrl(cover)) || tenantImage(tenant);
+}
+
+/** One article: its own title, description and canonical address */
+export function buildArticleMetadata(tenant: Tenant, article: Article): Metadata {
+  const name = displayName(tenant.name);
+  const baseUrl = getTenantBaseUrl(tenant.domain);
+  const url = `${baseUrl}${articlePath(article.language, article.slug)}`;
+  const title = tidy(article.metaTitle?.trim() || `${article.title} | ${name}`);
+  const description = clamp(article.metaDescription?.trim() || article.excerpt?.trim() || article.title);
+  const image = articleImage(tenant, article);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: name,
+      locale: article.language === "vi" ? "vi_VN" : LOCALE,
+      type: "article",
+      publishedTime: article.publishedAt,
+      ...(article.updatedAt ? { modifiedTime: article.updatedAt } : {}),
+      images: [{ url: image, alt: article.title }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: INDEXABLE,
+  };
+}
+
+/** schema.org for an article: a BlogPosting about the restaurant, and its breadcrumbs */
+export function buildArticleJsonLd(tenant: Tenant, article: Article): object {
+  const name = displayName(tenant.name);
+  const baseUrl = getTenantBaseUrl(tenant.domain);
+  const url = `${baseUrl}${articlePath(article.language, article.slug)}`;
+  const listName = format("Journal", {}, article.language);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: article.title.slice(0, 110),
+        description: article.metaDescription?.trim() || article.excerpt?.trim() || undefined,
+        image: articleImage(tenant, article),
+        datePublished: article.publishedAt,
+        ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
+        inLanguage: article.language,
+        mainEntityOfPage: url,
+        url,
+        author: { "@type": "Organization", name, url: `${baseUrl}/` },
+        publisher: { "@id": ORGANIZATION_ID },
+        about: { "@id": `${baseUrl}/#restaurant` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name, item: `${baseUrl}/` },
+          { "@type": "ListItem", position: 2, name: listName, item: `${baseUrl}${articlePath(article.language)}` },
+          { "@type": "ListItem", position: 3, name: article.title, item: url },
+        ],
+      },
+    ],
+  };
 }
 
 /* ── Group site: houseofsenses.vn ── */

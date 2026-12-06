@@ -1,5 +1,6 @@
 import { fetchTenantServer } from "@/app/utils/tenantServer";
-import { tenantSitemapEntries, toSitemapXml } from "@/app/utils/sitemapEntries";
+import { articleSitemapEntries, tenantSitemapEntries, toSitemapXml } from "@/app/utils/sitemapEntries";
+import { fetchArticlesServer } from "@/app/utils/articles";
 
 /**
  * {branch}.houseofsenses.vn/sitemap.xml. The middleware rewrites the subdomain
@@ -17,7 +18,9 @@ export async function GET(
   if (!tenant) return new Response("Not found", { status: 404 });
 
   const updatedAt = (tenant as { updatedAt?: string }).updatedAt;
-  return new Response(toSitemapXml(tenantSitemapEntries(tenant.domain, updatedAt, !!tenant.vi?.enabled)), {
+  const articles = await fetchArticlesServer(tenant.id, undefined, 500);
+  const entries = [...tenantSitemapEntries(tenant.domain, updatedAt, !!tenant.vi?.enabled), ...articleSitemapEntries(tenant.domain, articles)];
+  return new Response(toSitemapXml(entries), {
     headers: { "Content-Type": "application/xml; charset=utf-8" },
   });
 }

@@ -11,6 +11,7 @@ import { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import { switchLanguageInPlace, useLang, useT } from "@/app/i18n/useT";
+import { articlePath } from "@/app/utils/articles";
 
 
 /** Wordmark, map and contacts for this branch, then every other home */
@@ -99,6 +100,9 @@ const Footer: React.FC = () => {
               <p className="mt-9 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2">
                 <Link href="/menu" className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
                   {t("Menu")}
+                </Link>
+                <Link href={articlePath(lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
+                  {t("Journal")}
                 </Link>
                 <ReservationLink className="hs-ui hs-nav-link text-[1rem] inline-flex items-center gap-1.5" style={{ color: "var(--pen)" }}>
                   {t("Book a table")} <ArrowRight className="w-3 h-3" />

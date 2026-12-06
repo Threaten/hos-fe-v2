@@ -16,6 +16,10 @@ import BranchGuide from "../../../(main)/home/_components/BranchGuide";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { getMenuSource } from "@/api/queries";
 import { displayName, fetchTenantServer } from "@/app/utils/tenantServer";
+import ArticleList from "../../../(main)/journal/ArticleList";
+import ArticleView from "../../../(main)/journal/ArticleView";
+import JournalTeaser from "../../../(main)/journal/JournalTeaser";
+import { fetchArticleServer, fetchArticlesServer, parseArticlePath } from "@/app/utils/articles";
 
 interface PageProps {
   params: Promise<{ tenant: string; slug?: string[] }>;
@@ -34,6 +38,26 @@ export default async function TenantPage({ params }: PageProps) {
     return <VoucherPage code={decodeURIComponent(slug[1])} tenantDomain={tenant.domain} tenantName={tenant.name} />;
   }
 
+  // Articles: /journal and /journal/<slug> (English), /vi/bai-viet and /vi/bai-viet/<slug> (Vietnamese)
+  const articleRoute = parseArticlePath(slug);
+  if (articleRoute) {
+    if (!articleRoute.slug) {
+      const articles = await fetchArticlesServer(tenant.id, articleRoute.lang);
+      return <ArticleList tenantName={tenant.name} lang={articleRoute.lang} articles={articles} />;
+    }
+    const article = await fetchArticleServer(tenant.id, articleRoute.lang, decodeURIComponent(articleRoute.slug));
+    if (!article) notFound();
+    const more = (await fetchArticlesServer(tenant.id, articleRoute.lang, 5)).filter((a) => a.id !== article.id).slice(0, 4);
+    return <ArticleView article={article} lang={articleRoute.lang} more={more} />;
+  }
+
+  // Home (English and /vi): the newest articles in both languages, for the "From the journal" list
+  const isHome = pathname === "" || pathname === "home" || pathname === "vi";
+  const [teaserEn, teaserVi] = isHome
+    ? await Promise.all([fetchArticlesServer(tenant.id, "en", 3), fetchArticlesServer(tenant.id, "vi", 3)])
+    : [[], []];
+  const teaser = { en: teaserEn, vi: teaserVi };
+
   switch (pathname) {
     case "":
     case "home": {
@@ -43,6 +67,7 @@ export default async function TenantPage({ params }: PageProps) {
           {/* The updates modal opens over the page on load, so its image gets the bandwidth */}
           <HomeSections tenant={tenant} prioritizeImages={!hasUpdates} />
           <BranchGuide content={tenant.guide} />
+          <JournalTeaser articles={teaser} />
           <TenantHomeInteractive newMenu={tenant.newMenu ?? []} tenantName={tenant.name} />
         </>
       );
@@ -58,6 +83,7 @@ export default async function TenantPage({ params }: PageProps) {
         <>
           <HomeSections tenant={tenant} prioritizeImages={!hasUpdates} />
           <BranchGuide content={tenant.guide} />
+          <JournalTeaser articles={teaser} />
           <TenantHomeInteractive newMenu={tenant.newMenu ?? []} tenantName={tenant.name} />
         </>
       );

@@ -87,7 +87,10 @@ export function translateDeep<T>(value: T, lang: Lang = "vi"): T {
   return value;
 }
 
-/** "/vi" (and "/tenant/<branch>/vi" in development) is the Vietnamese page */
+/**
+ * "/vi" (and "/tenant/<branch>/vi" in development) is the Vietnamese home page; the Vietnamese
+ * articles (/vi/bai-viet and /vi/bai-viet/<slug>) are Vietnamese pages too.
+ */
 export function langFromPath(pathname?: string | null): Lang {
-  return /(^|\/)vi\/?$/.test(pathname ?? "") ? "vi" : "en";
+  return /(^|\/)vi(\/bai-viet(\/[^/]+)?)?\/?$/.test(pathname ?? "") ? "vi" : "en";
 }
