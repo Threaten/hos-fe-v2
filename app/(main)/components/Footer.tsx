@@ -12,6 +12,7 @@ import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
+import { pagePath } from "@/app/i18n/pages";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
 import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
 
@@ -38,7 +39,7 @@ const Footer: React.FC = () => {
       <div className="hs-shell" data-reveal>
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-4 items-start">
           <Link
-            href="/"
+            href={pagePath("home", lang)}
             className="hs-hero block text-center lg:text-left [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-80"
           >
             {name}

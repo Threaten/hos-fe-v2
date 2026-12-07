@@ -127,9 +127,12 @@ export function translateDeep<T>(value: T, lang: Lang = "vi"): T {
 
 /**
  * "/vi" (and "/tenant/<branch>/vi" in development) is the Vietnamese home page; the Vietnamese
- * articles (/vi/bai-viet and /vi/bai-viet/<slug>) and the legal pages (/vi/chinh-sach-bao-mat,
+ * pages (/vi/gioi-thieu, /vi/lien-he, /vi/hinh-anh, /vi/dat-ban: app/i18n/pages.ts), articles
+ * (/vi/bai-viet and /vi/bai-viet/<slug>) and legal pages (/vi/chinh-sach-bao-mat,
  * /vi/dieu-khoan-su-dung) are Vietnamese pages too.
  */
 export function langFromPath(pathname?: string | null): Lang {
-  return /(^|\/)vi(\/bai-viet(\/[^/]+)?|\/chinh-sach-bao-mat|\/dieu-khoan-su-dung)?\/?$/.test(pathname ?? "") ? "vi" : "en";
+  return /(^|\/)vi(\/bai-viet(\/[^/]+)?|\/(chinh-sach-bao-mat|dieu-khoan-su-dung|gioi-thieu|lien-he|hinh-anh|dat-ban))?\/?$/.test(pathname ?? "")
+    ? "vi"
+    : "en";
 }

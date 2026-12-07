@@ -24,6 +24,7 @@ import JournalTeaser from "../../../(main)/journal/JournalTeaser";
 import { fetchArticleServer, fetchArticlesServer, parseArticlePath } from "@/app/utils/articles";
 import { companyOf, fetchLegalServer, legalIn, parseLegalPath } from "@/app/utils/privacy";
 import LegalView from "../../../(main)/privacy/LegalView";
+import { pageOfViSlug } from "@/app/i18n/pages";
 
 interface PageProps {
   params: Promise<{ tenant: string; slug?: string[] }>;
@@ -80,6 +81,24 @@ export default async function TenantPage({ params }: PageProps) {
     ? await Promise.all([fetchArticlesServer(tenant.id, "en", 3), fetchArticlesServer(tenant.id, "vi", 3)])
     : [[], []];
   const teaser = { en: teaserEn, vi: teaserVi };
+
+  // Vietnamese pages: the English page under its Vietnamese address; each component
+  // translates its own words from the address (app/i18n). Only while the branch's
+  // Vietnamese pages are switched on in the CMS ("Show the Vietnamese page").
+  const viPage = pageOfViSlug(slug);
+  if (viPage) {
+    if (!tenant.vi?.enabled) notFound();
+    switch (viPage) {
+      case "about":
+        return <AboutPage />;
+      case "gallery":
+        return <GalleryPage />;
+      case "contact":
+        return <ContactForm currentTenant={tenant.domain} initialTenant={tenant} />;
+      case "reservation":
+        return <ReservationForm currentTenant={tenant.domain} />;
+    }
+  }
 
   switch (pathname) {
     case "":

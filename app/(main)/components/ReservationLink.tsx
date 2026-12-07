@@ -4,7 +4,8 @@ import React from "react";
 import Link from "next/link";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { isReservationClosed } from "@/app/utils/openingStatus";
-import { useT } from "@/app/i18n/useT";
+import { useLang, useT } from "@/app/i18n/useT";
+import { pagePath } from "@/app/i18n/pages";
 
 
 interface ReservationLinkProps {
@@ -22,6 +23,7 @@ interface ReservationLinkProps {
 export default function ReservationLink({ className = "", style, onClick, children, ...rest }: ReservationLinkProps) {
   const { tenant } = useTenant();
   const t = useT();
+  const lang = useLang();
 
   if (isReservationClosed(tenant)) {
     return (
@@ -39,7 +41,7 @@ export default function ReservationLink({ className = "", style, onClick, childr
   }
 
   return (
-    <Link href="/reservation" className={className} style={style} onClick={onClick} aria-label={rest["aria-label"]}>
+    <Link href={pagePath("reservation", lang)} className={className} style={style} onClick={onClick} aria-label={rest["aria-label"]}>
       {children}
     </Link>
   );

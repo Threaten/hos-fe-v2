@@ -5,6 +5,7 @@ import type { Tenant } from "@/api/queries";
 import OpeningStatus from "@/app/components/OpeningStatus";
 import { mapsUrl } from "@/app/utils/maps";
 import SocialIcons from "./SocialIcons";
+import { useT } from "@/app/i18n/useT";
 
 /** Details beside a form: where, when, and how to reach a branch */
 export default function VisitNotes({
@@ -14,13 +15,14 @@ export default function VisitNotes({
   tenant?: Tenant | null;
   intro?: React.ReactNode;
 }) {
+  const t = useT();
   return (
     <div className="flex flex-col gap-10">
       {intro}
       {tenant && (
         <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-x-10 gap-y-7 text-[1.125rem] leading-snug border-t pt-8" style={{ borderColor: "var(--line)" }}>
           <div className="sm:col-span-2">
-            <dt className="hs-label mb-2">Find us</dt>
+            <dt className="hs-label mb-2">{t("Find us")}</dt>
             <dd>
               <span className="hs-title block mb-1.5" style={{ color: "var(--pen)" }}>
                 {tenant.name.toLowerCase()}
@@ -34,7 +36,7 @@ export default function VisitNotes({
           </div>
           {(tenant.openingHours || tenant.status) && (
             <div>
-              <dt className="hs-label mb-2">Open</dt>
+              <dt className="hs-label mb-2">{t("Open")}</dt>
               <dd style={{ color: "var(--ink)" }}>
                 <OpeningStatus branch={tenant} showHours />
               </dd>
@@ -42,7 +44,7 @@ export default function VisitNotes({
           )}
           {tenant.phone && (
             <div>
-              <dt className="hs-label mb-2">Call</dt>
+              <dt className="hs-label mb-2">{t("Call")}</dt>
               <dd>
                 <a href={`tel:${tenant.phone.replace(/\s+/g, "")}`} className="hs-link">
                   {tenant.phone}
@@ -52,7 +54,7 @@ export default function VisitNotes({
           )}
           {tenant.email && (
             <div>
-              <dt className="hs-label mb-2">Write</dt>
+              <dt className="hs-label mb-2">{t("Write")}</dt>
               <dd>
                 <a href={`mailto:${tenant.email}`} className="hs-link [overflow-wrap:anywhere]">
                   {tenant.email}
@@ -61,7 +63,7 @@ export default function VisitNotes({
             </div>
           )}
           <div>
-            <dt className="hs-label mb-2.5">Follow</dt>
+            <dt className="hs-label mb-2.5">{t("Follow")}</dt>
             <dd style={{ color: "var(--ink)" }}>
               <SocialIcons tenant={tenant} />
             </dd>

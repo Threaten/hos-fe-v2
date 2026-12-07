@@ -4,6 +4,7 @@ import { fetchArticleServer, fetchArticlesServer, parseArticlePath, type Article
 import { displayName, fetchTenantServer } from '@/app/utils/tenantServer'
 import { fetchLegalServer, legalIn, parseLegalPath } from '@/app/utils/privacy'
 import { siteIcons } from '@/app/utils/siteIcon'
+import { pageOfViSlug } from '@/app/i18n/pages'
 import { JsonLd } from '@/app/components/JsonLd'
 
 interface SlugLayoutProps {
@@ -41,6 +42,9 @@ export async function generateMetadata({
     metadata = text
       ? buildLegalMetadata(tenant, kind, lang, text, legalIn(pages, kind, lang === 'vi' ? 'en' : 'vi'))
       : { title: 'House of Senses', robots: { index: false } }
+  } else if (pageOfViSlug(path ?? [])) {
+    // A Vietnamese page: /vi/gioi-thieu, /vi/lien-he, /vi/hinh-anh, /vi/dat-ban
+    metadata = buildTenantMetadata(tenant, pageOfViSlug(path ?? [])!, 'vi')
   } else {
     metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
   }
@@ -66,7 +70,15 @@ export default async function SlugLayout({ children, params }: SlugLayoutProps) 
       {mainColor && HEX_COLOR.test(mainColor) && (
         <style>{`:root { --color-main: ${mainColor}; }`}</style>
       )}
-      {tenant && !articleRoute && <JsonLd data={buildTenantJsonLd(tenant, path?.[0] ?? '')} />}
+      {tenant && !articleRoute && (
+        <JsonLd
+          data={
+            pageOfViSlug(path ?? [])
+              ? buildTenantJsonLd(tenant, pageOfViSlug(path ?? [])!, 'vi')
+              : buildTenantJsonLd(tenant, path?.[0] ?? '')
+          }
+        />
+      )}
       {tenant && article && <JsonLd data={buildArticleJsonLd(tenant, article)} />}
       {children}
     </>

@@ -12,16 +12,17 @@ import ReservationLink from "./ReservationLink";
 import LanguageMenu from "./LanguageMenu";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
+import { pagePath, type PageKey } from "@/app/i18n/pages";
 
 
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
-  { href: "/menu", label: "Menu" },
-  // The journal, in the page's language: /journal or /vi/bai-viet
-  { href: "journal", label: "Journal" },
-  // { href: "/gallery", label: "Gallery" },
-  { href: "/contact", label: "Contact" },
+/** The menu bar, each page in the page's language (app/i18n/pages.ts); the journal is /journal or /vi/bai-viet */
+const NAV_LINKS: Array<{ page: PageKey | "journal"; label: string }> = [
+  { page: "home", label: "Home" },
+  { page: "about", label: "About" },
+  { page: "menu", label: "Menu" },
+  { page: "journal", label: "Journal" },
+  // { page: "gallery", label: "Gallery" },
+  { page: "contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -33,7 +34,7 @@ export default function Navbar() {
   const t = useT();
   const lang = useLang();
   const journal = articlePath(lang);
-  const navLinks = NAV_LINKS.map((link) => (link.href === "journal" ? { ...link, href: journal } : link));
+  const navLinks = NAV_LINKS.map(({ page, label }) => ({ label, href: page === "journal" ? journal : pagePath(page, lang) }));
 
   // Close the mobile menu on navigation and lock page scroll while it is open
   useEffect(() => setIsMenuOpen(false), [pathname]);
@@ -46,7 +47,7 @@ export default function Navbar() {
 
   const toggleMenu = () => setIsMenuOpen((v) => !v);
   const isActive = (href: string) =>
-    href === "/" ? pathname === "/" || pathname === "/home" : href === journal ? pathname.startsWith(journal) : pathname === href;
+    href === "/" ? pathname === "/" || pathname === "/home" : href === journal ? pathname.startsWith(journal) : pathname.replace(/\/$/, "") === href;
 
   return (
     <>
@@ -70,7 +71,7 @@ export default function Navbar() {
 
           {/* Wordmark: left on mobile, centred on desktop */}
           <Link
-            href="/"
+            href={pagePath("home", lang)}
             className="justify-self-start lg:justify-self-center text-[1.75rem] lg:text-[2rem] leading-none tracking-[-0.045em] whitespace-nowrap transition-opacity duration-300 hover:opacity-70"
             style={{ color: "var(--pen)" }}
             aria-label={t("{name} home", { name: brandName })}
@@ -119,7 +120,7 @@ export default function Navbar() {
         inert={!isMenuOpen}
       >
         <div className="flex items-center justify-between hos-gutter shrink-0" style={{ height: "var(--header-h)" }}>
-          <Link href="/" className="text-[1.75rem] leading-none tracking-[-0.045em]" style={{ color: "var(--pen)" }} onClick={toggleMenu}>
+          <Link href={pagePath("home", lang)} className="text-[1.75rem] leading-none tracking-[-0.045em]" style={{ color: "var(--pen)" }} onClick={toggleMenu}>
             {brandName}
           </Link>
           <button onClick={toggleMenu} className="hs-icon-btn !w-9 !h-9" aria-label={t("Close menu")}>

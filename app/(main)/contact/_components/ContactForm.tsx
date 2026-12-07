@@ -10,7 +10,7 @@ import {
 } from "@/api/queries";
 import VisitNotes from "../../components/VisitNotes";
 import ConsentLine, { useConsentShown } from "@/app/(main)/privacy/ConsentLine";
-import { useLang } from "@/app/i18n/useT";
+import { useLang, useT } from "@/app/i18n/useT";
 
 interface FormData {
   name: string;
@@ -118,6 +118,7 @@ const ContactForm = ({
   // The consent line above the send button: when shown, sending the form records the guest's consent
   const consentShown = useConsentShown();
   const lang = useLang();
+  const t = useT();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -136,21 +137,21 @@ const ContactForm = ({
 
     // Validate name
     if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("Name is required");
     } else if (formData.name.trim().length < 5) {
-      newErrors.name = "Name must be at least 5 characters";
+      newErrors.name = t("Name must be at least 5 characters");
     }
 
     // Validate phone
     if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
+      newErrors.phone = t("Phone number is required");
     } else if (!validateVietnamesePhone(formData.phone)) {
-      newErrors.phone = "Please enter a valid Vietnamese phone number";
+      newErrors.phone = t("Please enter a valid Vietnamese phone number");
     }
 
     // Validate branch
     if (!formData.branch) {
-      newErrors.branch = "Please select a branch";
+      newErrors.branch = t("Please select a branch");
     }
 
     setErrors(newErrors);
@@ -211,7 +212,7 @@ const ContactForm = ({
       setErrors({});
     } catch {
       setToast({
-        message: "We could not send your message. Please check the details and try again.",
+        message: t("We could not send your message. Please check the details and try again."),
         type: "error",
       });
     } finally {
@@ -251,26 +252,25 @@ const ContactForm = ({
     <div>
       {toast && (
         <div role="status" className={`hs-toast ${toast.type === "success" ? "hs-toast-success" : "hs-toast-error"}`}>
-          {toast.type === "success" ? "Got it! We'll be in touch soon." : toast.message}
+          {toast.type === "success" ? t("Got it! We'll be in touch soon.") : toast.message}
         </div>
       )}
 
       {isLoading ? (
-        <p className="hs-note min-h-[400px] flex items-center justify-center animate-pulse">Loading…</p>
+        <p className="hs-note min-h-[400px] flex items-center justify-center animate-pulse">{t("Loading…")}</p>
       ) : (
         <>
         <section className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
           <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-8 items-start">
-            <h1 className="hs-hero animate-rise text-center lg:text-left">get in touch</h1>
+            <h1 className="hs-hero animate-rise text-center lg:text-left">{t("get in touch")}</h1>
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left max-w-[34ch] mx-auto lg:mx-0 animate-rise" style={{ color: "var(--pen)" }}>
-              A question, a kind word, or a party of twelve? Leave us a note and
-              we&apos;ll get back to you soon.
+              {t("A question, a kind word, or a party of twelve? Leave us a note and we'll get back to you soon.")}
             </p>
           </div>
         </section>
         <section className="hs-shell" aria-labelledby="note-heading">
           <h2 id="note-heading" className="hs-label mb-8 lg:mb-0">
-            <span className="hs-rail-sticky block">Leave us a note</span>
+            <span className="hs-rail-sticky block">{t("Leave us a note")}</span>
           </h2>
           <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-10">
           <div>
@@ -282,7 +282,7 @@ const ContactForm = ({
             >
 
               <div className="hs-field">
-                <label htmlFor="name" className="hs-label">Your name</label>
+                <label htmlFor="name" className="hs-label">{t("Your name")}</label>
                 <input
                   type="text"
                   id="name"
@@ -298,7 +298,7 @@ const ContactForm = ({
               </div>
 
               <div className="hs-field">
-                <label htmlFor="phone" className="hs-label">Phone</label>
+                <label htmlFor="phone" className="hs-label">{t("Phone")}</label>
                 <input
                   type="tel"
                   id="phone"
@@ -316,7 +316,7 @@ const ContactForm = ({
               </div>
 
               <div className="hs-field">
-                <label htmlFor="branch" className="hs-label">Which home</label>
+                <label htmlFor="branch" className="hs-label">{t("Which home")}</label>
                 <select
                   id="branch"
                   name="branch"
@@ -336,7 +336,7 @@ const ContactForm = ({
               </div>
 
               <div className="hs-field">
-                <label htmlFor="message" className="hs-label">Message <span style={{ color: "var(--ink-faint)" }}>(optional)</span></label>
+                <label htmlFor="message" className="hs-label">{t("Message")} <span style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
                 <textarea
                   id="message"
                   name="message"
@@ -353,9 +353,9 @@ const ContactForm = ({
                 type="submit"
                 disabled={isSubmitting}
                 className="hs-btn hs-btn-solid self-start mt-2"
-                aria-label="Send contact message"
+                aria-label={t("Send contact message")}
               >
-                {isSubmitting ? "Sending…" : "Send the note"}
+                {isSubmitting ? t("Sending…") : t("Send the note")}
               </button>
             </form>
           </div>

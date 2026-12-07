@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { TENANT_PAGES } from "@/app/utils/seo";
 import { tenantSiteUrl } from "@/app/utils/tenantServer";
 import { articlePath, type Article } from "@/app/utils/articles";
+import { pagePath, TRANSLATED_PAGES } from "@/app/i18n/pages";
 
 /** Branch pages to list, most important first */
 const PAGE_PRIORITY: Record<string, number> = {
@@ -23,9 +24,17 @@ export function tenantSitemapEntries(
   const base = tenantSiteUrl(domain);
   const lastModified = updatedAt ? new Date(updatedAt) : undefined;
   const pages = Object.entries(PAGE_PRIORITY);
-  if (hasVietnamese) pages.splice(1, 0, ["vi", 0.9]);
+  if (hasVietnamese) {
+    pages.splice(1, 0, ["vi", 0.9]);
+    // The other pages in Vietnamese, at their own addresses (/vi/gioi-thieu, ...), just below their English page
+    for (const key of TRANSLATED_PAGES) {
+      if (key === "home") continue;
+      const english = pages.findIndex(([path]) => path === key);
+      pages.splice(english + 1, 0, [pagePath(key, "vi").slice(1), PAGE_PRIORITY[key] ?? 0.6]);
+    }
+  }
   return pages
-    .filter(([path]) => !path || path === "vi" || !TENANT_PAGES[path]?.noIndex)
+    .filter(([path]) => !path || path.startsWith("vi") || !TENANT_PAGES[path]?.noIndex)
     .map(([path, priority]) => ({
       url: path ? `${base}/${path}` : `${base}/`,
       ...(lastModified ? { lastModified } : {}),

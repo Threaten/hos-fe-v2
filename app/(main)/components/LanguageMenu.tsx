@@ -4,11 +4,35 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { switchLanguageInPlace, useLang, useT } from "@/app/i18n/useT";
 import type { Lang } from "@/app/i18n/translate";
+import { usePathname } from "next/navigation";
 import { ArrowDown } from "./Icons";
+import { pageOfPath, pagePath } from "@/app/i18n/pages";
+import { articlePath, parseArticlePath } from "@/app/utils/articles";
+import { legalPath, parseLegalPath } from "@/app/utils/privacy";
 
 const LABEL: Record<Lang, string> = { en: "EN", vi: "VN" };
 const NAME: Record<Lang, string> = { en: "English", vi: "Tiếng Việt" };
-const HREF: Record<Lang, string> = { en: "/", vi: "/vi" };
+
+/**
+ * The same page in the other language: the page's own hreflang link when it has one (an article
+ * and its translation), else the page at its address in that language, else that language's home.
+ */
+function otherLanguageHref(pathname: string, to: Lang): string {
+  if (typeof document !== "undefined") {
+    const alt = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${to}"]`)?.href;
+    if (alt) {
+      const url = new URL(alt, window.location.href);
+      if (url.host === window.location.host) return url.pathname;
+    }
+  }
+  const page = pageOfPath(pathname);
+  if (page) return pagePath(page.key, to);
+  const segments = pathname.split("/").filter(Boolean);
+  if (parseArticlePath(segments)) return articlePath(to);
+  const legal = parseLegalPath(segments);
+  if (legal) return legalPath(legal.kind, to);
+  return pagePath("home", to);
+}
 
 /**
  * "EN" with an arrow; opened, a dark panel lists the languages in place, the current one on top.
@@ -21,7 +45,14 @@ export default function LanguageMenu({ className = "" }: { className?: string })
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const listId = useId();
+  const pathname = usePathname() ?? "/";
   const others = (["en", "vi"] as Lang[]).filter((l) => l !== lang);
+  // Worked out when the menu opens, once the page's hreflang links are in the document head
+  const [hrefs, setHrefs] = useState<Partial<Record<Lang, string>>>({});
+  useEffect(() => {
+    if (open) setHrefs(Object.fromEntries(others.map((l) => [l, otherLanguageHref(pathname, l)])));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,7 +106,7 @@ export default function LanguageMenu({ className = "" }: { className?: string })
           {others.map((l) => (
             <Link
               key={l}
-              href={HREF[l]}
+              href={hrefs[l] ?? pagePath("home", l)}
               scroll={false}
               hrefLang={l}
               lang={l}

@@ -4,6 +4,7 @@ import type { Tenant } from "@/api/queries";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { parseOpeningHours } from "@/app/utils/openingStatus";
 import { format, translate, translateDeep, type Lang } from "@/app/i18n/translate";
+import { pagePath, TRANSLATED_PAGES, type PageKey } from "@/app/i18n/pages";
 import { articlePath, coverOf, translationOf, type Article } from "@/app/utils/articles";
 import { legalPath, type LegalKind, type LegalText } from "@/app/utils/privacy";
 import {
@@ -77,6 +78,33 @@ export const TENANT_PAGES: Record<string, PageInfo> = {
     noIndex: true,
   },
 };
+
+/** The same pages in Vietnamese, at their own addresses (app/i18n/pages.ts) */
+const TENANT_PAGES_VI: Partial<Record<PageKey, { label: string; description: (name: string) => string }>> = {
+  reservation: {
+    label: "Đặt bàn",
+    description: (n) => `Đặt bàn tại ${n}, Quận 3, TP.HCM: chọn ngày, giờ và số khách ngay trên website.`,
+  },
+  about: {
+    label: "Giới thiệu",
+    description: (n) => `Câu chuyện của ${n}: không gian, căn bếp và những con người làm nên mỗi bữa tối thong thả.`,
+  },
+  contact: {
+    label: "Liên hệ",
+    description: (n) => `Liên hệ ${n}: địa chỉ, số điện thoại, email, giờ mở cửa và đường đi.`,
+  },
+  gallery: {
+    label: "Hình ảnh",
+    description: (n) => `Hình ảnh ${n}: phòng ăn, món ăn và những buổi tối bên bàn.`,
+  },
+};
+
+/** The English and Vietnamese addresses of a page, for hreflang, when the branch's Vietnamese pages are on */
+function pageAlternates(tenant: Tenant, baseUrl: string, key: PageKey) {
+  if (!hasVietnamesePage(tenant) || !TRANSLATED_PAGES.includes(key)) return undefined;
+  const en = `${baseUrl}${pagePath(key, "en")}`;
+  return { en, vi: `${baseUrl}${pagePath(key, "vi")}`, "x-default": en };
+}
 
 function cityOf(address?: string): string {
   if (address && /h[oồ] ch[ií] minh|hcmc|s[aà]i g[oò]n/i.test(address)) {
@@ -180,12 +208,36 @@ function buildVietnameseMetadata(tenant: Tenant, name: string, baseUrl: string):
   };
 }
 
+/**
+ * Metadata for a Vietnamese page (/vi/gioi-thieu, /vi/lien-he, /vi/hinh-anh, /vi/dat-ban):
+ * the page's search title and description from the CMS, translated (vi.json), or written in Vietnamese
+ */
+function buildVietnamesePageMetadata(tenant: Tenant, key: PageKey, name: string, baseUrl: string): Metadata {
+  const info = TENANT_PAGES_VI[key]!;
+  const override = tenant.meta?.pages?.[key as keyof NonNullable<NonNullable<Tenant["meta"]>["pages"]>];
+  const title = tidy(translated(override?.title) || `${info.label} | ${name}`);
+  const description = clamp(translated(override?.description) || info.description(name));
+  const url = `${baseUrl}${pagePath(key, "vi")}`;
+  const image = tenantImage(tenant);
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url, languages: pageAlternates(tenant, baseUrl, key) },
+    openGraph: { title, description, url, siteName: name, locale: "vi_VN", alternateLocale: LOCALE, type: "website", images: [{ url: image, alt: name }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+    robots: hasVietnamesePage(tenant)
+      ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+      : { index: false, follow: true },
+  };
+}
+
 /** Metadata for a branch page ("" = home, "vi", or a key of TENANT_PAGES) */
-export function buildTenantMetadata(tenant: Tenant, path = ""): Metadata {
+export function buildTenantMetadata(tenant: Tenant, path = "", lang: Lang = "en"): Metadata {
   const name = displayName(tenant.name);
   const city = cityOf(tenant.address);
   const baseUrl = getTenantBaseUrl(tenant.domain);
   if (path === "vi") return buildVietnameseMetadata(tenant, name, baseUrl);
+  if (lang === "vi" && TENANT_PAGES_VI[path as PageKey]) return buildVietnamesePageMetadata(tenant, path as PageKey, name, baseUrl);
   const page = path ? TENANT_PAGES[path] : undefined;
 
   // Each page gets its own title. The CMS can override any of them (SEO tab: home page
@@ -207,7 +259,10 @@ export function buildTenantMetadata(tenant: Tenant, path = ""): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url, ...(page ? {} : { languages: languageAlternates(tenant, baseUrl) }) },
+    alternates: {
+      canonical: url,
+      languages: page ? pageAlternates(tenant, baseUrl, path as PageKey) : languageAlternates(tenant, baseUrl),
+    },
     openGraph: {
       title,
       description,
@@ -257,7 +312,7 @@ function otherNamesOf(tenant: Tenant, name: string): string[] {
     .filter((n): n is string => !!n && !seen.has(n.toLowerCase()) && !!seen.add(n.toLowerCase()));
 }
 
-export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
+export function buildTenantJsonLd(tenant: Tenant, path = "", lang: Lang = "en"): object {
   const name = displayName(tenant.name);
   const baseUrl = getTenantBaseUrl(tenant.domain);
   const restaurantId = `${baseUrl}/#restaurant`;
@@ -354,8 +409,10 @@ export function buildTenantJsonLd(tenant: Tenant, path = ""): object {
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name, item: `${baseUrl}/` },
-        { "@type": "ListItem", position: 2, name: page.label, item: `${baseUrl}/${path}` },
+        { "@type": "ListItem", position: 1, name, item: lang === "vi" ? `${baseUrl}/vi` : `${baseUrl}/` },
+        lang === "vi" && TENANT_PAGES_VI[path as PageKey]
+          ? { "@type": "ListItem", position: 2, name: TENANT_PAGES_VI[path as PageKey]!.label, item: `${baseUrl}${pagePath(path as PageKey, "vi")}` }
+          : { "@type": "ListItem", position: 2, name: page.label, item: `${baseUrl}/${path}` },
       ],
     });
   }

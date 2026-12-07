@@ -21,7 +21,12 @@ const dict = JSON.parse(fs.readFileSync(FILE, "utf8"));
 
 // Fixed labels: t("...") in the code, plus texts passed to t() through a variable: the menu bar
 // (Navbar NAV_LINKS) and the opening status (app/utils/openingStatus.ts)
-const ui = new Set(["Home", "About", "Menu", "Contact", "Open now", "Open", "Closed", "We'll be back soon", "until {time}", "opens {time}"]);
+const ui = new Set(["Home", "About", "Menu", "Contact", "Open now", "Open", "Closed", "We'll be back soon", "until {time}", "opens {time}",
+  // Chosen inside t(...) or passed to format() (gallery, booking form)
+  "{n} photo from {name}.", "{n} photos from {name}.", "{n} guest", "{n} guests",
+  "We're not taking bookings on {days}. Please choose another day.",
+  // Usual reasons for a day without bookings (CMS: Days without bookings)
+  "Private Event", "Private event"]);
 const walk = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
@@ -74,6 +79,16 @@ for (const b of branches.filter((b) => b.vi?.enabled)) {
     }
   }
   for (const slide of b.newMenu ?? []) Object.values(slide ?? {}).forEach((v) => (typeof v === "string" && !/^(https?:|\/|[0-9a-f]{24}$)/.test(v) ? add(v) : v?.root && add(v)));
+  // The other translated pages (app/i18n/pages.ts): about, contact, gallery, booking
+  ["aboutTitle", "aboutSubtitle", "aboutus", "ctaTitle", "ctaText"].forEach((k) => add(b[k]));
+  for (const p of [b.aboutusHero, ...(b.aboutPhotos ?? [])]) {
+    add(p?.alt);
+    add(p?.caption);
+  }
+  for (const page of Object.values(b.meta?.pages ?? {})) {
+    add(page?.title);
+    add(page?.description);
+  }
   const g = b.guide ?? {};
   [g.label, g.title, g.intro, g.faqTitle].forEach(add);
   for (const s of g.sections ?? []) [s.heading, s.body, s.linkLabel].forEach(add);

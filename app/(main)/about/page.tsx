@@ -7,6 +7,7 @@ import RichTextRenderer from "../../components/RichTextRenderer";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { toImage } from "@/app/utils/photos";
 import type { CollectionImage } from "../home/_components/Collection";
+import { useT } from "@/app/i18n/useT";
 
 type StoryState = React.ComponentProps<typeof RichTextRenderer>["data"];
 
@@ -51,13 +52,14 @@ function toPassages(state: StoryState): StoryState[] {
 
 export default function AboutPage() {
   const { tenant } = useTenant();
+  const t = useT();
 
   const tenantName = tenant ? tenant.name.toLowerCase() : "house of senses";
-  const aboutTitle = (tenant?.aboutTitle || `About ${tenantName}`).toLowerCase();
-  const aboutSubtitle = tenant?.aboutSubtitle || "Food, hospitality, and shared moments";
-  const hero = toImage(tenant?.aboutusHero, `Inside ${tenantName}`) ?? {
+  const aboutTitle = (tenant?.aboutTitle || t("About {name}", { name: tenantName })).toLowerCase();
+  const aboutSubtitle = tenant?.aboutSubtitle || t("Food, hospitality, and shared moments");
+  const hero = toImage(tenant?.aboutusHero, t("Inside {name}", { name: tenantName })) ?? {
     src: "/media/IMG_0049.JPG",
-    alt: `Inside ${tenantName}`,
+    alt: t("Inside {name}", { name: tenantName }),
     caption: undefined,
   };
 
@@ -68,7 +70,7 @@ export default function AboutPage() {
     ...(tenant?.aboutPhotos ?? []),
     ...(tenant?.photoSets ?? []).flatMap((set) => set.photos ?? []),
   ].flatMap((photo, i) => {
-    const img = toImage(photo, `${tenantName}, photo ${i + 1}`);
+    const img = toImage(photo, t("{name}, photo {n}", { name: tenantName, n: String(i + 1) }));
     if (!img || seen.has(img.src)) return [];
     seen.add(img.src);
     return [img];
@@ -110,22 +112,18 @@ export default function AboutPage() {
       {/* The story: short passages, each beside a photo, alternating sides */}
       <section className="hs-shell pt-8 md:pt-12" aria-labelledby="story-heading">
         <h2 id="story-heading" className="hs-label mb-8 lg:mb-0">
-          <span className="hs-rail-sticky block">How it began</span>
+          <span className="hs-rail-sticky block">{t("How it began")}</span>
         </h2>
         <div className="hs-main flex flex-col gap-10 md:gap-14">
           {rows.length === 0 && (
             <div className="richtext-content max-w-[44ch]" data-reveal>
               <p>
-                {tenantName} was born from a simple wish: a room where food and
-                company take their time. A place that feels a little like
-                coming home.
+                {t("{name} was born from a simple wish: a room where food and company take their time. A place that feels a little like coming home.", { name: tenantName })}
               </p>
               <p>
-                Every dish starts from what we would cook for friends,
-                with the warmth of familiar techniques and the curiosity of
-                new flavours.
+                {t("Every dish starts from what we would cook for friends, with the warmth of familiar techniques and the curiosity of new flavours.")}
               </p>
-              <blockquote>Good food brings people together. That is the whole idea.</blockquote>
+              <blockquote>{t("Good food brings people together. That is the whole idea.")}</blockquote>
             </div>
           )}
 

@@ -1,5 +1,9 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import { format, translate, type Lang } from "@/app/i18n/translate";
+/** A closed day's reason from the CMS ("Private Event"), in the page's language when vi.json has it */
+const reasonIn = (reason: string, lang: Lang) => translate(reason, lang);
+import { useLang as usePageLang } from "@/app/i18n/useT";
 import {
   closedRangeOn,
   closedRanges,
@@ -12,21 +16,15 @@ import {
 
 // ─── Calendar Picker ─────────────────────────────────────────────────────────
 
-const MONTH_NAMES = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-const DAY_NAMES = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+const LOCALE: Record<Lang, string> = { en: "en-GB", vi: "vi-VN" };
+/** "December" / "Tháng 12" */
+const monthName = (month: number, lang: Lang) =>
+  lang === "vi" ? `Tháng ${month + 1}` : new Date(2026, month, 1).toLocaleDateString("en-GB", { month: "long" });
+/** Calendar column heads, Sunday first */
+const DAY_NAMES: Record<Lang, string[]> = {
+  en: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+  vi: ["CN", "T2", "T3", "T4", "T5", "T6", "T7"],
+};
 
 /**
  * Bookable times follow the branch's opening hours in the CMS ("15:30–23:30", and the weekend hours on
@@ -74,16 +72,22 @@ function minutesSinceMidnight(d: Date): number {
 const dateKeyOf = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
-/** "24 Dec", or "31 Dec – 2 Jan" for a run of days */
-function rangeText(range: ClosedRange): string {
+/** "24 Dec", or "31 Dec – 2 Jan" for a run of days ("24/12" in Vietnamese) */
+function rangeText(range: ClosedRange, lang: Lang = "en"): string {
   const fmt = (key: string) =>
-    toLocalDateTime(key).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    lang === "vi"
+      ? `${Number(key.slice(8, 10))}/${Number(key.slice(5, 7))}`
+      : toLocalDateTime(key).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
   return range.to === range.from ? fmt(range.from) : `${fmt(range.from)} – ${fmt(range.to)}`;
 }
 
 /** Shown when a closed day is picked or listed: "Private event" or a plain sentence */
-const closedMessage = (range: ClosedRange) =>
-  `We're not taking bookings on ${rangeText(range)}${range.reason ? ` (${range.reason})` : ""}. Please choose another day.`;
+const closedMessage = (range: ClosedRange, lang: Lang = "en") =>
+  format(
+    "We're not taking bookings on {days}. Please choose another day.",
+    { days: `${rangeText(range, lang)}${range.reason ? ` (${reasonIn(range.reason, lang)})` : ""}` },
+    lang,
+  );
 
 function CalendarPicker({
   value,
@@ -100,6 +104,8 @@ function CalendarPicker({
   /** Days the branch takes no bookings (a private event…) */
   closed: ClosedRange[];
 }) {
+  const lang = usePageLang();
+  const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
@@ -168,7 +174,7 @@ function CalendarPicker({
     today.getDate() === day;
 
   const displayValue = selected
-    ? selected.toLocaleDateString("en-GB", {
+    ? selected.toLocaleDateString(LOCALE[lang], {
         day: "2-digit",
         month: "short",
         year: "numeric",
@@ -187,7 +193,7 @@ function CalendarPicker({
         aria-haspopup="dialog"
         style={{ color: displayValue ? "var(--ink)" : "var(--ink-faint)" }}
       >
-        <span>{displayValue || "Pick a day"}</span>
+        <span>{displayValue || t("Pick a day")}</span>
         <svg className="w-4 h-4 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true" style={{ color: "var(--pen)" }}>
           <rect x="2" y="3" width="12" height="11" />
           <path d="M2 6.5h12M5 1.5v3M11 1.5v3" />
@@ -197,20 +203,20 @@ function CalendarPicker({
       {open && (
         <div
           role="dialog"
-          aria-label="Choose a date"
+          aria-label={t("Choose a date")}
           className="absolute z-50 mt-2 w-[19rem] max-w-[calc(100vw-48px)] p-4 border"
           style={{ background: "var(--paper)", borderColor: "var(--line)", borderRadius: 3, boxShadow: "0 16px 32px -20px oklch(20% 0.01 60 / 0.35)" }}
         >
           <div className="flex items-center justify-between mb-3">
-            <button type="button" onClick={prevMonth} className="w-9 h-9 flex items-center justify-center transition-transform hover:-translate-x-0.5" aria-label="Previous month" style={{ color: "var(--pen)" }}>
+            <button type="button" onClick={prevMonth} className="w-9 h-9 flex items-center justify-center transition-transform hover:-translate-x-0.5" aria-label={t("Previous month")} style={{ color: "var(--pen)" }}>
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <path d="M10 3L5 8l5 5" strokeLinecap="square" />
               </svg>
             </button>
             <span className="hs-ui" style={{ color: "var(--ink)" }}>
-              {MONTH_NAMES[viewMonth]} {viewYear}
+              {monthName(viewMonth, lang)} {viewYear}
             </span>
-            <button type="button" onClick={nextMonth} className="w-9 h-9 flex items-center justify-center transition-transform hover:translate-x-0.5" aria-label="Next month" style={{ color: "var(--pen)" }}>
+            <button type="button" onClick={nextMonth} className="w-9 h-9 flex items-center justify-center transition-transform hover:translate-x-0.5" aria-label={t("Next month")} style={{ color: "var(--pen)" }}>
               <svg viewBox="0 0 16 16" className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                 <path d="M10 3L5 8l5 5" strokeLinecap="square" />
               </svg>
@@ -218,7 +224,7 @@ function CalendarPicker({
           </div>
 
           <div className="grid grid-cols-7 mb-1">
-            {DAY_NAMES.map((d) => (
+            {DAY_NAMES[lang].map((d) => (
               <div key={d} className="hs-ui text-center text-[0.8125rem] pb-1" style={{ color: "var(--ink-soft)" }}>
                 {d}
               </div>
@@ -243,8 +249,8 @@ function CalendarPicker({
                   disabled={disabled}
                   onClick={() => select(day)}
                   aria-pressed={sel}
-                  aria-label={`${day} ${MONTH_NAMES[viewMonth]}${closedRange ? `, no bookings${closedRange.reason ? ` (${closedRange.reason})` : ""}` : ""}`}
-                  title={closedRange ? `No bookings${closedRange.reason ? `: ${closedRange.reason}` : ""}` : undefined}
+                  aria-label={`${lang === "vi" ? `${day}/${viewMonth + 1}` : `${day} ${monthName(viewMonth, lang)}`}${closedRange ? `, ${t("no bookings")}${closedRange.reason ? ` (${reasonIn(closedRange.reason, lang)})` : ""}` : ""}`}
+                  title={closedRange ? `${t("No bookings")}${closedRange.reason ? `: ${reasonIn(closedRange.reason, lang)}` : ""}` : undefined}
                   className="w-9 h-9 mx-auto flex items-center justify-center text-[0.9375rem] tabular-nums transition-colors"
                   style={{
                     color: sel ? "var(--on-pen)" : "var(--ink)",
@@ -315,6 +321,8 @@ const ReservationForm = ({
   currentTenant?: string;
 }) => {
   const router = useRouter();
+  const lang = useLang();
+  const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [currentBranchTenant, setCurrentBranchTenant] = useState<Tenant | null>(
     null,
@@ -432,7 +440,6 @@ const ReservationForm = ({
   const [errors, setErrors] = useState<FormErrors>({});
   // The consent line above the send button: when shown, sending the form records the guest's consent
   const consentShown = useConsentShown();
-  const lang = useLang();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
@@ -447,24 +454,24 @@ const ReservationForm = ({
   };
 
   const validateDate = (date: string, time: string): string | null => {
-    if (!date) return "Date is required";
+    if (!date) return t("Date is required");
 
     const selectedDate = toLocalDateTime(date);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     if (selectedDate < today) {
-      return "Date must be today or later";
+      return t("Date must be today or later");
     }
 
     const closedRange = closedRangeOn(closed, date);
-    if (closedRange) return closedMessage(closedRange);
+    if (closedRange) return closedMessage(closedRange, lang);
 
     if (
       isSameLocalDay(selectedDate, today) &&
       minutesSinceMidnight(new Date()) >= todaySlots.last
     ) {
-      return "Today's last booking time has passed. Please choose another day";
+      return t("Today's last booking time has passed. Please choose another day");
     }
 
     return null;
@@ -474,20 +481,20 @@ const ReservationForm = ({
   const validateNotInPast = (date: string, time: string): string | null => {
     if (!date || !time) return null;
     if (toLocalDateTime(date, time) <= new Date()) {
-      return "Please choose a time later than now";
+      return t("Please choose a time later than now");
     }
     return null;
   };
 
   const validateTime = (time: string, date = formData.date): string | null => {
-    if (!time) return "Time is required";
+    if (!time) return t("Time is required");
     const slots = windowFor(date);
 
     const [hours, minutes] = time.split(":").map(Number);
     const timeInMinutes = hours * 60 + minutes;
 
     if (timeInMinutes < slots.first || timeInMinutes > slots.last) {
-      return `Time must be between ${hhmm(slots.first)} and ${hhmm(slots.last)}`;
+      return t("Time must be between {first} and {last}", { first: hhmm(slots.first), last: hhmm(slots.last) });
     }
 
     return null;
@@ -498,16 +505,16 @@ const ReservationForm = ({
 
     // Validate name
     if (!formData.name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("Name is required");
     } else if (formData.name.trim().length < 5) {
-      newErrors.name = "Name must be at least 5 characters";
+      newErrors.name = t("Name must be at least 5 characters");
     }
 
     // Validate phone
     if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required";
+      newErrors.phone = t("Phone number is required");
     } else if (!validateVietnamesePhone(formData.phone)) {
-      newErrors.phone = "Please enter a valid Vietnamese phone number";
+      newErrors.phone = t("Please enter a valid Vietnamese phone number");
     }
 
     // Validate date
@@ -605,7 +612,7 @@ const ReservationForm = ({
       setToast({
         message: /not taking bookings/i.test(message)
           ? message
-          : "We could not submit the reservation. Please check the details and try again.",
+          : t("We could not submit the reservation. Please check the details and try again."),
         type: "error",
       });
     } finally {
@@ -665,23 +672,22 @@ const ReservationForm = ({
     <div>
       {toast && (
         <div role="status" className={`hs-toast ${toast.type === "success" ? "hs-toast-success" : "hs-toast-error"}`}>
-          {toast.type === "success" ? "Your booking is confirmed. If anything changes, we will call you." : toast.message}
+          {toast.type === "success" ? t("Your booking is confirmed. If anything changes, we will call you.") : toast.message}
         </div>
       )}
 
       <section className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-8 items-start">
-          <h1 className="hs-hero animate-rise text-center lg:text-left">book a table</h1>
+          <h1 className="hs-hero animate-rise text-center lg:text-left">{t("book a table")}</h1>
           <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left max-w-[34ch] mx-auto lg:mx-0 animate-rise" style={{ color: "var(--pen)" }}>
-            Pick a day and a time and we&apos;ll call to confirm. For tonight,
-            or anything special, just ring us.
+            {t("Pick a day and a time: your table is booked as soon as you send it. For tonight, or anything special, just ring us.")}
           </p>
         </div>
       </section>
 
       <section className="hs-shell" aria-labelledby="reservation-heading">
         <h2 id="reservation-heading" className="hs-label mb-8 lg:mb-0">
-          <span className="hs-rail-sticky block">Your reservation</span>
+          <span className="hs-rail-sticky block">{t("Your reservation")}</span>
         </h2>
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-10">
         <div>
@@ -693,14 +699,15 @@ const ReservationForm = ({
           >
             {reservationsClosed && (
               <p role="status" className="hs-note">
-                {activeTenant?.name ?? "This branch"} is closed at the moment, so we can&apos;t take
-                reservations. Please check back soon{activeTenant?.phone ? ` or call ${activeTenant.phone}` : ""}.
+                {activeTenant?.phone
+                  ? t("{name} is closed at the moment, so we can't take reservations. Please check back soon or call {phone}.", { name: activeTenant?.name ?? "", phone: activeTenant.phone })
+                  : t("{name} is closed at the moment, so we can't take reservations. Please check back soon.", { name: activeTenant?.name ?? t("This branch") })}
               </p>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
               <div className="hs-field">
-                <label htmlFor="name" className="hs-label">Your name</label>
+                <label htmlFor="name" className="hs-label">{t("Your name")}</label>
                 <input
                   type="text"
                   id="name"
@@ -716,7 +723,7 @@ const ReservationForm = ({
               </div>
 
               <div className="hs-field">
-                <label htmlFor="phone" className="hs-label">Phone</label>
+                <label htmlFor="phone" className="hs-label">{t("Phone")}</label>
                 <input
                   type="tel"
                   id="phone"
@@ -735,7 +742,7 @@ const ReservationForm = ({
             </div>
 
             <div className="hs-field">
-              <label htmlFor="branch" className="hs-label">Which home</label>
+              <label htmlFor="branch" className="hs-label">{t("Which home")}</label>
               <select
                 id="branch"
                 name="branch"
@@ -759,7 +766,7 @@ const ReservationForm = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
               <div className="hs-field">
-                <label htmlFor="date" className="hs-label">Day</label>
+                <label htmlFor="date" className="hs-label">{t("Day")}</label>
                 <CalendarPicker
                   lastSlot={todaySlots.last}
                   closed={closed}
@@ -781,20 +788,18 @@ const ReservationForm = ({
                 {errors.date && <p className="hs-error">{errors.date}</p>}
                 {upcomingClosed.length > 0 && (
                   <p className="hs-meta mt-1">
-                    No bookings on{" "}
-                    {upcomingClosed
-                      .map((r) => `${rangeText(r)}${r.reason ? ` (${r.reason})` : ""}`)
-                      .join(", ")}
-                    .
+                    {t("No bookings on {days}.", {
+                      days: upcomingClosed.map((r) => `${rangeText(r, lang)}${r.reason ? ` (${reasonIn(r.reason, lang)})` : ""}`).join(", "),
+                    })}
                   </p>
                 )}
               </div>
 
               <div className="hs-field">
-                <span className="hs-label" id="time-label">Time</span>
+                <span className="hs-label" id="time-label">{t("Time")}</span>
                 <div className="flex items-center gap-2" role="group" aria-labelledby="time-label">
                   <select
-                    aria-label="Hour"
+                    aria-label={t("Hour")}
                     value={hourValue}
                     onChange={(e) => {
                       const minute = formData.time ? formData.time.split(":")[1] : "00";
@@ -810,7 +815,7 @@ const ReservationForm = ({
                     style={{ color: hourValue ? "var(--ink)" : "var(--ink-faint)" }}
                   >
                     <option value="" disabled>
-                      hour
+                      {t("hour")}
                     </option>
                     {hours.map((h) => (
                       <option key={h} value={String(h).padStart(2, "0")} disabled={isHourPast(h)}>
@@ -820,7 +825,7 @@ const ReservationForm = ({
                   </select>
                   <span className="hs-ui text-[1.2rem]" style={{ color: "var(--pen)" }} aria-hidden="true">:</span>
                   <select
-                    aria-label="Minute"
+                    aria-label={t("Minute")}
                     value={minuteValue}
                     onChange={(e) => {
                       const firstHour = String(Math.floor(slots.first / 60)).padStart(2, "0");
@@ -837,7 +842,7 @@ const ReservationForm = ({
                     style={{ color: minuteValue ? "var(--ink)" : "var(--ink-faint)" }}
                   >
                     <option value="" disabled>
-                      min
+                      {t("min")}
                     </option>
                     {["00", "05", "10", "15", "20", "25", "30", "35", "40", "45", "50", "55"].map((m) => (
                       <option key={m} value={m} disabled={isMinuteUnavailable(m)}>
@@ -847,12 +852,12 @@ const ReservationForm = ({
                   </select>
                 </div>
                 {errors.time && <p className="hs-error">{errors.time}</p>}
-                <p className="hs-meta mt-1">Last order 30 minutes before closing.</p>
+                <p className="hs-meta mt-1">{t("Last order 30 minutes before closing.")}</p>
               </div>
             </div>
 
             <div className="hs-field">
-              <span className="hs-label" id="guests-label">How many of you</span>
+              <span className="hs-label" id="guests-label">{t("How many of you")}</span>
               <div className="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="guests-label">
                 {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => {
                   const on = formData.quantity === num;
@@ -862,7 +867,7 @@ const ReservationForm = ({
                       type="button"
                       role="radio"
                       aria-checked={on}
-                      aria-label={`${num} ${num === 1 ? "guest" : "guests"}`}
+                      aria-label={t(num === 1 ? "{n} guest" : "{n} guests", { n: String(num) })}
                       onClick={() => setFormData((prev) => ({ ...prev, quantity: num }))}
                       className="hs-ui w-11 h-11 text-[1rem] tabular-nums transition-[background-color,color] duration-300"
                       style={{
@@ -880,14 +885,14 @@ const ReservationForm = ({
             </div>
 
             <div className="hs-field">
-              <label htmlFor="notes" className="hs-label">Anything we should know? <span style={{ color: "var(--ink-faint)" }}>(optional)</span></label>
+              <label htmlFor="notes" className="hs-label">{t("Anything we should know?")} <span style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
               <textarea
                 id="notes"
                 name="notes"
                 value={formData.notes}
                 onChange={handleChange}
                 rows={3}
-                placeholder="a birthday, a quiet corner, no coriander…"
+                placeholder={t("a birthday, a quiet corner, no coriander…")}
                 className="hs-input"
               />
             </div>
@@ -898,9 +903,9 @@ const ReservationForm = ({
               type="submit"
               disabled={isSubmitting || reservationsClosed}
               className="hs-btn hs-btn-solid self-start mt-2"
-              aria-label="Submit reservation"
+              aria-label={t("Submit reservation")}
             >
-              {isSubmitting ? "Sending…" : "Reserve my table"}
+              {isSubmitting ? t("Sending…") : t("Reserve my table")}
             </button>
           </form>
         </div>

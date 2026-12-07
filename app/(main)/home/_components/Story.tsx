@@ -5,13 +5,15 @@ import React from "react";
 import Link from "next/link";
 import type { Tenant } from "@/api/queries";
 import { ArrowRight } from "../../components/Icons";
-import { useT, useTranslated } from "@/app/i18n/useT";
+import { useT, useLang, useTranslated } from "@/app/i18n/useT";
+import { pagePath } from "@/app/i18n/pages";
 
 
 /** The branch in a few sentences: a statement, then a quieter note beside it */
 export default function Story({ tenant: source }: { tenant?: Tenant | null }) {
   const tenant = useTranslated(source);
   const t = useT();
+  const lang = useLang();
   const statement =
     tenant?.shortAboutTitle || t("More than a restaurant: a space to reconnect, unwind, and stay awhile.");
   // Skip the paragraph when the CMS repeats the hero copy
@@ -44,7 +46,7 @@ export default function Story({ tenant: source }: { tenant?: Tenant | null }) {
             </h3>
             <CmsText value={noteText} paragraphClassName="hs-lead mt-3 first:mt-0" />
             <div className="flex flex-wrap gap-2.5 mt-7">
-              <Link href="/about" className="hs-btn hs-btn-sm">
+              <Link href={pagePath("about", lang)} className="hs-btn hs-btn-sm">
                 {t("Read our story")} <ArrowRight />
               </Link>
               <Link href="/menu" className="hs-btn hs-btn-sm">

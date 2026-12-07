@@ -53,8 +53,8 @@ Keyword → page map (one main keyword per page; never make two pages compete fo
 | Branch home (English) `/` | "<what the branch is> in District 3, Ho Chi Minh City" (restaurant / bistro / trattoria: only what is true for that branch's menu) |
 | Branch Vietnamese page `/vi` | "nhà hàng quận 3" / "bistro quận 3" plus the branch name |
 | `/menu` | "<branch> menu" / "thực đơn <branch>"; the dishes themselves (from `menuText`) carry the food searches |
-| `/reservation` | "book a table" / "đặt bàn" + District 3 |
-| `/contact` | "<branch> address" / "địa chỉ" + District 3 |
+| `/reservation`, `/vi/dat-ban` | "book a table" / "đặt bàn" + District 3 |
+| `/contact`, `/vi/lien-he` | "<branch> address" / "địa chỉ" + District 3 |
 | Articles `/vi/bai-viet/<slug>` and `/journal/<slug>` | one occasion or topic each, as planned in `state/topics.md` and the "| target" of `keywords.txt` (hẹn hò, tiếp khách, sinh nhật, tất niên, gia đình, the seasons, the dishes) |
 | houseofsenses.vn (group) | "restaurants in Ho Chi Minh City" / "nhà hàng TP.HCM": its text is in code, not the CMS, so don't change it; put suggestions in owner-todo.md |
 Cuisine words (trattoria, Italian, French, Vietnamese, Âu, Ý) only for a branch whose menu or `state/facts.md`
@@ -76,6 +76,12 @@ branch is not promoted.
   translation shows in English. The English home and `/vi` point at each other with hreflang, are both in the
   sitemap, and `/vi` is switched on per branch in the CMS with `vi.enabled`. The other fields of the
   "Vietnamese page" tab are no longer shown: don't write them.
+  Since 2026-12-08 (owner) every page except the menu has a Vietnamese version the same way, at its own
+  address: `/vi/gioi-thieu` (about), `/vi/lien-he` (contact), `/vi/hinh-anh` (gallery), `/vi/dat-ban`
+  (booking); the menu stays one bilingual page at `/menu`. Each pair points at the other with hreflang and is
+  in the sitemap; their search titles and descriptions are the CMS ones (SEO tab, "Other pages") translated
+  through `vi.json`. `i18n.mjs` lists everything these pages show, so keep its "missing" list empty. A
+  paragraph with a link is one key with the link's words in [brackets], in both languages.
 
 ## Everything you put on the site must be editable in the CMS
 The owner must be able to see and change every word you add, in admin.houseofsenses.vn. So:
