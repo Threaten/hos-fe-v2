@@ -157,13 +157,21 @@ export default async function ReservationLetter({ code }: { code: string }) {
           Your booking is confirmed.
         </h1>
         <p className="mt-3.5 mx-auto max-w-[46ch] text-center" style={{ color: "var(--ink-soft)" }}>
-          We look forward to seeing you. If anything changes on our side, we&apos;ll call you on the number you gave us
-          {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
+          <span className="block">We look forward to seeing you.</span>
+          <span className="block">
+            If anything changes on our side, we&apos;ll call you on the number you gave us
+            {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
+          </span>
         </p>
         <Details />
         <p className="mt-5">
-          We hold your table for 15 minutes after your booking time.
-          {tel ? <> Running later than that, or need to change your plans? Please call us on <Phone />.</> : null}
+          <span className="block">We hold your table for 15 minutes after your booking time.</span>
+          {tel ? (
+            <>
+              <span className="block">Running later than that, or need to change your plans?</span>
+              <span className="block">Please call us on <Phone />.</span>
+            </>
+          ) : null}
         </p>
         <p className="mt-6">
           Warmly,
@@ -183,13 +191,16 @@ export default async function ReservationLetter({ code }: { code: string }) {
             Đặt bàn của bạn đã được xác nhận.
           </h1>
           <p className="mt-3.5 mx-auto max-w-[46ch] text-center" style={{ color: "var(--ink-soft)" }}>
-            Hẹn gặp bạn tại nhà hàng. Nếu có thay đổi, nhà hàng sẽ gọi cho bạn qua số điện thoại bạn đã cung cấp
-            {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
+            <span className="block">Hẹn gặp bạn tại nhà hàng.</span>
+            <span className="block">
+              Nếu có thay đổi, nhà hàng sẽ gọi cho bạn qua số điện thoại bạn đã cung cấp
+              {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
+            </span>
           </p>
           <Details vi />
           <p className="mt-5">
-            Nhà hàng giữ bàn tối đa 15 phút sau giờ đặt.
-            {tel ? <> Nếu bạn đến trễ hơn hoặc cần đổi lịch, vui lòng gọi <Phone />.</> : null}
+            <span className="block">Nhà hàng giữ bàn tối đa 15 phút sau giờ đặt.</span>
+            {tel ? <span className="block">Nếu bạn đến trễ hơn hoặc cần đổi lịch, vui lòng gọi <Phone />.</span> : null}
           </p>
           <p className="mt-6">
             Thân mến,
