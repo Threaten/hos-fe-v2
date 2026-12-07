@@ -142,10 +142,13 @@ export default async function ReservationLetter({ code }: { code: string }) {
           {name} &middot; House of Senses
         </p>
         <p
-          className="table mx-auto mt-7 px-3 py-1 text-[0.8125rem] tracking-[0.12em] uppercase border"
+          className="table mx-auto mt-7 px-3 py-1 text-center text-[0.8125rem] tracking-[0.12em] uppercase border"
           style={{ color: "var(--letter-pen)", borderColor: "currentColor", background: "color-mix(in oklab, var(--letter-pen) 8%, var(--paper))" }}
         >
-          Booking confirmed &middot; <span lang="vi">Đã xác nhận đặt bàn</span>
+          {/* One line where it fits; on a phone, each language on its own line */}
+          <span className="block sm:inline">Booking confirmed</span>
+          <span className="hidden sm:inline"> &middot; </span>
+          <span lang="vi" className="block sm:inline">Đã xác nhận đặt bàn</span>
         </p>
 
         {/* English first */}
