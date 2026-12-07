@@ -191,7 +191,7 @@ const Footer: React.FC = () => {
         </section>
       )}
 
-      {/* Fine print: one line on wide screens (copyright linking to houseofsenses.vn, legal pages, city);
+      {/* Fine print: one line on wide screens (copyright linking to houseofsenses.vn, legal pages, houseofsenses.vn and the city);
           the legal pages drop to their own line where the row gets too narrow */}
       <div
         className="hos-gutter mt-10 flex flex-col items-center gap-y-2 sm:grid sm:grid-cols-[auto_minmax(0,1fr)] sm:items-baseline xl:grid-cols-[auto_minmax(0,1fr)_auto] gap-x-10 text-center sm:text-left text-[1.125rem] tracking-[-0.01em]"
@@ -215,6 +215,9 @@ const Footer: React.FC = () => {
           </nav>
         )}
         <div className="flex flex-wrap items-baseline gap-x-5 justify-center sm:justify-end sm:col-start-2 sm:row-start-1 xl:col-start-3">
+          <a href="https://houseofsenses.vn" className="hover:opacity-60 transition-opacity duration-300">
+            houseofsenses.vn
+          </a>
           <span>Saigon</span>
         </div>
       </div>
