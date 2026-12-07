@@ -158,8 +158,9 @@ export default async function ReservationLetter({ code }: { code: string }) {
         </h1>
         <p className="mt-3.5 mx-auto max-w-[46ch] text-center" style={{ color: "var(--ink-soft)" }}>
           <span className="block">We look forward to seeing you.</span>
+          <span className="block">If anything changes on our side,</span>
           <span className="block">
-            If anything changes on our side, we&apos;ll call you on the number you gave us
+            we&apos;ll call you on the number you gave us
             {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
           </span>
         </p>
@@ -192,8 +193,9 @@ export default async function ReservationLetter({ code }: { code: string }) {
           </h1>
           <p className="mt-3.5 mx-auto max-w-[46ch] text-center" style={{ color: "var(--ink-soft)" }}>
             <span className="block">Hẹn gặp bạn tại nhà hàng.</span>
+            <span className="block">Nếu có thay đổi,</span>
             <span className="block">
-              Nếu có thay đổi, nhà hàng sẽ gọi cho bạn qua số điện thoại bạn đã cung cấp
+              nhà hàng sẽ gọi cho bạn qua số điện thoại bạn đã cung cấp
               {letter.phone ? <>, <span className="whitespace-nowrap">{letter.phone}</span></> : null}.
             </span>
           </p>
