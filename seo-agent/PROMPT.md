@@ -155,6 +155,41 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   naturally fits (counts as a CMS write), and submit the branch sitemap.
 - Labels in code for the article pages are translated in `app/i18n/vi.json` like every other label.
 
+## Posts from the Facebook Page and Instagram (owner decision 2026-12-08)
+The owner wants what the restaurant posts on Facebook and Instagram on the website too. `meta-fetch.mjs` (run by
+`run.sh`, hourly and nightly; Meta's official API, read-only) saves the Red Bistro Page's and its Instagram's posts in
+`state/social/`. `node <tools>/social.mjs list` shows the ones not used yet, newest first, with their text, the time
+they were posted, their link and the photo files. This is a separate job from the one article every 2 days: it never
+replaces it and is not counted in it.
+- Every post becomes its own article pair (Vietnamese + English, linked by `translation`, as in "Articles"), except:
+  job ads and hiring posts, reposts of other people's content, giveaways that need a comment or share to enter, and
+  posts that say nothing a visitor could use (a lone photo with an emoji). Mark those with
+  `node <tools>/social.mjs mark <code> "not used: <why>"`. A post the list shows as "same post on Facebook" is one post:
+  one article pair.
+- At most 2 posts per run (a pair counts as one CMS write, inside the run limit), newest first; the rest wait for the
+  next run. The first fetch reaches 60 days back: those older posts go through the same way, two per run.
+- Write each article from the post, never copying the caption word for word: say what the post announces (a new dish,
+  a holiday menu, opening hours on a holiday, an event, an evening at the restaurant), then what a guest needs to know,
+  only from facts.md, the menu and the CMS. 250–700 words is right for a post; a long post can be longer. The house
+  voice applies; no emoji or hashtags in what you write. Dish names as printed on the menu. If the post states a fact
+  that is not in facts.md yet (a new dish, a price, a date), add it to facts.md with "(Facebook/Instagram <date>)";
+  if it contradicts facts.md, don't publish: write both versions to owner-todo.md and mark the post "waiting for owner".
+- Dates: `publishedAt` is the time the post went up (the "posted on Facebook/Instagram" line), never today, so the
+  journal mirrors the Page. Opening hours or closures for a past date: write them in the past tense.
+- Photos: Read each photo first, then upload it with `<tools>/upload.sh media <state>/social/<file> "<alt text: what the
+  photo shows>"` (Vietnamese alt text for the Vietnamese article is fine for both). The first good photo is the `cover`;
+  more go between paragraphs as `::image <id>`. Photos with big text or price overlays may go in the body, not the cover.
+  The same photos serve both articles of the pair: upload each file once.
+- End each article with a link to the original post ("Xem bài gốc trên Facebook/Instagram" / "See the original post on
+  Facebook/Instagram", a Markdown link to the post's URL), then how to book (`/reservation`, the phone number).
+- Slugs: from what the post is about, in each article's language (`/vi/bai-viet/thuc-don-giang-sinh-2026`), never the
+  post's code. Never two articles about the same thing: a post that only repeats an earlier one (the same holiday menu
+  posted again) adds its new details to that article instead.
+- Afterwards: `node <tools>/social.mjs mark <code> "<vi url> + <en url>, media <ids>"`, submit the branch sitemap, and
+  log "social: <code> → <vi url> + <en url>" in the journal.
+- If `social.mjs list` starts with FETCH FAILED, put it in owner-todo.md once: the owner runs
+  `node /var/www/hos/hos-fe-v2/seo-agent/tools/meta-token.mjs` on the server again (an expired or cancelled token).
+
 ## Keeping the Vietnamese page translated (every run)
 Run `node <tools>/i18n.mjs` (from the frontend folder). It lists `missing`: English texts on the home page
 (fixed labels in the code and the CMS text of every branch with `/vi` on) that have no Vietnamese yet, and
@@ -230,7 +265,8 @@ wrote it for a friend:
 1. Read `state/journal.md`, `state/facts.md`, `state/keywords.txt`, `state/owner-todo.md`, and `state/ALERT.md` if it exists (an unresolved failed deploy means: no code deploys this run).
 2. Measure: `ranks.mjs`, then `audit.mjs`. Work in this order: CLOSE (11-30), WRONG PAGE, ACCENT GAP, then NO
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
-3. The article for this run, if one is due (see "Articles": one every 2 days). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
+3. The article for this run, if one is due (see "Articles": one every 2 days), and up to 2 waiting Facebook/Instagram
+   posts (`social.mjs list`; see "Posts from the Facebook Page and Instagram"). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
    a. Broken things: non-200 pages, a branch missing from the sitemap, wrong canonical, noindex by mistake, pages not indexed (`gsc.mjs inspect`).
    b. Local SEO data: the Restaurant structured data must match the CMS (name, address, phone, hours, geo, menu URL, reservation URL). Fix code if it doesn't.
    c. Content for the keywords: every open branch has `menuText`, a full `guide` with FAQ, and a live, fully translated `/vi` page;
