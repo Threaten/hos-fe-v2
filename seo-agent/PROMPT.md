@@ -166,8 +166,15 @@ replaces it and is not counted in it.
   posts that say nothing a visitor could use (a lone photo with an emoji). Mark those with
   `node <tools>/social.mjs mark <code> "not used: <why>"`. A post the list shows as "same post on Facebook" is one post:
   one article pair.
-- At most 2 posts per run (a pair counts as one CMS write, inside the run limit), newest first; the rest wait for the
-  next run. The first fetch reaches 60 days back: those older posts go through the same way, two per run.
+- At most 3 posts per run (a pair counts as one CMS write, inside the run limit), newest first; the rest wait for the
+  next run. The owner wants every post since the account began on the website (2026-12-08), so the first fetch took
+  the whole history: older posts go through the same way, each dated as it was posted.
+- Old posts: write about them as what happened then (past tense: "Tháng 10 năm 2026, nhà hàng ra mắt ..."), never
+  as a current offer. A dish, price, set menu, promotion or opening time from an old post that is not in today's menu or
+  facts.md is told as past ("món theo mùa khi đó"), never as available now. The restaurant is Red Bistro in what you
+  write, also for posts from when it was called Red Space (say "khi đó còn mang tên Red Space" only if it matters).
+  Many old posts repeat each other (the same promotion posted several times): one article for all of them, marking the
+  others "merged into <url>".
 - Write each article from the post, never copying the caption word for word: say what the post announces (a new dish,
   a holiday menu, opening hours on a holiday, an event, an evening at the restaurant), then what a guest needs to know,
   only from facts.md, the menu and the CMS. 250–700 words is right for a post; a long post can be longer. The house

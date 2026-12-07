@@ -35,9 +35,9 @@ fi
 if [ "$MODE" = social ]; then
   waiting="$(node "$KIT/tools/social.mjs" list 2>/dev/null | sed -n 's/^\([0-9][0-9]*\) new of .*/\1/p')"
   [ "${waiting:-0}" -gt 0 ] || exit 0
-  # A post the agent keeps failing on must not use up the Pro limit: at most 3 Instagram runs a day.
+  # A post the agent keeps failing on must not use up the Pro limit: SOCIAL_RUNS_PER_DAY (site.conf, default 3) a day.
   runs_today="$(find "$HOME_DIR/logs" -maxdepth 1 -name "$(date +%F)_*-social.log" 2>/dev/null | wc -l)"
-  [ "$runs_today" -lt 3 ] || exit 0
+  [ "$runs_today" -lt "${SOCIAL_RUNS_PER_DAY:-3}" ] || exit 0
 fi
 exec 9>"$HOME_DIR/run.lock"
 # One agent at a time across sites too: they share the Claude Pro usage limit.
