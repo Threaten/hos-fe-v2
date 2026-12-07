@@ -153,7 +153,8 @@ async function main() {
     // A post shared to both: keep the Instagram one, note the Facebook link on it
     const text = sameText(p.message);
     const twin = text && [...fresh, ...manifest.items].find(
-      (i) => i.source === "instagram" && sameText(i.caption) === text && Math.abs(new Date(i.takenAt) - new Date(p.created_time)) < 2 * 86_400_000,
+      // Items fetched on the owner's Mac (Skill & Mix, before 2026-12-08) have no source: they are Instagram posts
+      (i) => (i.source ?? "instagram") === "instagram" && sameText(i.caption) === text && Math.abs(new Date(i.takenAt) - new Date(p.created_time)) < 2 * 86_400_000,
     );
     if (twin) {
       twin.alsoOn = [...new Set([...(twin.alsoOn ?? []), p.permalink_url])];
@@ -186,7 +187,7 @@ async function main() {
     });
   }
 
-  manifest.items = [...fresh, ...manifest.items].sort((a, b) => String(b.takenAt).localeCompare(String(a.takenAt)));
+  manifest.items = [...fresh, ...manifest.items].sort((a, b) => new Date(b.takenAt ?? b.date) - new Date(a.takenAt ?? a.date));
   manifest.metaFetchedAt = started;
   fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2));
   fs.rmSync(ERROR_FILE, { force: true });
