@@ -9,6 +9,7 @@ import OpeningStatus from "@/app/components/OpeningStatus";
 import BranchSwitcher, { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
+import LanguageMenu from "./LanguageMenu";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
 
@@ -83,6 +84,8 @@ export default function Navbar() {
                 <OpeningStatus branch={tenant} showDetail />
               </span>
             )}
+            {/* EN / VN, before the branches, when the branch's Vietnamese page is switched on in the CMS */}
+            {tenant?.vi?.enabled && <LanguageMenu className="hs-ui" />}
             <div className="hidden lg:block">
               <BranchSwitcher />
             </div>
