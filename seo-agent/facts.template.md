@@ -5,7 +5,7 @@ Add real details below. Lines marked TODO are ignored.
 
 ## Confirmed (from the CMS, 2026-11-23)
 - House of Senses: a group of restaurants in Ho Chi Minh City; each branch has its own site at <branch>.houseofsenses.vn
-- Red Space: 146/6E Vo Thi Sau Street, Xuan Hoa Ward, Ho Chi Minh City. Open 16:00–23:00. Phone 0795077886. Status: open.
+- Red Bistro: 146/6E Vo Thi Sau Street, Xuan Hoa Ward, Ho Chi Minh City. Open 16:00–23:00. Phone 0795077886. Status: open.
 - Blue Bistro: 123E4 Tran Quoc Thao Street, Xuan Hoa Ward, Ho Chi Minh City. Phone 0795077886. Status: temporarily closed.
 - Online booking and contact forms on every branch site; menus are published as a PDF flip book.
 - Both branches are in the old District 3 (Quận 3): Võ Thị Sáu and Trần Quốc Thảo streets; since 2025 the ward is called Xuân Hòa. People still search "quận 3" / "district 3", so use both names.

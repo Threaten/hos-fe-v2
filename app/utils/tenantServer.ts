@@ -25,8 +25,8 @@ export async function fetchTenantServer(slug: string): Promise<Tenant | null> {
 }
 
 /**
- * The branch that lists `slug` among its other addresses (CMS: Other addresses), e.g. red-bistro
- * for Red Space, so an old or second subdomain can redirect to the branch's main address.
+ * The branch that lists `slug` among its other addresses (CMS: Other addresses), e.g. red-space
+ * for Red Bistro, so an old or second subdomain can redirect to the branch's main address.
  */
 export async function fetchTenantByOtherDomain(slug: string): Promise<Pick<Tenant, "domain"> | null> {
   try {
@@ -60,12 +60,12 @@ export async function fetchTenantsServer(): Promise<TenantSummary[]> {
   }
 }
 
-/** Public URL of a branch site, e.g. https://red-space.houseofsenses.vn */
+/** Public URL of a branch site, e.g. https://red-bistro.houseofsenses.vn */
 export function tenantSiteUrl(domain: string): string {
   return `https://${domain}.${SITE_DOMAIN}`;
 }
 
-/** "red space" → "Red Space" for titles and structured data */
+/** "red bistro" → "Red Bistro" for titles and structured data */
 export function displayName(name: string): string {
   return name
     .trim()

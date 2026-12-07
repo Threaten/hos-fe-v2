@@ -4,7 +4,7 @@ import type { Tenant } from "@/api/queries";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { parseOpeningHours } from "@/app/utils/openingStatus";
 import { format, translate, translateDeep, type Lang } from "@/app/i18n/translate";
-import { articlePath, coverOf, type Article } from "@/app/utils/articles";
+import { articlePath, coverOf, translationOf, type Article } from "@/app/utils/articles";
 import { legalPath, type LegalKind, type LegalText } from "@/app/utils/privacy";
 import {
   SITE_URL,
@@ -106,7 +106,7 @@ function internationalPhone(phone: string): string {
   return phone;
 }
 
-/** Collapse stray spaces typed into CMS titles ("Red Space  |  Restaurant") */
+/** Collapse stray spaces typed into CMS titles ("Red Bistro  |  Restaurant") */
 function tidy(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
@@ -421,13 +421,18 @@ export function buildArticleMetadata(tenant: Tenant, article: Article): Metadata
   const name = displayName(tenant.name);
   const baseUrl = getTenantBaseUrl(tenant.domain);
   const url = `${baseUrl}${articlePath(article.language, article.slug)}`;
+  // The two language versions point at each other (hreflang)
+  const other = translationOf(article);
+  const languages = other
+    ? { [article.language]: url, [other.lang]: `${baseUrl}${articlePath(other.lang, other.slug)}` }
+    : null;
   const title = tidy(article.metaTitle?.trim() || `${article.title} | ${name}`);
   const description = clamp(article.metaDescription?.trim() || article.excerpt?.trim() || article.title);
   const image = articleImage(tenant, article);
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: {
       title,
       description,

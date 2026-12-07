@@ -1,7 +1,7 @@
 # House of Senses SEO agent
 
 An autonomous agent that runs on the VPS every night and works on Google visibility for houseofsenses.vn
-and every branch site (red-space., blue-bistro., and new branches automatically). It runs Claude Code with
+and every branch site (red-bistro., blue-bistro., and new branches automatically). It runs Claude Code with
 your **Claude Pro/Max subscription**: no API credit. Same toolkit as the Skill & Mix agent; this site's
 settings are in `site.conf`, its instructions in `PROMPT.md`.
 

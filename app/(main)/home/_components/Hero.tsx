@@ -17,7 +17,7 @@ interface HeroProps {
 /** Big headline in the branch colour, with the practical details beside it */
 const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
   const tenant = useTranslated(source);
-  // The CMS writes titles like "Red_Space"; the underscore is a line break
+  // The CMS writes titles like "Red_Bistro"; the underscore is a line break
   const title = (tenant?.heroTitle || tenant?.name || "House of Senses").toLowerCase();
   const lines = title.split(/_+/).map((p) => p.trim()).filter(Boolean);
   const name = tenant?.name ?? "House of Senses";

@@ -4,7 +4,7 @@ import CTA from "../components/CTA";
 import RichTextRenderer from "@/app/components/RichTextRenderer";
 import { ArticleEntry } from "./ArticleList";
 import { format, type Lang } from "@/app/i18n/translate";
-import { articleDate, articlePath, coverOf, type Article } from "@/app/utils/articles";
+import { articleDate, articlePath, coverOf, translationOf, type Article } from "@/app/utils/articles";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 
 type Body = React.ComponentProps<typeof RichTextRenderer>["data"];
@@ -14,6 +14,7 @@ export default function ArticleView({ article, lang, more }: { article: Article;
   const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
   const cover = coverOf(article);
   const body = article.body && typeof article.body === "object" ? (article.body as Body) : null;
+  const other = translationOf(article);
   return (
     <article>
       <header className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
@@ -26,8 +27,14 @@ export default function ArticleView({ article, lang, more }: { article: Article;
           <h1 className="hs-display max-w-[22ch] animate-rise" style={{ color: "var(--pen)" }}>
             {article.title}
           </h1>
-          <p className="hs-label mt-6 animate-rise">
+          <p className="hs-label mt-6 animate-rise flex flex-wrap gap-x-6 gap-y-2">
             <time dateTime={article.publishedAt}>{articleDate(article.publishedAt, lang)}</time>
+            {/* The same article in the other language, written in that language */}
+            {other && (
+              <Link href={articlePath(other.lang, other.slug)} hrefLang={other.lang} lang={other.lang} className="hs-nav-link" style={{ color: "var(--pen)" }}>
+                {other.lang === "vi" ? "Đọc bằng tiếng Việt" : "Read in English"}
+              </Link>
+            )}
           </p>
           {article.excerpt?.trim() && <p className="hs-lead mt-6 animate-rise">{article.excerpt}</p>}
         </div>

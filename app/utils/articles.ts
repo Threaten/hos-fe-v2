@@ -20,6 +20,9 @@ export interface Article {
   metaDescription?: string | null;
   publishedAt: string;
   updatedAt?: string;
+  /** The same article in the other language (CMS: "Same article in the other language") */
+  translation?: Pick<Article, "slug" | "language" | "_status"> | string | null;
+  _status?: "draft" | "published";
 }
 
 /** The list page of a language: "journal" or "vi/bai-viet" (no leading slash) */
@@ -35,6 +38,14 @@ export function parseArticlePath(slug: string[]): { lang: Lang; slug?: string } 
   if (slug[0] === "journal" && slug.length <= 2) return { lang: "en", slug: slug[1] };
   if (slug[0] === "vi" && slug[1] === "bai-viet" && slug.length <= 3) return { lang: "vi", slug: slug[2] };
   return null;
+}
+
+/** The published version of an article in the other language, or null */
+export function translationOf(article: Pick<Article, "language" | "translation">): { lang: Lang; slug: string } | null {
+  const other = article.translation;
+  if (!other || typeof other !== "object" || !other.slug || other.language === article.language) return null;
+  if (other._status && other._status !== "published") return null;
+  return { lang: other.language, slug: other.slug };
 }
 
 export const coverOf = (article: Pick<Article, "cover">): ArticleImage | null =>
