@@ -181,6 +181,13 @@ replaces it and is not counted in it.
   voice applies; no emoji or hashtags in what you write. Dish names as printed on the menu. If the post states a fact
   that is not in facts.md yet (a new dish, a price, a date), add it to facts.md with "(Facebook/Instagram <date>)";
   if it contradicts facts.md, don't publish: write both versions to owner-todo.md and mark the post "waiting for owner".
+- Write it as the restaurant's own article, not a report about a post: no "Theo bài đăng", "Red Bistro nhắc rằng",
+  "trên Instagram và Facebook" in the text (the link at the end is enough), and don't open with the date: the page
+  already shows it. Recent posts need no date in the text at all; old ones name the time only where it matters ("mùa
+  xoài năm ngoái"). The summary (`excerpt`) and the first paragraph say different things, never the same sentence twice.
+  The six articles from the first run (2026-12-08: an-toi-mot-minh-quan-3, mua-xoai-red-bistro-xoai-phomai-tuoi,
+  pasta-nhao-tay-xot-nau-cham-red-bistro and their English pairs) were written that way: rewrite their summary and
+  opening in the next run (repairs, not counted as CMS writes), then delete this sentence from your playbook if you copied it.
 - Dates: `publishedAt` is the time the post went up (the "posted on Facebook/Instagram" line), never today, so the
   journal mirrors the Page. Opening hours or closures for a past date: write them in the past tense.
 - Photos: Read each photo first, then upload it with `<tools>/upload.sh media <state>/social/<file> "<alt text: what the
