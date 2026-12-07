@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { buildArticleJsonLd, buildArticleListMetadata, buildArticleMetadata, buildLegalMetadata, buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
 import { fetchArticleServer, fetchArticlesServer, parseArticlePath, type Article } from '@/app/utils/articles'
-import { fetchTenantServer } from '@/app/utils/tenantServer'
+import { displayName, fetchTenantServer } from '@/app/utils/tenantServer'
 import { fetchLegalServer, legalIn, parseLegalPath } from '@/app/utils/privacy'
 import { siteIcons } from '@/app/utils/siteIcon'
 import { JsonLd } from '@/app/components/JsonLd'
@@ -23,7 +23,10 @@ export async function generateMetadata({
   if (!tenant) return { title: 'House of Senses', robots: { index: false } }
   const articleRoute = parseArticlePath(path ?? [])
   let metadata: Metadata
-  if (articleRoute?.slug) {
+  if (path?.[0] === 'reservation' && path.length === 2) {
+    // A guest's own confirmation letter: never in search results
+    metadata = { title: `Booking confirmed | ${displayName(tenant.name)}`, robots: { index: false, follow: false } }
+  } else if (articleRoute?.slug) {
     const article = await fetchArticleServer(tenant.id, articleRoute.lang, decodeURIComponent(articleRoute.slug))
     metadata = article ? buildArticleMetadata(tenant, article) : { title: 'House of Senses', robots: { index: false } }
   } else if (articleRoute) {

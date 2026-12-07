@@ -11,6 +11,7 @@ import MenuText from "../../../(main)/menu/_components/MenuText";
 import MenuTabs from "../../../(main)/menu/_components/MenuTabs";
 import LuckyWheel from "../../../(main)/lucky-wheel/_components/LuckyWheel";
 import VoucherPage from "../../../(main)/voucher/VoucherPage";
+import ReservationLetter from "../../../(main)/reservation/ReservationLetter";
 import ReservationLink from "../../../(main)/components/ReservationLink";
 import BranchGuide from "../../../(main)/home/_components/BranchGuide";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
@@ -44,6 +45,11 @@ export default async function TenantPage({ params }: PageProps) {
   if (slug[0] === "voucher") {
     if (slug.length !== 2) notFound();
     return <VoucherPage code={decodeURIComponent(slug[1])} tenantDomain={tenant.domain} tenantName={tenant.name} />;
+  }
+
+  // /reservation/<booking no.>: the confirmation letter the booking form opens
+  if (slug[0] === "reservation" && slug.length === 2) {
+    return <ReservationLetter code={decodeURIComponent(slug[1])} />;
   }
 
   // Articles: /journal and /journal/<slug> (English), /vi/bai-viet and /vi/bai-viet/<slug> (Vietnamese)

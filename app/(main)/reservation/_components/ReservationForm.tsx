@@ -281,6 +281,8 @@ import {
 import VisitNotes from "../../components/VisitNotes";
 import ConsentLine, { useConsentShown } from "@/app/(main)/privacy/ConsentLine";
 import { useLang } from "@/app/i18n/useT";
+import { useRouter } from "next/navigation";
+import { getTenantUrl } from "@/app/utils/domain";
 
 interface FormData {
   name: string;
@@ -312,6 +314,7 @@ const ReservationForm = ({
   initialBranch?: string;
   currentTenant?: string;
 }) => {
+  const router = useRouter();
   const [tenants, setTenants] = useState<Tenant[]>([]);
   const [currentBranchTenant, setCurrentBranchTenant] = useState<Tenant | null>(
     null,
@@ -562,7 +565,7 @@ const ReservationForm = ({
       ).toISOString();
 
       // Now create the reservation with the customer ID
-      await createReservation(
+      const created = await createReservation(
         customer.id,
         reservationDateTime,
         formData.quantity,
@@ -570,6 +573,15 @@ const ReservationForm = ({
         selectedTenant.id,
         { dataProcessing: consentShown, language: lang },
       );
+
+      // The booking is made: open its confirmation letter, on the branch's own site
+      const code = created?.createReservation?.letterCode;
+      if (code) {
+        const path = `/reservation/${encodeURIComponent(code)}`;
+        if (currentTenant === selectedTenant.domain) router.push(path);
+        else window.location.assign(`${getTenantUrl(selectedTenant.domain)}${path}`);
+        return;
+      }
 
       // Show success toast
       setToast({
@@ -653,7 +665,7 @@ const ReservationForm = ({
     <div>
       {toast && (
         <div role="status" className={`hs-toast ${toast.type === "success" ? "hs-toast-success" : "hs-toast-error"}`}>
-          {toast.type === "success" ? "Table requested! We'll call to confirm shortly." : toast.message}
+          {toast.type === "success" ? "Your booking is confirmed. If anything changes, we will call you." : toast.message}
         </div>
       )}
 

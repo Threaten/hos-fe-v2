@@ -9,7 +9,7 @@ import { resolveBackendMediaUrl } from "@/app/utils/media";
 
 type Body = React.ComponentProps<typeof RichTextRenderer>["data"];
 
-/** One article: heading, date, summary, cover photo, the text, then a few more articles */
+/** One article, on one centred axis: heading, date, summary, cover photo, the text, then a few more articles */
 export default function ArticleView({ article, lang, more }: { article: Article; lang: Lang; more: Article[] }) {
   const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
   const cover = coverOf(article);
@@ -17,17 +17,17 @@ export default function ArticleView({ article, lang, more }: { article: Article;
   const other = translationOf(article);
   return (
     <article>
-      <header className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
-        <p className="hs-label mb-6 lg:mb-0">
+      <header className="hos-gutter pt-8 md:pt-12 pb-8 md:pb-12">
+        <p className="hs-label mb-6 text-center">
           <Link href={articlePath(lang)} className="hs-nav-link">
             {t("Journal")}
           </Link>
         </p>
-        <div className="hs-main">
-          <h1 className="hs-display max-w-[22ch] animate-rise" style={{ color: "var(--pen)" }}>
+        <div className="hs-main text-center">
+          <h1 className="hs-display max-w-[22ch] mx-auto animate-rise" style={{ color: "var(--pen)" }}>
             {article.title}
           </h1>
-          <p className="hs-label mt-6 animate-rise flex flex-wrap gap-x-6 gap-y-2">
+          <p className="hs-label mt-6 animate-rise flex flex-wrap justify-center gap-x-6 gap-y-2">
             <time dateTime={article.publishedAt}>{articleDate(article.publishedAt, lang)}</time>
             {/* The same article in the other language, written in that language */}
             {other && (
@@ -36,31 +36,31 @@ export default function ArticleView({ article, lang, more }: { article: Article;
               </Link>
             )}
           </p>
-          {article.excerpt?.trim() && <p className="hs-lead mt-6 animate-rise">{article.excerpt}</p>}
+          {article.excerpt?.trim() && <p className="hs-lead mt-6 mx-auto max-w-[52ch] animate-rise">{article.excerpt}</p>}
         </div>
       </header>
 
       {cover && (
-        <div className="hs-shell">
-          <div className="hs-main">
+        <div className="hos-gutter">
+          <div className="mx-auto max-w-[1120px]">
             <Tile
               src={resolveBackendMediaUrl(cover) || undefined}
               alt={cover.alt || article.title}
               aspect="16 / 9"
               priority
               reveal="load"
-              sizes="(max-width: 1024px) 96vw, 78vw"
+              sizes="(max-width: 1180px) 96vw, 1120px"
             />
           </div>
         </div>
       )}
 
-      <div className="hs-shell pt-8 md:pt-12">
-        <div className="hs-main">
+      <div className="hos-gutter pt-8 md:pt-12">
+        <div>
           {body && (
             <RichTextRenderer
               data={body}
-              className="cms-text max-w-[44ch] [&>*:first-child]:mt-0 [&_img]:my-8 [&_img]:h-auto [&_img]:w-full"
+              className="cms-text max-w-[62ch] mx-auto [&>*:first-child]:mt-0 [&_img]:my-8 [&_img]:h-auto [&_img]:w-full"
             />
           )}
         </div>

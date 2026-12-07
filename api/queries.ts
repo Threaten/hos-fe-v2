@@ -552,6 +552,7 @@ const CREATE_RESERVATION = `
       id
       reservationDateTime
       numberOfGuests
+      letterCode
     }
   }
 `;
@@ -728,7 +729,7 @@ export const createReservation = async (
   branchId: string,
   consent: FormConsent,
 ) => {
-  return gqlMutate(CREATE_RESERVATION.replace("__CONSENT__", consentLiteral(consent)), {
+  return gqlMutate<{ createReservation: { id: string; letterCode?: string | null } }>(CREATE_RESERVATION.replace("__CONSENT__", consentLiteral(consent)), {
     customer: customerId,
     reservationDateTime,
     numberOfGuests,

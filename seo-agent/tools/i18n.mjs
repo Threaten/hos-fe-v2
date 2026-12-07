@@ -38,7 +38,21 @@ for (const file of walk(path.join(FE, "app"))) {
 
 // CMS text shown on the home page (and its search title/description)
 const cms = new Set();
-const add = (v) => typeof v === "string" && v.trim() && cms.add(v.replace(/\r\n/g, "\n").trim());
+const addText = (v) => typeof v === "string" && v.trim() && cms.add(v.replace(/\r\n/g, "\n").trim());
+// Rich text: each text piece is a key, except a paragraph with a link in it, which is one key
+// with the link's words in [brackets] (app/i18n/translate.ts): "See it all on the [Menu page]."
+// The Vietnamese marks the link the same way: "Xem đầy đủ ở [trang Thực đơn]."
+const isLink = (n) => n?.type === "link" || n?.type === "autolink";
+const addRich = (node) => {
+  if (!node || typeof node !== "object") return;
+  const kids = Array.isArray(node.children) ? node.children : [];
+  if (kids.some(isLink) && kids.every((c) => isLink(c) || c.type === "text" || c.type === "linebreak")) {
+    return addText(kids.map((c) => (isLink(c) ? `[${(c.children ?? []).map((x) => x.text ?? "").join("")}]` : c.type === "linebreak" ? "\n" : c.text ?? "")).join(""));
+  }
+  if (node.type === "text") return addText(node.text);
+  kids.forEach(addRich);
+};
+const add = (v) => (v && typeof v === "object" ? addRich(v.root ?? v) : addText(v));
 let branches = [];
 try {
   const res = await fetch(`${API}/api/tenants?depth=1&limit=100`);
@@ -59,6 +73,7 @@ for (const b of branches.filter((b) => b.vi?.enabled)) {
       add(p?.caption);
     }
   }
+  for (const slide of b.newMenu ?? []) Object.values(slide ?? {}).forEach((v) => (typeof v === "string" && !/^(https?:|\/|[0-9a-f]{24}$)/.test(v) ? add(v) : v?.root && add(v)));
   const g = b.guide ?? {};
   [g.label, g.title, g.intro, g.faqTitle].forEach(add);
   for (const s of g.sections ?? []) [s.heading, s.body, s.linkLabel].forEach(add);
