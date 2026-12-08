@@ -29,10 +29,10 @@ const DAY_NAMES: Record<Lang, string[]> = {
 /**
  * Bookable times follow the branch's opening hours in the CMS ("15:30–23:30", and the weekend hours on
  * Saturday and Sunday when the branch has them): the first slot is
- * the opening time, the last one 30 minutes before closing ("Last order 30 minutes before
- * closing"), on 5-minute steps and within the same day. Without readable hours: 16:00 to 22:00.
+ * the opening time, the last one an hour before closing (owner 2026-12-08: no new
+ * guests in the last hour), on 5-minute steps and within the same day. Without readable hours: 16:00 to 22:00.
  */
-const LAST_ORDER_BEFORE_CLOSE = 30;
+const LAST_BOOKING_BEFORE_CLOSE = 60;
 type SlotWindow = { first: number; last: number };
 const DEFAULT_WINDOW: SlotWindow = { first: 16 * 60, last: 22 * 60 };
 
@@ -40,7 +40,7 @@ function slotWindow(openingHours?: string | null): SlotWindow {
   const hours = parseOpeningHours(openingHours ?? undefined);
   if (!hours) return DEFAULT_WINDOW;
   const first = Math.ceil(hours.open / 5) * 5;
-  const last = Math.floor(Math.min(hours.close - LAST_ORDER_BEFORE_CLOSE, 23 * 60 + 55) / 5) * 5;
+  const last = Math.floor(Math.min(hours.close - LAST_BOOKING_BEFORE_CLOSE, 23 * 60 + 55) / 5) * 5;
   return last >= first ? { first, last } : DEFAULT_WINDOW;
 }
 
@@ -852,7 +852,7 @@ const ReservationForm = ({
                   </select>
                 </div>
                 {errors.time && <p className="hs-error">{errors.time}</p>}
-                <p className="hs-meta mt-1">{t("Last order 30 minutes before closing.")}</p>
+                <p className="hs-meta mt-1">{t("Last booking 1 hour before closing.")}</p>
               </div>
             </div>
 

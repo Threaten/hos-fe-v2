@@ -303,7 +303,7 @@
   "hour": "giờ",
   "Minute": "Phút",
   "min": "phút",
-  "Last order 30 minutes before closing.": "Nhận gọi món lần cuối 30 phút trước giờ đóng cửa.",
+  "Last booking 1 hour before closing.": "Nhận đặt bàn đến 1 tiếng trước giờ đóng cửa.",
   "How many of you": "Số khách",
   "{n} guest": "{n} khách",
   "{n} guests": "{n} khách",
