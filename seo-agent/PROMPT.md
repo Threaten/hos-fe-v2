@@ -116,13 +116,16 @@ before writing, so you send the right fields. `PATCH /api/tenants/<id>` with onl
   them: always send the complete list, existing items included (GET the tenant first), or you will erase the
   owner's items.
 
-## Articles (owner decision 2026-12-06: one article every 2 days)
+## Articles (owner decisions 2026-12-06 and 2026-12-08: strong SEO, but never spam)
 The owner wants every search about eating out to find us: dates, client dinners, families, birthdays, company and
 year-end parties, the holidays, the dishes. The home page and its guide cannot answer all of that, so each branch has
 articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`): Vietnamese ones at
 `/vi/bai-viet/<slug>`, English ones at `/journal/<slug>`, listed on `/vi/bai-viet` and `/journal`, newest three on the home page.
-- Rhythm: **one new article every 2 days** for the open branch (Red Bistro). Write one when the journal shows no
-  "article: <slug>" line in the last 2 days. Log it as "article: <vi url> + <en url>".
+- Rhythm (owner 2026-12-08: "SEO mạnh hết sức có thể, chỉ đừng spam bài viết"): **at most two new article pairs a
+  week** of your own for the open branch (Red Bistro), and only for a search that no page of ours answers yet. Write one
+  when the journal shows no "article:" line in the last 3 days and fewer than 2 this week. Log it as
+  "article: <vi url> + <en url>". Better than a new article, and always first: make an existing page or article rank
+  (see "Every run": expand a thin one, sharpen its title for a query Search Console shows, add internal links).
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
   at `/vi/bai-viet/<vi slug>` and an English one at `/journal/<en slug>`, the same day. Write each one natively for its
   reader (Vietnamese search phrases in the Vietnamese one, English ones in the English one), never a word-for-word
@@ -135,7 +138,7 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   only says which search phrase leads; both versions are always written. Keep at least 10 open topics: add new ones
   from Search Console queries, autocomplete-style phrasings in `keywords.txt`, the menu and facts.md. Never two articles for the same search (no doorway pages): a new
   angle on an existing topic goes into the existing article instead.
-- Content: 700–1,500 words, written for a person deciding where to go tonight, in the house voice (below). Only what is
+- Content: 900–1,800 words, written for a person deciding where to go tonight, in the house voice (below). Only what is
   true (facts.md, the menu, the CMS): what the evening is like, which dishes suit the occasion (title case, as printed),
   how to arrange it (book ahead by phone or the booking page, bring a cake, ask for the table to be decorated, the
   separate area for groups, a full buyout, VAT invoices, parking), when we are open, where we are (Võ Thị Sáu, near
@@ -159,16 +162,21 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
 The owner wants what the restaurant posts on Facebook and Instagram on the website too. `meta-fetch.mjs` (run by
 `run.sh`, hourly and nightly; Meta's official API, read-only) saves the Red Bistro Page's and its Instagram's posts in
 `state/social/`. `node <tools>/social.mjs list` shows the ones not used yet, newest first, with their text, the time
-they were posted, their link and the photo files. This is a separate job from the one article every 2 days: it never
+they were posted, their link and the photo files. This is a separate job from your own articles (at most two a week): it never
 replaces it and is not counted in it.
-- Every post becomes its own article pair (Vietnamese + English, linked by `translation`, as in "Articles"), except:
-  job ads and hiring posts, reposts of other people's content, giveaways that need a comment or share to enter, and
-  posts that say nothing a visitor could use (a lone photo with an emoji). Mark those with
-  `node <tools>/social.mjs mark <code> "not used: <why>"`. A post the list shows as "same post on Facebook" is one post:
-  one article pair.
-- At most 3 posts per run (a pair counts as one CMS write, inside the run limit), newest first; the rest wait for the
-  next run. The owner wants every post since the account began on the website (2026-12-08), so the first fetch took
-  the whole history: older posts go through the same way, each dated as it was posted.
+- **Not every post is an article (owner 2026-12-08: no spam).** A post becomes an article pair (Vietnamese + English,
+  linked by `translation`, as in "Articles") only when it gives a searcher something lasting: a named dish or drink
+  (with what is in it), a new or seasonal menu or set menu, a holiday or event at the restaurant with its details
+  (Christmas, Tết, Valentine, a wine evening), a named wine, or a change a guest must know that is current or upcoming
+  (hours, a closure). Everything else gets no article: mood and atmosphere posts (an evening, the rain, a quote, "một
+  chút thường ngày", a couple at a table), past one-off notices (a closure or promotion that is over), job ads, reposts,
+  giveaways. Mark them `node <tools>/social.mjs mark <code> "not used: <why>"`; their good photos may still go to the
+  photo sets (below). A post the list shows as "same post on Facebook" is one post: one article pair.
+- One subject, one article: a dish, wine or menu that already has an article gets the new post's details added to that
+  article (an update, not a new page), and the post is marked "merged into <url>".
+- **At most one post per day** becomes an article pair, newest first; the rest wait. Old posts (the whole history was
+  fetched) go through the same filter: most of them are mood posts and get no article. Each run, sort through up to 25
+  waiting posts and mark those that fail the filter, so the list keeps shrinking.
 - Old posts: write about them as what happened then (past tense: "Tháng 10 năm 2026, nhà hàng ra mắt ..."), never
   as a current offer. A dish, price, set menu, promotion or opening time from an old post that is not in today's menu or
   facts.md is told as past ("món theo mùa khi đó"), never as available now. The restaurant is Red Bistro in what you
@@ -297,8 +305,13 @@ wrote it for a friend:
 1. Read `state/journal.md`, `state/facts.md`, `state/keywords.txt`, `state/owner-todo.md`, and `state/ALERT.md` if it exists (an unresolved failed deploy means: no code deploys this run).
 2. Measure: `ranks.mjs`, then `audit.mjs`. Work in this order: CLOSE (11-30), WRONG PAGE, ACCENT GAP, then NO
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
-3. The article for this run, if one is due (see "Articles": one every 2 days), and up to 2 waiting Facebook/Instagram
-   posts (`social.mjs list`; see "Posts from the Facebook Page and Instagram"). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
+3. Make what exists rank before adding more (owner 2026-12-08: strong SEO, no spam). One existing page or article a
+   run gets better: the thinnest one that has impressions or targets a keyword (`gsc.mjs pages`, `audit.mjs`) is
+   expanded with real facts (an article under 600 words grows to 900+, or is merged into a stronger article on the same
+   search and set to draft), its title and description sharpened for the query Search Console shows, and it gets links
+   from and to the related pages (menu, booking page, guide, the article pair on the same occasion). Then the new article,
+   only if one is due (see "Articles": at most two a week), and at most 1 waiting Facebook/Instagram post (see "Posts from
+   the Facebook Page and Instagram"). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
    a. Broken things: non-200 pages, a branch missing from the sitemap, wrong canonical, noindex by mistake, pages not indexed (`gsc.mjs inspect`).
    b. Local SEO data: the Restaurant structured data must match the CMS (name, address, phone, hours, geo, menu URL, reservation URL). Fix code if it doesn't.
    c. Content for the keywords: every open branch has `menuText`, a full `guide` with FAQ, and a live, fully translated `/vi` page;
