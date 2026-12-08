@@ -9,6 +9,7 @@ import {
   type Tenant,
 } from "@/api/queries";
 import VisitNotes from "../../components/VisitNotes";
+import ContactLetter from "./ContactLetter";
 import ConsentLine, { useConsentShown } from "@/app/(main)/privacy/ConsentLine";
 import { useLang, useT } from "@/app/i18n/useT";
 
@@ -121,6 +122,8 @@ const ContactForm = ({
   const t = useT();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
+  // Set once the note is sent: the form gives way to a thank-you letter
+  const [sent, setSent] = useState<{ name: string; branch: Tenant } | null>(null);
 
   const validateVietnamesePhone = (phone: string): boolean => {
     // Vietnamese phone number patterns:
@@ -196,11 +199,9 @@ const ContactForm = ({
         { dataProcessing: consentShown, language: lang },
       );
 
-      // Show success toast
-      setToast({
-        message: "Message sent successfully!",
-        type: "success",
-      });
+      // The note has arrived: show the thank-you letter in place of the form
+      setSent({ name: formData.name, branch: selectedTenant });
+      window.scrollTo({ top: 0 });
 
       // Reset form - preserve branch based on currentTenant or keep current selection
       setFormData({
@@ -252,11 +253,20 @@ const ContactForm = ({
     <div>
       {toast && (
         <div role="status" className={`hs-toast ${toast.type === "success" ? "hs-toast-success" : "hs-toast-error"}`}>
-          {toast.type === "success" ? t("Got it! We'll be in touch soon.") : toast.message}
+          {toast.message}
         </div>
       )}
 
-      {isLoading ? (
+      {sent ? (
+        <ContactLetter
+          branch={sent.branch}
+          guestName={sent.name}
+          onAnother={() => {
+            setSent(null);
+            window.scrollTo({ top: 0 });
+          }}
+        />
+      ) : isLoading ? (
         <p className="hs-note min-h-[400px] flex items-center justify-center animate-pulse">{t("Loading…")}</p>
       ) : (
         <>
