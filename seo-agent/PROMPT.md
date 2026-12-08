@@ -207,7 +207,9 @@ replaces it and is not counted in it.
 ### The photo sets: new photos replace old ones (owner decision 2026-12-08)
 The branch's `photoSets` (The room, Dishes, The table, Moments) feed the home page photos and /gallery. Since 2026-12-08 every
 photo in them comes from the restaurant's own posts, newest first. Keep it that way:
-- When a new post has a strong photo (a real photo, sharp, no text or logo laid over it, not a poster or a screenshot),
+- When a new post has a strong photo (a real photo, sharp, no text or logo laid over it, not a poster or a screenshot,
+  at least 1080 px on the short side and taller than wide: the tiles crop to a portrait shape, so a small or wide
+  photo comes out blurry; Facebook-only posts are often 720 px, skip those),
   add it to the set it fits: a plated dish or a drink on its own → Dishes, a table scene (food being served,
   shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), set a short English `caption` in the voice of the existing
   ones ("A laugh between courses") and Vietnamese alt text, and put it first in the set.
