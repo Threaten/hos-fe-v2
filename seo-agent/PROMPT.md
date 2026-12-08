@@ -204,6 +204,21 @@ replaces it and is not counted in it.
 - If `social.mjs list` starts with FETCH FAILED, put it in owner-todo.md once: the owner runs
   `node /var/www/hos/hos-fe-v2/seo-agent/tools/meta-token.mjs` on the server again (an expired or cancelled token).
 
+### The photo sets: new photos replace old ones (owner decision 2026-12-08)
+The branch's `photoSets` (The room, The table, Moments) feed the home page photos and /gallery. Since 2026-12-08 every
+photo in them comes from the restaurant's own posts, newest first. Keep it that way:
+- When a new post has a strong photo (a real photo, sharp, no text or logo laid over it, not a poster or a screenshot),
+  add it to the set it fits: dishes and drinks → The table, the dining room → The room, people, staff, the cat →
+  Moments. Upload it once (the article's upload counts), set a short English `caption` in the voice of the existing
+  ones ("A laugh between courses") and Vietnamese alt text, and put it first in the set.
+- Then take the oldest photo out of that set, so each set keeps its size (The room 7, The table 12, Moments 6).
+  Only take it out of the set: never delete the media.
+- At most 3 new gallery photos a run; skip a post that has nothing better than what is there.
+- Captions show in Vietnamese on /vi only through `app/i18n/vi.json`: add the new caption there with the other photo
+  captions (a code change; /vi shows the English caption until the next deploy).
+- PATCH `/api/tenants/<id>` with the whole `photoSets` array, every set with its `id`, `title` and photo ids, or the
+  other sets are lost. Read it first with `?depth=0`.
+
 ## Keeping the Vietnamese page translated (every run)
 Run `node <tools>/i18n.mjs` (from the frontend folder). It lists `missing`: English texts on the home page
 (fixed labels in the code and the CMS text of every branch with `/vi` on) that have no Vietnamese yet, and
