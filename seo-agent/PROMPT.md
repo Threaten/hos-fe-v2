@@ -213,7 +213,8 @@ photo in them comes from the restaurant's own posts, newest first. Keep it that 
   add it to the set it fits: a plated dish or a drink on its own → Dishes, a table scene (food being served,
   shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), set a short English `caption` in the voice of the existing
   ones ("A laugh between courses") and Vietnamese alt text, and put it first in the set.
-- Then take the oldest photo out of that set, so each set keeps its size (The room 7, Dishes 11, The table 5, Moments 4; a set under 8 may grow to 8 before it starts swapping).
+- Each set holds 15 to 20 photos (owner, 2026-12-08). A set under 20 just grows; at 20, take the oldest photo out
+  of that set for each new one. Never let a set drop under 15.
   Only take it out of the set: never delete the media.
 - At most 3 new gallery photos a run; skip a post that has nothing better than what is there.
 - Captions show in Vietnamese on /vi only through `app/i18n/vi.json`: add the new caption there with the other photo
