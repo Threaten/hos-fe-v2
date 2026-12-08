@@ -5,13 +5,15 @@ import Link from "next/link";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
-import { useT } from "@/app/i18n/useT";
+import { useLang, useT } from "@/app/i18n/useT";
+import { pagePath } from "@/app/i18n/pages";
 
 
 /** Closing invitation to come by */
 const CTA = () => {
   const { tenant } = useTenant();
   const t = useT();
+  const lang = useLang();
 
   const tenantName = tenant ? tenant.name.toLowerCase() : "house of senses";
   const ctaTitle = tenant?.ctaTitle || t("Plan a visit to {name}", { name: tenantName });
@@ -29,7 +31,7 @@ const CTA = () => {
           <ReservationLink className="hs-btn hs-btn-solid" aria-label={t("Make a reservation at {name}", { name: tenantName })}>
             {t("Book a table")} <ArrowRight />
           </ReservationLink>
-          <Link href="/menu" className="hs-btn" aria-label={t("View {name}'s menu", { name: tenantName })}>
+          <Link href={pagePath("menu", lang)} className="hs-btn" aria-label={t("View {name}'s menu", { name: tenantName })}>
             {t("See the menu")} <ArrowRight />
           </Link>
         </div>

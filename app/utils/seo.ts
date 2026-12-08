@@ -97,6 +97,10 @@ const TENANT_PAGES_VI: Partial<Record<PageKey, { label: string; description: (na
     label: "Hình ảnh",
     description: (n) => `Hình ảnh ${n}: phòng ăn, món ăn và những buổi tối bên bàn.`,
   },
+  menu: {
+    label: "Thực đơn",
+    description: (n) => `Thực đơn ${n}, Quận 3, TP.HCM: món ăn, đồ uống và set menu, kèm giá, xem ngay trên website.`,
+  },
 };
 
 /** The English and Vietnamese addresses of a page, for hreflang, when the branch's Vietnamese pages are on */
@@ -111,6 +115,17 @@ function cityOf(address?: string): string {
     return "Ho Chi Minh City";
   }
   return "Vietnam";
+}
+
+/**
+ * Photos of the restaurant for its structured data: Google shows these in results, so real
+ * photos (the first of each photo set: the room, the dishes, the table), then the share image.
+ */
+function restaurantImages(tenant: Tenant): string[] {
+  const photos = (tenant.photoSets ?? [])
+    .map((set) => resolveBackendMediaUrl(set.photos?.find((p) => typeof p === "object") as Parameters<typeof resolveBackendMediaUrl>[0]))
+    .filter(Boolean);
+  return [...new Set([...photos, tenantImage(tenant)])].slice(0, 5);
 }
 
 function tenantImage(tenant: Tenant): string {
@@ -336,7 +351,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = "", lang: Lang = "en"):
     ...(otherNamesOf(tenant, name).length ? { alternateName: otherNamesOf(tenant, name) } : {}),
     url: `${baseUrl}/`,
     description: tenantHomeDescription(tenant, name, cityOf(tenant.address)),
-    image: tenantImage(tenant),
+    image: restaurantImages(tenant),
     servesCuisine: ["Vietnamese", "Contemporary", "International"],
     hasMenu: `${baseUrl}/menu`,
     acceptsReservations: `${baseUrl}/reservation`,

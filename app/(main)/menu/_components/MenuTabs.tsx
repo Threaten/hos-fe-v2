@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { useT } from "@/app/i18n/useT";
 
 type TabID = "pdf" | "text";
 
@@ -19,6 +20,7 @@ const TEXT_HASH = "#menu-text";
  * is shown and then stays, keeping its page.
  */
 export default function MenuTabs({ pdf, text }: { pdf: React.ReactNode; text: React.ReactNode }) {
+  const t = useT();
   const [active, setActive] = useState<TabID>("pdf");
   const [pdfMounted, setPdfMounted] = useState(true);
   const tabRefs = useRef<Record<TabID, HTMLButtonElement | null>>({ pdf: null, text: null });
@@ -55,7 +57,7 @@ export default function MenuTabs({ pdf, text }: { pdf: React.ReactNode; text: Re
       <div className="hs-shell pt-8 md:pt-12">
         <div
           role="tablist"
-          aria-label="How to view the menu"
+          aria-label={t("How to view the menu")}
           className="hs-main flex justify-center lg:justify-start gap-2"
           onKeyDown={onKeyDown}
         >
@@ -76,7 +78,7 @@ export default function MenuTabs({ pdf, text }: { pdf: React.ReactNode; text: Re
                 onClick={() => select(tab.id)}
                 className={`hs-btn hs-btn-sm ${selected ? "hs-btn-solid" : ""}`}
               >
-                {tab.label}
+                {t(tab.label)}
               </button>
             );
           })}

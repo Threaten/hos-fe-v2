@@ -5,6 +5,7 @@ import { Document, Page, pdfjs } from "react-pdf";
 import HTMLFlipBook from "react-pageflip";
 import SkeletonImage from "@/app/components/SkeletonImage";
 import { resolveBackendMediaUrl, type BackendMedia } from "@/app/utils/media";
+import { useT } from "@/app/i18n/useT";
 
 // Set worker path - using CDN for reliability
 if (typeof window !== "undefined") {
@@ -102,6 +103,7 @@ export default function TenantFlipbook({
   imagePages = [],
   showHeading = true,
 }: TenantFlipbookProps) {
+  const t = useT();
   const [numPages, setNumPages] = useState<number>(0);
   const [currentPage, setCurrentPage] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -358,9 +360,9 @@ export default function TenantFlipbook({
       {showHeading && (
         <header className="w-full hs-shell pt-8 md:pt-12">
           <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-6 items-start">
-            <h1 className="hs-hero animate-rise text-center lg:text-left">the menu</h1>
+            <h1 className="hs-hero animate-rise text-center lg:text-left">{t("the menu")}</h1>
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left animate-rise" style={{ color: "var(--pen)" }}>
-              Tonight at {tenantName.toLowerCase()}. Drag a corner, or use the arrows, to turn the page.
+              {t("Tonight at {name}. Drag a corner, or use the arrows, to turn the page.", { name: tenantName.toLowerCase() })}
             </p>
           </div>
         </header>
@@ -368,16 +370,16 @@ export default function TenantFlipbook({
 
       {isLoading && (
         <p className="hs-note mt-10 animate-pulse" role="status">
-          Opening the menu…
+          {t("Opening the menu…")}
         </p>
       )}
 
       {error && (
         <div className="mt-10 text-center hos-gutter">
-          <p className="hs-title mb-3" style={{ color: "var(--ink)" }}>The menu got stuck between pages.</p>
+          <p className="hs-title mb-3" style={{ color: "var(--ink)" }}>{t("The menu got stuck between pages.")}</p>
           <p className="hs-meta mb-6">{error}</p>
           <button onClick={() => window.location.reload()} className="hs-btn hs-btn-solid">
-            Try again
+            {t("Try again")}
           </button>
         </div>
       )}
@@ -492,7 +494,7 @@ export default function TenantFlipbook({
                   >
                     <SkeletonImage
                       src={pageUrl}
-                      alt={`${tenantName} menu page ${index + 1}`}
+                      alt={t("{name} menu page {page}", { name: tenantName, page: String(index + 1) })}
                       fill
                       quality={90}
                       sizes={isMobile ? "100vw" : "500px"}
@@ -510,7 +512,7 @@ export default function TenantFlipbook({
               onClick={prevPage}
               disabled={currentPage <= 0}
               className="hs-icon-btn"
-              aria-label="Previous page"
+              aria-label={t("Previous page")}
             >
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M10 3L5 8l5 5" strokeLinecap="square" />
@@ -527,7 +529,7 @@ export default function TenantFlipbook({
               onClick={nextPage}
               disabled={currentPage >= totalPages - (isMobile ? 1 : 2)}
               className="hs-icon-btn"
-              aria-label="Next page"
+              aria-label={t("Next page")}
             >
               <svg viewBox="0 0 16 16" className="w-4 h-4 rotate-180" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <path d="M10 3L5 8l5 5" strokeLinecap="square" />

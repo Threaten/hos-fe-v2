@@ -25,6 +25,7 @@ import { fetchArticleServer, fetchArticlesServer, parseArticlePath } from "@/app
 import { companyOf, fetchLegalServer, legalIn, parseLegalPath } from "@/app/utils/privacy";
 import LegalView from "../../../(main)/privacy/LegalView";
 import { pageOfViSlug } from "@/app/i18n/pages";
+import { format, type Lang } from "@/app/i18n/translate";
 
 interface PageProps {
   params: Promise<{ tenant: string; slug?: string[] }>;
@@ -97,6 +98,8 @@ export default async function TenantPage({ params }: PageProps) {
         return <ContactForm currentTenant={tenant.domain} initialTenant={tenant} />;
       case "reservation":
         return <ReservationForm currentTenant={tenant.domain} />;
+      case "menu":
+        return <MenuPage tenant={tenant} lang="vi" />;
     }
   }
 
@@ -134,58 +137,8 @@ export default async function TenantPage({ params }: PageProps) {
     case "about":
       return <AboutPage />;
 
-    case "menu": {
-      const menu = getMenuSource(tenant);
-      const menuUrl = resolveBackendMediaUrl(menu.file);
-
-      if (!menuUrl) {
-        return (
-          <section className="hs-shell pt-8 md:pt-12">
-            <div className="hs-main">
-              <p className="hs-note mb-6">The menu</p>
-              <h1 className="hs-hero max-w-[12ch]">still being written.</h1>
-              <p className="hs-lead mt-8">
-                {tenant.name} hasn&apos;t published its menu online yet. Call us
-                {tenant.phone ? ` on ${tenant.phone}` : ""} and we&apos;ll walk you
-                through what&apos;s cooking.
-              </p>
-              <ReservationLink className="hs-btn hs-btn-solid mt-9">
-                Book a table
-              </ReservationLink>
-            </div>
-          </section>
-        );
-      }
-      const isPdf = /\.pdf(\?|$)/i.test(menuUrl);
-      const flipbook = (
-        <>
-          <TenantFlipbookWrapper menuUrl={menuUrl} tenantName={tenant.name} imagePages={menu.pages} />
-          {isPdf && (
-            <p className="hs-shell pt-8">
-              <a href={menuUrl} className="hs-link hs-main" target="_blank" rel="noopener">
-                Open the {displayName(tenant.name)} menu as a PDF
-              </a>
-            </p>
-          )}
-        </>
-      );
-      return (
-        <div>
-          {/* The page's heading for search engines and screen readers; the flip book is the visual title */}
-          <h1 className="sr-only">{displayName(tenant.name)} menu</h1>
-          {tenant.menuText?.trim() ? (
-            // Tabs only when there is a text menu to switch to
-            <MenuTabs
-              pdf={flipbook}
-              text={<MenuText text={tenant.menuText} tenantName={displayName(tenant.name)} />}
-            />
-          ) : (
-            flipbook
-          )}
-          <CTA />
-        </div>
-      );
-    }
+    case "menu":
+      return <MenuPage tenant={tenant} lang="en" />;
 
     case "gallery":
       return <GalleryPage />;
@@ -202,4 +155,59 @@ export default async function TenantPage({ params }: PageProps) {
     default:
       notFound();
   }
+}
+
+/** The menu page, in English (/menu) or Vietnamese (/vi/thuc-don): the menu itself is the same */
+function MenuPage({ tenant, lang }: { tenant: NonNullable<Awaited<ReturnType<typeof fetchTenantServer>>>; lang: Lang }) {
+  const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
+  const menu = getMenuSource(tenant);
+  const menuUrl = resolveBackendMediaUrl(menu.file);
+
+  if (!menuUrl) {
+    return (
+      <section className="hs-shell pt-8 md:pt-12">
+        <div className="hs-main">
+          <p className="hs-note mb-6">{t("The menu")}</p>
+          <h1 className="hs-hero max-w-[12ch]">{t("still being written.")}</h1>
+          <p className="hs-lead mt-8">
+            {tenant.phone
+              ? t("{name} hasn't published its menu online yet. Call us on {phone} and we'll walk you through what's cooking.", { name: tenant.name, phone: tenant.phone })
+              : t("{name} hasn't published its menu online yet. Call us and we'll walk you through what's cooking.", { name: tenant.name })}
+          </p>
+          <ReservationLink className="hs-btn hs-btn-solid mt-9">
+            {t("Book a table")}
+          </ReservationLink>
+        </div>
+      </section>
+    );
+  }
+  const isPdf = /\.pdf(\?|$)/i.test(menuUrl);
+  const flipbook = (
+    <>
+      <TenantFlipbookWrapper menuUrl={menuUrl} tenantName={tenant.name} imagePages={menu.pages} />
+      {isPdf && (
+        <p className="hs-shell pt-8">
+          <a href={menuUrl} className="hs-link hs-main" target="_blank" rel="noopener">
+            {t("Open the {name} menu as a PDF", { name: displayName(tenant.name) })}
+          </a>
+        </p>
+      )}
+    </>
+  );
+  return (
+    <div>
+      {/* The page's heading for search engines and screen readers; the flip book is the visual title */}
+      <h1 className="sr-only">{t("{name} menu", { name: displayName(tenant.name) })}</h1>
+      {tenant.menuText?.trim() ? (
+        // Tabs only when there is a text menu to switch to
+        <MenuTabs
+          pdf={flipbook}
+          text={<MenuText text={tenant.menuText} tenantName={displayName(tenant.name)} lang={lang} />}
+        />
+      ) : (
+        flipbook
+      )}
+      <CTA />
+    </div>
+  );
 }

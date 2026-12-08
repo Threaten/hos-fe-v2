@@ -3,7 +3,7 @@ import type { Lang } from "./translate";
 /**
  * The site pages and their address in each language. The Vietnamese pages are the English
  * ones with every text looked up in vi.json (translate.ts); only the address differs.
- * The menu has one page for both languages: the menu itself is bilingual.
+ * The menu (PDF and text) is the same in both languages; only the page around it is translated.
  * Articles (utils/articles.ts) and the legal pages (utils/privacy.ts) keep their own paths.
  */
 export type PageKey = "home" | "about" | "contact" | "gallery" | "reservation" | "menu";
@@ -14,7 +14,7 @@ const PATHS: Record<PageKey, Record<Lang, string>> = {
   contact: { en: "/contact", vi: "/vi/lien-he" },
   gallery: { en: "/gallery", vi: "/vi/hinh-anh" },
   reservation: { en: "/reservation", vi: "/vi/dat-ban" },
-  menu: { en: "/menu", vi: "/menu" },
+  menu: { en: "/menu", vi: "/vi/thuc-don" },
 };
 
 /** "/vi/gioi-thieu" for pagePath("about", "vi") */
@@ -27,10 +27,8 @@ export function pageOfPath(pathname: string): { key: PageKey; lang: Lang } | nul
   const path = "/" + pathname.replace(/^\/+|\/+$/g, "");
   if (path === "/home") return { key: "home", lang: "en" };
   for (const key of Object.keys(PATHS) as PageKey[]) {
-    if (key === "menu") continue;
     for (const lang of ["en", "vi"] as const) if (PATHS[key][lang] === path) return { key, lang };
   }
-  if (path === PATHS.menu.en) return { key: "menu", lang: "en" };
   return null;
 }
 
@@ -42,4 +40,4 @@ export function pageOfViSlug(slug: string[]): PageKey | null {
 }
 
 /** The pages with a Vietnamese address of their own (for the sitemap and hreflang) */
-export const TRANSLATED_PAGES: PageKey[] = ["home", "about", "contact", "gallery", "reservation"];
+export const TRANSLATED_PAGES: PageKey[] = ["home", "about", "contact", "gallery", "reservation", "menu"];

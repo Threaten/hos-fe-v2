@@ -108,7 +108,7 @@ const Footer: React.FC = () => {
                 )}
               </ul>
               <p className="mt-9 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2">
-                <Link href="/menu" className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
+                <Link href={pagePath("menu", lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
                   {t("Menu")}
                 </Link>
                 <Link href={articlePath(lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>

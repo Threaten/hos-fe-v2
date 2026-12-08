@@ -8,6 +8,8 @@
  * A line starting with "> " is a note for the whole menu, shown above the dishes
  * ("> Prices do not include 8% VAT").
  */
+import { format, type Lang } from "@/app/i18n/translate";
+
 type Item = { name: string; description?: string; price?: string; loved: boolean };
 type Section = { title?: string; items: Item[] };
 
@@ -58,7 +60,8 @@ function Heart({ className = "" }: { className?: string }) {
   );
 }
 
-export default function MenuText({ text, tenantName }: { text?: string | null; tenantName: string }) {
+export default function MenuText({ text, tenantName, lang = "en" }: { text?: string | null; tenantName: string; lang?: Lang }) {
+  const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
   const { sections, notes } = text ? parse(text) : { sections: [], notes: [] };
   if (!sections.length) return null;
 
@@ -69,18 +72,18 @@ export default function MenuText({ text, tenantName }: { text?: string | null; t
   return (
     <section className="hs-shell pt-8 md:pt-10" aria-labelledby="menu-text-heading">
       <h2 id="menu-text-heading" className="hs-label mb-6 lg:mb-0">
-        <span className="hs-rail-sticky block">On the menu</span>
+        <span className="hs-rail-sticky block">{t("On the menu")}</span>
       </h2>
       <div className="hs-main flex flex-col gap-10">
         {/* Jump to a category */}
         {titled.length > 1 && (
-          <nav aria-label="Menu categories">
+          <nav aria-label={t("Menu categories")}>
             <ul className="flex flex-wrap gap-2">
               {titled.map((section) => (
                 <li key={anchor(section.i)}>
                   <a href={`#${anchor(section.i)}`} className="hs-chip hover:opacity-60 transition-opacity">
                     {section.title}
-                    <span className="hs-count" aria-label={`${section.items.length} dishes`}>
+                    <span className="hs-count" aria-label={t("{count} dishes", { count: String(section.items.length) })}>
                       {section.items.length}
                     </span>
                   </a>
@@ -93,7 +96,7 @@ export default function MenuText({ text, tenantName }: { text?: string | null; t
           <div className="flex flex-col gap-1.5 -mt-4">
             {anyLoved && (
               <p className="hs-label flex items-center gap-2" style={{ color: "var(--ink-soft)" }}>
-                <Heart /> Most loved
+                <Heart /> {t("Most loved")}
               </p>
             )}
             {notes.map((note, i) => (
@@ -110,7 +113,7 @@ export default function MenuText({ text, tenantName }: { text?: string | null; t
                 {section.title}
               </h3>
             )}
-            <ul className="flex flex-col gap-4 max-w-[720px]" aria-label={section.title ?? `${tenantName} menu`}>
+            <ul className="flex flex-col gap-4 max-w-[720px]" aria-label={section.title ?? t("{name} menu", { name: tenantName })}>
               {section.items.map((item, j) => (
                 <li key={`${item.name}-${j}`} className="border-b pb-4" style={{ borderColor: "var(--line)" }}>
                   <div className="flex items-baseline justify-between gap-6">
@@ -119,7 +122,7 @@ export default function MenuText({ text, tenantName }: { text?: string | null; t
                       {item.loved && (
                         <>
                           <Heart className="ml-2 align-[-0.05em]" />
-                          <span className="sr-only"> (most loved)</span>
+                          <span className="sr-only"> ({t("most loved")})</span>
                         </>
                       )}
                     </span>

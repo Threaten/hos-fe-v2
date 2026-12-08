@@ -49,7 +49,7 @@ export default function Story({ tenant: source }: { tenant?: Tenant | null }) {
               <Link href={pagePath("about", lang)} className="hs-btn hs-btn-sm">
                 {t("Read our story")} <ArrowRight />
               </Link>
-              <Link href="/menu" className="hs-btn hs-btn-sm">
+              <Link href={pagePath("menu", lang)} className="hs-btn hs-btn-sm">
                 {t("Explore the menu")} <ArrowRight />
               </Link>
             </div>

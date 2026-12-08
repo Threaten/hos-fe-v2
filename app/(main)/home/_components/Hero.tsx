@@ -7,7 +7,8 @@ import OpeningStatus from "@/app/components/OpeningStatus";
 import { ArrowRight } from "../../components/Icons";
 import ReservationLink from "../../components/ReservationLink";
 import { mapsUrl } from "@/app/utils/maps";
-import { useT, useTranslated } from "@/app/i18n/useT";
+import { useLang, useT, useTranslated } from "@/app/i18n/useT";
+import { pagePath } from "@/app/i18n/pages";
 
 
 interface HeroProps {
@@ -23,6 +24,7 @@ const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
   const name = tenant?.name ?? "House of Senses";
   const description = tenant?.heroDescription;
   const t = useT();
+  const lang = useLang();
 
   return (
     <section className="hs-shell pt-8 md:pt-12 pb-10 md:pb-16" aria-label={name}>
@@ -56,7 +58,7 @@ const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
             <ReservationLink className="hs-btn hs-btn-solid hs-btn-sm">
               {t("Book a table")} <ArrowRight />
             </ReservationLink>
-            <Link href="/menu" className="hs-btn hs-btn-sm">
+            <Link href={pagePath("menu", lang)} className="hs-btn hs-btn-sm">
               {t("The menu")} <ArrowRight />
             </Link>
           </div>
