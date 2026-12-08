@@ -405,6 +405,8 @@ body {
   .hs-field {
     display: grid;
     gap: 0.35rem;
+    /* Next to a taller field (a note under it), keep rows at the top instead of stretching them */
+    align-content: start;
   }
   .hs-input {
     width: 100%;
