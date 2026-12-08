@@ -355,6 +355,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = "", lang: Lang = "en"):
     servesCuisine: ["Vietnamese", "Contemporary", "International"],
     hasMenu: `${baseUrl}/menu`,
     acceptsReservations: `${baseUrl}/reservation`,
+    ...(tenant.priceRange?.trim() ? { priceRange: tenant.priceRange.trim() } : {}),
     parentOrganization: { "@id": ORGANIZATION_ID },
   };
   if (tenant.address) {

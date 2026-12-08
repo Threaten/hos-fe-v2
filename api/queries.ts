@@ -113,6 +113,8 @@ export interface Tenant {
   domain: string;
   /** Other names guests know the branch by (e.g. Red Bistro), for search engines */
   otherNames?: string[] | null;
+  /** What one guest usually spends ("250.000–500.000 ₫"), for search engines */
+  priceRange?: string | null;
   /** Other subdomains that redirect to this branch's site */
   otherDomains?: string[] | null;
   /** Ordered photo sets; each is one filter on the home page and Gallery */
