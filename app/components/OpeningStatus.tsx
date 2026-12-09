@@ -113,7 +113,7 @@ function Hours({ branch, separator, tr }: { branch: BranchHours; separator: bool
     return (
       <>
         {separator && <span aria-hidden="true">·</span>}
-        <span>{schedule[0].hours}</span>
+        <span className="whitespace-nowrap">{schedule[0].hours}</span>
       </>
     );
   }
@@ -122,7 +122,7 @@ function Hours({ branch, separator, tr }: { branch: BranchHours; separator: bool
       {schedule.map((part) => (
         <span key={part.days} className="contents">
           <span>{tr(part.days ?? "")}</span>
-          <span className="tabular-nums">{part.hours}</span>
+          <span className="tabular-nums whitespace-nowrap">{part.hours}</span>
         </span>
       ))}
     </span>
@@ -139,7 +139,7 @@ export function OpeningHoursLines({ branch, className = "" }: { branch: BranchHo
       {schedule.map((part, i) => (
         <span key={part.days ?? i} className="contents">
           <span>{translate(part.days ?? "", lang)}</span>
-          <span className="tabular-nums">{part.hours}</span>
+          <span className="tabular-nums whitespace-nowrap">{part.hours}</span>
         </span>
       ))}
     </span>

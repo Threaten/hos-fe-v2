@@ -137,7 +137,7 @@ export default function Navbar() {
                 <Link
                   href={href}
                   aria-current={isActive(href) ? "page" : undefined}
-                  className="hs-display hs-nav-link inline-block lowercase py-0.5"
+                  className="hs-display hs-nav-link inline-block lowercase py-1 leading-[1.15]"
                   style={{ color: "var(--pen)" }}
                   onClick={toggleMenu}
                 >

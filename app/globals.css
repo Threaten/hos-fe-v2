@@ -377,6 +377,10 @@ body {
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
   }
+  /* Big menu words sit close together: keep the underline tight so it never touches the line below */
+  .hs-display.hs-nav-link[aria-current="page"] {
+    text-underline-offset: 0.12em;
+  }
 
   /* ── Photo tile: the image on a flat sand ground, tag chip on top ── */
   .hs-tile {
