@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inconsolata } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import ScrollReveal from "./components/ScrollReveal";
 import { siteIcons } from "./utils/siteIcon";
@@ -32,13 +33,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return icons ? { ...baseMetadata, icons } : baseMetadata;
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inconsolata.variable}>
+    <html lang={(await headers()).get("x-hs-lang") === "vi" ? "vi" : "en"} className={inconsolata.variable}>
       <body>
         {children}
         <ScrollReveal />

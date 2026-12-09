@@ -10,9 +10,14 @@ export function middleware(request: NextRequest) {
   // but localhost:3001 or houseofsenses.vn do not
   const parts = hostname.split(".");
 
+  // Tell the root layout which language the page is in, so <html lang> is right in the first HTML.
+  const { pathname: requestPath } = request.nextUrl;
+  const headers = new Headers(request.headers);
+  headers.set("x-hs-lang", requestPath === "/vi" || requestPath.startsWith("/vi/") ? "vi" : "en");
+
   // Skip if it's the admin subdomain (backend)
   if (hostname.startsWith("admin.")) {
-    return NextResponse.next();
+    return NextResponse.next({ request: { headers } });
   }
 
   let subdomain: string | null = null;
@@ -34,10 +39,10 @@ export function middleware(request: NextRequest) {
     const pathname = url.pathname;
     url.pathname = `/tenant/${subdomain}${pathname === "/" ? "" : pathname}`;
 
-    return NextResponse.rewrite(url);
+    return NextResponse.rewrite(url, { request: { headers } });
   }
 
-  return NextResponse.next();
+  return NextResponse.next({ request: { headers } });
 }
 
 export const config = {

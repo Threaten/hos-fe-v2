@@ -457,7 +457,10 @@ export function buildArticleListMetadata(tenant: Tenant, lang: Lang): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: { en: `${baseUrl}${articlePath("en")}`, vi: `${baseUrl}${articlePath("vi")}`, "x-default": `${baseUrl}${articlePath("en")}` },
+    },
     openGraph: { title, description, url, siteName: name, locale: lang === "vi" ? "vi_VN" : LOCALE, type: "website", images: [{ url: image, alt: name }] },
     twitter: { card: "summary_large_image", title, description, images: [image] },
     robots: INDEXABLE,
