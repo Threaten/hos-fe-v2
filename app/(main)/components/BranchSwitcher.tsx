@@ -43,7 +43,7 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
         <OpeningStatus branch={tenant} showHours />
       </span>
       <span className="block text-[1rem] leading-snug" style={{ color: "var(--ink)" }}>
-        {tenant.address}
+        {tenant.address && t(tenant.address)}
       </span>
       <span className="block text-[1rem]" style={{ color: "var(--ink-soft)" }}>
         {tenant.phone}

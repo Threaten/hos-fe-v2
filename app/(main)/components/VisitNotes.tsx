@@ -29,7 +29,7 @@ export default function VisitNotes({
               </span>
               {tenant.address && (
                 <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link" style={{ color: "var(--ink)" }}>
-                  {tenant.address}
+                  {t(tenant.address)}
                 </a>
               )}
             </dd>

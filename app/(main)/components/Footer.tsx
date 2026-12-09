@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
                   <>
                     {" "}{t("at")}{" "}
                     <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
-                      {tenant.address.toLowerCase()}
+                      {t(tenant.address).toLowerCase()}
                     </a>
                   </>
                 )}

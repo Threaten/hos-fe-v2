@@ -50,7 +50,7 @@ const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
               {tenant.address && (
                 <p className="mt-1 [text-wrap:balance]">
                   <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
-                    {tenant.address}
+                    {t(tenant.address)}
                   </a>
                 </p>
               )}
