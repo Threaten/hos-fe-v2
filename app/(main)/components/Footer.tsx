@@ -11,6 +11,7 @@ import { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import { useLang, useT } from "@/app/i18n/useT";
+import { keepNames } from "@/app/utils/keepNames";
 import { articlePath } from "@/app/utils/articles";
 import { pagePath } from "@/app/i18n/pages";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
@@ -46,7 +47,7 @@ const Footer: React.FC = () => {
           </Link>
           {tenant?.heroSubtitle && (
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-center lg:text-left xl:pt-4" style={{ color: "var(--pen)" }}>
-              {tenant.heroSubtitle}
+              {keepNames(tenant.heroSubtitle)}
             </p>
           )}
         </div>
@@ -72,18 +73,20 @@ const Footer: React.FC = () => {
               <h2 id="footer-contacts" className="hs-display mb-6" style={{ color: "var(--ink)" }}>
                 {t("contacts")}
               </h2>
-              <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]" style={{ color: "var(--ink)" }}>
-                {/* With different weekend hours, the hours get their own two lines below */}
-                <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} />
+              <div className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]" style={{ color: "var(--ink)" }}>
+                {/* Status and address each on a line of their own; the status line keeps its height while it loads, so nothing moves.
+                    With different weekend hours, the hours get their own two lines below */}
+                <p className="min-h-[1.25em]">
+                  <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} className="justify-center lg:justify-start" />
+                </p>
                 {tenant.address && (
-                  <>
-                    {" "}{t("at")}{" "}
+                  <p className="mt-1 [text-wrap:balance]">
                     <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
-                      {t(tenant.address).toLowerCase()}
+                      {t(tenant.address)}
                     </a>
-                  </>
+                  </p>
                 )}
-              </p>
+              </div>
               {hoursSchedule(tenant).length > 1 && (
                 <OpeningHoursLines
                   branch={tenant}

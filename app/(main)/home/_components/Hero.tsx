@@ -9,6 +9,7 @@ import ReservationLink from "../../components/ReservationLink";
 import { mapsUrl } from "@/app/utils/maps";
 import { useLang, useT, useTranslated } from "@/app/i18n/useT";
 import { pagePath } from "@/app/i18n/pages";
+import { keepNames } from "@/app/utils/keepNames";
 
 
 interface HeroProps {
@@ -39,7 +40,7 @@ const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
         </h1>
 
         <div className="xl:pt-3 text-center lg:text-left mx-auto lg:mx-0 max-w-[34ch] animate-rise" style={{ color: "var(--pen)" }}>
-          {tenant?.heroSubtitle && <p className="hs-ui mb-4">{tenant.heroSubtitle}</p>}
+          {tenant?.heroSubtitle && <p className="hs-ui mb-4">{keepNames(tenant.heroSubtitle)}</p>}
           {description && <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]">{description}</p>}
           {tenant && (
             <div className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] mt-4">

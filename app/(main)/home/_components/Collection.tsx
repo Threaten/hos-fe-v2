@@ -87,7 +87,7 @@ export default function Collection({ groups: source, name, priority = false, pag
               type="button"
               onClick={() => setOpenIndex(i)}
               className="group block w-full text-left"
-              aria-label={img.caption ? t("Open photo: {caption}", { caption: img.caption }) : t("Open photo {n}", { n: String(i + 1) })}
+              aria-label={t("Open photo {n}", { n: String(i + 1) })}
             >
               <Tile
                 inline
@@ -96,7 +96,6 @@ export default function Collection({ groups: source, name, priority = false, pag
                 aspect="15 / 16"
                 tag={img.group}
                 label={t("No. {n}", { n: String(i + 1).padStart(2, "0") })}
-                title={img.caption || undefined}
                 priority={priority && i < 3}
                 reveal={priority && i < 3 ? "load" : "scroll"}
                 revealDelay={(i % 3) * 0.07}
@@ -121,7 +120,7 @@ export default function Collection({ groups: source, name, priority = false, pag
           isOpen
           imageSrc={current.src}
           imageAlt={current.alt}
-          caption={current.caption || current.group}
+          caption={`${current.group} · ${t("No. {n}", { n: String((openIndex ?? 0) + 1).padStart(2, "0") })}`}
           onClose={() => setOpenIndex(null)}
           onNext={() => setOpenIndex((p) => ((p ?? 0) + 1) % shown.length)}
           onPrev={() => setOpenIndex((p) => ((p ?? 0) - 1 + shown.length) % shown.length)}

@@ -145,7 +145,6 @@ export default function AboutPage() {
                       src={photo.src}
                       alt={photo.alt}
                       aspect="3 / 2"
-                      title={photo.caption}
                       sizes="(max-width: 1024px) 92vw, 40vw"
                     />
                   </div>
@@ -158,7 +157,7 @@ export default function AboutPage() {
             <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 md:gap-x-5 gap-y-8" data-reveal-stagger>
               {strip.map((img, i) => (
                 <li key={img.src} data-reveal className={strip.length === 3 && i === 2 ? "col-span-2 lg:col-span-1" : ""}>
-                  <Tile src={img.src} alt={img.alt} aspect="15 / 16" title={img.caption} sizes="(max-width: 1024px) 46vw, 26vw" />
+                  <Tile src={img.src} alt={img.alt} aspect="15 / 16" sizes="(max-width: 1024px) 46vw, 26vw" />
                 </li>
               ))}
             </ul>
