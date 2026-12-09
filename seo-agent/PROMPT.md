@@ -223,17 +223,14 @@ photo in them comes from the restaurant's own posts, newest first. Keep it that 
   at least 1080 px on the short side and taller than wide: the tiles crop to a portrait shape, so a small or wide
   photo comes out blurry; Facebook-only posts are often 720 px, skip those),
   add it to the set it fits: a plated dish or a drink on its own → Dishes, a table scene (food being served,
-  shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), set a short English `caption` the way a
-  person would label their own photo ("A laugh between courses", "Mango season again"), not a catalogue line
-  ("Delicious dish beautifully plated") and Vietnamese alt text, and put it first in the set.
+  shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), no caption (owner, 2026-12-09: the site shows only the set name and a number under each photo), English alt text saying what the photo shows, and put it first in the set.
 - About 80 photos in all, 20 in each set (owner, 2026-12-09): the newest strong photos, best quality first, no
   duplicates or near-duplicates (the same shot posted twice, a crop of another), no collages, no blur bars. At 20,
   take the oldest or weakest photo out of that set for each new one. Never let a set drop under 15.
   Only take it out of the set: never delete the media.
 - At most 3 new gallery photos a run; skip a post that has nothing better than what is there.
-- Captions show in Vietnamese on /vi only through `app/i18n/vi.json`: add the new caption there with the other photo
-  captions, written as natural Vietnamese, not a word-for-word translation ("Mango season again" → "Lại tới mùa
-  xoài") (a code change; /vi shows the English caption until the next deploy).
+- Alt texts show in Vietnamese on /vi through `app/i18n/vi.json`: add the new alt text there in natural Vietnamese (a code
+  change; /vi uses the English alt until the next deploy).
 - PATCH `/api/tenants/<id>` with the whole `photoSets` array, every set with its `id`, `title` and photo ids, or the
   other sets are lost. Read it first with `?depth=0`.
 
