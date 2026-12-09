@@ -103,7 +103,7 @@ export function format(key: string, values: Record<string, string> = {}, lang: L
 }
 
 /** Text fields of a branch that people read; everything else (names, links, numbers) is left alone */
-const SKIP = new Set(["id", "name", "domain", "slug", "url", "filename", "mainColor", "status", "openingHours", "weekendHours", "address", "phone", "email", "facebook", "instagram", "tiktok", "youtube", "createdAt", "updatedAt", "linkHref", "mimeType", "menuText",
+const SKIP = new Set(["id", "name", "domain", "slug", "url", "filename", "mainColor", "status", "openingHours", "weekendHours", "address", "phone", "email", "facebook", "instagram", "tiktok", "youtube", "threads", "createdAt", "updatedAt", "linkHref", "mimeType", "menuText",
   // rich text structure: only its "text" leaves are words
   "type", "format", "direction", "mode", "style", "textStyle", "tag", "listType", "rel", "target", "linkType"]);
 

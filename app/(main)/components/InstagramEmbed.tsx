@@ -9,7 +9,7 @@ interface InstagramEmbedProps {
 }
 
 type SocialNetwork = {
-  key: "facebook" | "instagram" | "tiktok" | "youtube";
+  key: "facebook" | "instagram" | "tiktok" | "youtube" | "threads";
   label: string;
   href: string;
 };
@@ -19,6 +19,7 @@ const SOCIAL_META = {
   facebook: { label: "Facebook", baseUrl: "https://www.facebook.com/" },
   tiktok: { label: "TikTok", baseUrl: "https://www.tiktok.com/@" },
   youtube: { label: "YouTube", baseUrl: "https://www.youtube.com/" },
+  threads: { label: "Threads", baseUrl: "https://www.threads.com/@" },
 } as const;
 
 function normalizeSocialUrl(
@@ -35,7 +36,7 @@ function normalizeSocialUrl(
 export function buildSocials(tenant?: Tenant | null): SocialNetwork[] {
   if (!tenant) return [];
   // Instagram first: it is the primary "Follow us" destination
-  return (["instagram", "facebook", "tiktok", "youtube"] as const).flatMap(
+  return (["instagram", "facebook", "threads", "tiktok", "youtube"] as const).flatMap(
     (key) => {
       const href = normalizeSocialUrl(tenant[key], key);
       return href ? [{ key, label: SOCIAL_META[key].label, href }] : [];

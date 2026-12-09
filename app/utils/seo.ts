@@ -342,6 +342,7 @@ export function buildTenantJsonLd(tenant: Tenant, path = "", lang: Lang = "en"):
     normalizeSocial(tenant.instagram, "https://www.instagram.com/"),
     normalizeSocial(tenant.tiktok, "https://www.tiktok.com/@"),
     normalizeSocial(tenant.youtube, "https://www.youtube.com/"),
+    normalizeSocial(tenant.threads, "https://www.threads.com/@"),
   ].filter(Boolean);
 
   const restaurant: Record<string, unknown> = {

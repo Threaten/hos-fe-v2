@@ -187,6 +187,7 @@ export interface Tenant {
   instagram?: string;
   tiktok?: string;
   youtube?: string;
+  threads?: string;
   topbarNotification?: {
     enabled?: boolean;
     message?: string;
@@ -359,6 +360,7 @@ const GET_TENANTS = `
         instagram
         tiktok
         youtube
+        threads
         topbarNotification {
           enabled
           message
@@ -461,6 +463,7 @@ const GET_TENANT = `
         instagram
         tiktok
         youtube
+        threads
         topbarNotification {
           enabled
           message
