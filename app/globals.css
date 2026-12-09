@@ -134,6 +134,15 @@ body {
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-weight: inherit;
+    text-wrap: balance;
+  }
+  /* No lone word on the last line (both languages, mostly seen on phones) */
+  p, li, dd, dt, figcaption, blockquote, label, summary {
+    text-wrap: pretty;
+  }
+  /* Short centred text: even lines, so it doesn't end in one small word */
+  .text-center :where(p, li, span, a), :where(p, li).text-center {
+    text-wrap: balance;
   }
 }
 

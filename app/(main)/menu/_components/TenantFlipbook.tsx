@@ -109,7 +109,12 @@ export default function TenantFlipbook({
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
-  const [pageWidth, setPageWidth] = useState(500);
+  /** The widest a page may be on this screen, and the tallest (desktop: the window's height) */
+  const [maxPage, setMaxPage] = useState({ width: 500, height: Infinity });
+  /** Page height / width, from the PDF's first page (2:3 until it is known) */
+  const [aspect, setAspect] = useState(1.5);
+  const pageWidth = Math.floor(Math.min(maxPage.width, maxPage.height / aspect));
+  const pageHeight = Math.round(pageWidth * aspect);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const flipBookRef = useRef<any>(null);
   /** The grey stage around the book; desktop turn animations are drawn in it */
@@ -135,8 +140,17 @@ export default function TenantFlipbook({
     const checkMobile = () => {
       const mobile = window.innerWidth < 1024;
       setIsMobile(mobile);
-      // Mobile: single page width, Desktop: page width for book view
-      setPageWidth(mobile ? Math.min(window.innerWidth - 40, 400) : 500);
+      // Phones: one page, nearly the full width. Desktop: two pages side by side, as large
+      // as the window allows (up to 720px a page) so the menu reads without zooming.
+      // A whole spread fits the window's height, so nobody scrolls to read the bottom of a page.
+      setMaxPage(
+        mobile
+          ? { width: Math.min(window.innerWidth - 24, 560), height: Infinity }
+          : {
+              width: Math.max(440, Math.min(Math.floor((window.innerWidth - 120) / 2), 720)),
+              height: Math.max(620, window.innerHeight - 48),
+            },
+      );
     };
 
     checkMobile();
@@ -168,43 +182,19 @@ export default function TenantFlipbook({
     setIsLoading(false);
   }
 
+  const lastStart = totalPages - (isMobile ? 1 : 2);
+
   const nextPage = () => {
-    if (flipBookRef.current && currentPage < totalPages - (isMobile ? 1 : 2)) {
-      const book = flipBookRef.current.pageFlip();
-      if (isMobile) {
-        // Single-page mode: play the "back" turn in reverse, so the current
-        // sheet sweeps off to the left exactly as the previous one sweeps in.
-        // page-flip has no public API for this; it uses the flip controller's
-        // internals (pinned to page-flip 2.0.7).
-        const flip = book.getFlipController();
-        const { pageWidth, height } = book.getBoundsRect();
-        if (flip.getCalculation()) return; // a turn is already running
-        book.turnToNextPage();
-        if (!flip.start({ x: 10, y: 1 })) return;
-        flip.setState("flipping");
-        // Same path flipPrev() animates (Flip.flip), run backwards
-        const margin = height / 10;
-        flip.animateFlippingTo({ x: -pageWidth, y: 0 }, { x: pageWidth - margin, y: margin }, false);
-        return;
-      }
-      // Desktop: the current spread sweeps off to the left, as on phones
-      desktopTurn("next");
-    }
+    if (flipBookRef.current && currentPage < lastStart) desktopTurn("next");
   };
 
   const prevPage = () => {
-    if (!flipBookRef.current || currentPage <= 0) return;
-    if (isMobile) {
-      flipBookRef.current.pageFlip().flipPrev();
-      return;
-    }
-    // Desktop: the previous spread sweeps in from the left, as on phones
-    desktopTurn("prev");
+    if (flipBookRef.current && currentPage > 0) desktopTurn("prev");
   };
 
   /**
-   * Desktop turns. page-flip switches spreads instantly underneath while a
-   * snapshot of the spread plays the phone sweep on top. "next": the current
+   * Page turns, on phones (one page) and desktop (two). page-flip switches pages instantly
+   * underneath while a snapshot of what was showing plays the sweep on top. "next": the current
    * spread sweeps off to the left. "prev": the previous spread sweeps in from
    * the left over a copy of the current one. Returns the paused turn.
    */
@@ -266,32 +256,25 @@ export default function TenantFlipbook({
 
   // Latest values for the pointer handlers below, which live across renders
   const canTurnRef = useRef({ next: false, prev: false });
-  canTurnRef.current = { next: currentPage < totalPages - 2, prev: currentPage > 0 };
+  canTurnRef.current = { next: currentPage < lastStart, prev: currentPage > 0 };
   const turnRef = useRef({ begin: beginDesktopTurn, finish: finishDesktopTurn, run: desktopTurn });
   turnRef.current = { begin: beginDesktopTurn, finish: finishDesktopTurn, run: desktopTurn };
 
   /**
-   * Desktop: clicking or dragging the book uses the same sweep instead of
-   * page-flip's curl. Its mouse handling (click, drag, corner hover) is
-   * blocked on the book, and pointer events drive the sweep: click the right
-   * page for next, the left page for back, or drag and the sweep follows.
+   * Clicking, tapping or dragging the book plays the sweep instead of page-flip's curl
+   * (page-flip's own mouse and touch handling is off: useMouseEvents={false}).
+   * Click or tap the right half for next, the left half for back; or drag or swipe
+   * sideways and the sweep follows the finger. Up and down still scroll the page.
    */
   useEffect(() => {
     const stage = stageRef.current;
-    if (isMobile || !stage) return;
+    if (!stage) return;
     const bookEl = () => stage.querySelector<HTMLElement>(".stf__parent");
-
-    // page-flip listens for mouse events; stop them before they reach it
-    const blockMouse = (e: MouseEvent) => {
-      const el = bookEl();
-      if (el && e.target instanceof Node && el.contains(e.target)) e.stopPropagation();
-    };
-    const mouseEvents = ["mousedown", "mousemove", "mouseup"] as const;
-    mouseEvents.forEach((t) => window.addEventListener(t, blockMouse, true));
 
     let gesture: {
       id: number;
       startX: number;
+      startY: number;
       width: number;
       direction: "next" | "prev";
       turn: Promise<DesktopTurn | null> | null;
@@ -303,17 +286,35 @@ export default function TenantFlipbook({
       if (e.button !== 0 || !el || !(e.target instanceof Node) || !el.contains(e.target)) return;
       const rect = el.getBoundingClientRect();
       const direction = e.clientX >= rect.left + rect.width / 2 ? "next" : "prev";
-      if (!canTurnRef.current[direction] || turningRef.current) return;
-      e.preventDefault();
-      stage.setPointerCapture(e.pointerId);
-      gesture = { id: e.pointerId, startX: e.clientX, width: rect.width, direction, turn: null, progress: 0 };
+      if (turningRef.current) return;
+      if (e.pointerType === "mouse") e.preventDefault();
+      gesture = { id: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, direction, turn: null, progress: 0 };
     };
 
     const onMove = (e: PointerEvent) => {
       if (!gesture || e.pointerId !== gesture.id) return;
       const dx = e.clientX - gesture.startX;
-      if (!gesture.turn && Math.abs(dx) < DRAG_START_PX) return;
-      if (!gesture.turn) gesture.turn = turnRef.current.begin(gesture.direction);
+      const dy = e.clientY - gesture.startY;
+      if (!gesture.turn && Math.max(Math.abs(dx), Math.abs(dy)) < DRAG_START_PX) return;
+      if (!gesture.turn) {
+        // Mostly up or down: the visitor is scrolling the page, not turning it
+        if (Math.abs(dy) > Math.abs(dx)) {
+          gesture = null;
+          return;
+        }
+        // A swipe to the left turns forward, to the right back, wherever it started
+        gesture.direction = dx < 0 ? "next" : "prev";
+        if (!canTurnRef.current[gesture.direction]) {
+          gesture = null;
+          return;
+        }
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch {
+          // the pointer is already gone; the turn still plays
+        }
+        gesture.turn = turnRef.current.begin(gesture.direction);
+      }
       // Next follows a drag to the left, back a drag to the right
       const travel = gesture.direction === "next" ? -dx : dx;
       gesture.progress = Math.min(1, Math.max(0, travel / gesture.width));
@@ -329,8 +330,8 @@ export default function TenantFlipbook({
       gesture = null;
       if (stage.hasPointerCapture(e.pointerId)) stage.releasePointerCapture(e.pointerId);
       if (!turn) {
-        // A click: turn the whole way
-        turnRef.current.run(direction);
+        // A click or tap: turn the whole way
+        if (e.type === "pointerup" && canTurnRef.current[direction]) turnRef.current.run(direction);
         return;
       }
       turn.then((t) => {
@@ -343,13 +344,12 @@ export default function TenantFlipbook({
     stage.addEventListener("pointerup", onUp);
     stage.addEventListener("pointercancel", onUp);
     return () => {
-      mouseEvents.forEach((t) => window.removeEventListener(t, blockMouse, true));
       stage.removeEventListener("pointerdown", onDown);
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerup", onUp);
       stage.removeEventListener("pointercancel", onUp);
     };
-  }, [isMobile, isLoading, error, totalPages]);
+  }, [isLoading, error, totalPages]);
 
   const onFlip = (e: { data: number }) => {
     setCurrentPage(e.data);
@@ -362,7 +362,7 @@ export default function TenantFlipbook({
           <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-6 items-start">
             <h1 className="hs-hero animate-rise text-center lg:text-left">{t("the menu")}</h1>
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left animate-rise" style={{ color: "var(--pen)" }}>
-              {t("Tonight at {name}. Drag a corner, or use the arrows, to turn the page.", { name: tenantName.toLowerCase() })}
+              {t("Tonight at {name}. Swipe or click a page, or use the arrows, to turn it.", { name: tenantName.toLowerCase() })}
             </p>
           </div>
         </header>
@@ -399,7 +399,14 @@ export default function TenantFlipbook({
             onLoadError={onDocumentLoadError}
             options={pdfOptions}
           >
-            <Page pageNumber={1} width={1} />
+            <Page
+              pageNumber={1}
+              width={1}
+              onLoadSuccess={(page) => {
+                const ratio = page.originalHeight / page.originalWidth;
+                if (ratio > 0.5 && ratio < 2.5) setAspect(ratio);
+              }}
+            />
           </Document>
         </div>
       ) : null}
@@ -409,9 +416,9 @@ export default function TenantFlipbook({
         <>
           <div
             ref={stageRef}
-            className="flex justify-center items-center w-full relative mt-8 md:mt-12 py-6 md:py-10 overflow-hidden"
+            className="flex justify-center items-center w-full relative mt-8 md:mt-12 py-3 md:py-10 overflow-hidden touch-pan-y select-none"
             style={{
-              minHeight: isMobile ? "580px" : "880px",
+              minHeight: pageHeight + (isMobile ? 24 : 80),
               backgroundColor: "var(--paper-2)",
             }}
           >
@@ -420,7 +427,7 @@ export default function TenantFlipbook({
                 <HTMLFlipBook
                   ref={flipBookRef}
                   width={pageWidth}
-                  height={isMobile ? 500 : 750}
+                  height={pageHeight}
                   size="fixed"
                   maxShadowOpacity={0.5}
                   showCover={false}
@@ -434,15 +441,15 @@ export default function TenantFlipbook({
                   startZIndex={0}
                   autoSize={false}
                   clickEventForward={true}
-                  useMouseEvents={true}
+                  useMouseEvents={false}
                   swipeDistance={50}
-                  showPageCorners={true}
+                  showPageCorners={false}
                   disableFlipByClick={false}
                   style={{}}
                   minWidth={0}
                   maxWidth={pageWidth * 2}
                   minHeight={0}
-                  maxHeight={isMobile ? 500 : 750}
+                  maxHeight={pageHeight}
                 >
                   {Array.from(new Array(numPages), (_, index) => (
                     <div
@@ -463,7 +470,7 @@ export default function TenantFlipbook({
               <HTMLFlipBook
                 ref={flipBookRef}
                 width={pageWidth}
-                height={isMobile ? 500 : 750}
+                height={pageHeight}
                 size="fixed"
                 maxShadowOpacity={0.5}
                 showCover={false}
@@ -477,15 +484,15 @@ export default function TenantFlipbook({
                 startZIndex={0}
                 autoSize={false}
                 clickEventForward={true}
-                useMouseEvents={true}
+                useMouseEvents={false}
                 swipeDistance={50}
-                showPageCorners={true}
+                showPageCorners={false}
                 disableFlipByClick={false}
                 style={{}}
                 minWidth={0}
                 maxWidth={pageWidth * 2}
                 minHeight={0}
-                maxHeight={isMobile ? 500 : 750}
+                maxHeight={pageHeight}
               >
                 {imageMenuPages.map((pageUrl, index) => (
                   <div
@@ -497,7 +504,7 @@ export default function TenantFlipbook({
                       alt={t("{name} menu page {page}", { name: tenantName, page: String(index + 1) })}
                       fill
                       quality={90}
-                      sizes={isMobile ? "100vw" : "500px"}
+                      sizes={isMobile ? "100vw" : `${pageWidth}px`}
                       className="object-contain"
                     />
                   </div>

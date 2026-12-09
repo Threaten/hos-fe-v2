@@ -42,17 +42,19 @@ const Hero: React.FC<HeroProps> = ({ tenant: source }) => {
           {tenant?.heroSubtitle && <p className="hs-ui mb-4">{tenant.heroSubtitle}</p>}
           {description && <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]">{description}</p>}
           {tenant && (
-            <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] mt-4">
-              <OpeningStatus branch={tenant} showDetail />
+            <div className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] mt-4">
+              {/* Its own line, with the line's height kept while the status loads, so nothing below moves */}
+              <p className="min-h-[1.25em]">
+                <OpeningStatus branch={tenant} showDetail className="justify-center lg:justify-start" />
+              </p>
               {tenant.address && (
-                <>
-                  {" "}{t("at")}{" "}
+                <p className="mt-1 [text-wrap:balance]">
                   <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
-                    {tenant.address.toLowerCase()}
+                    {tenant.address}
                   </a>
-                </>
+                </p>
               )}
-            </p>
+            </div>
           )}
           <div className="flex flex-wrap justify-center lg:justify-start gap-2.5 mt-7">
             <ReservationLink className="hs-btn hs-btn-solid hs-btn-sm">
