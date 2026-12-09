@@ -177,7 +177,7 @@ replaces it and is not counted in it.
 - **At most one post per day** becomes an article pair, newest first; the rest wait. Old posts (the whole history was
   fetched) go through the same filter: most of them are mood posts and get no article. Each run, sort through up to 25
   waiting posts and mark those that fail the filter, so the list keeps shrinking.
-- Old posts: write about them as what happened then (past tense: "Tháng 10 năm 2026, nhà hàng ra mắt ..."), never
+- Old posts: write about them as what happened then (past tense, the time named inside a sentence only where it matters, never as the opening: "mùa xoài năm ngoái"), never
   as a current offer. A dish, price, set menu, promotion or opening time from an old post that is not in today's menu or
   facts.md is told as past ("món theo mùa khi đó"), never as available now. The restaurant is Red Bistro in what you
   write, also for posts from when it was called Red Space (say "khi đó còn mang tên Red Space" only if it matters).
@@ -193,17 +193,21 @@ replaces it and is not counted in it.
   "trên Instagram và Facebook" in the text (the link at the end is enough), and don't open with the date: the page
   already shows it. Recent posts need no date in the text at all; old ones name the time only where it matters ("mùa
   xoài năm ngoái"). The summary (`excerpt`) and the first paragraph say different things, never the same sentence twice.
-  The six articles from the first run (2026-12-08: an-toi-mot-minh-quan-3, mua-xoai-red-bistro-xoai-phomai-tuoi,
-  pasta-nhao-tay-xot-nau-cham-red-bistro and their English pairs) were written that way: rewrite their summary and
-  opening in the next run (repairs, not counted as CMS writes), then delete this sentence from your playbook if you copied it.
+  Never name the source at all (owner, 2026-12-09): no "theo bài đăng", "Red Bistro chia sẻ", "Red Bistro giới thiệu",
+  "according to the post", "we posted", "on Instagram", and no link to the post. A guest reads it as the restaurant
+  talking about its own dish or evening, nothing more. All published articles were rewritten that way on 2026-12-09
+  (backup: state/articles-2026-12-09.json); keep new ones the same.
 - Dates: `publishedAt` is the time the post went up (the "posted on Facebook/Instagram" line), never today, so the
   journal mirrors the Page. Opening hours or closures for a past date: write them in the past tense.
 - Photos: Read each photo first, then upload it with `<tools>/upload.sh media <state>/social/<file> "<alt text: what the
   photo shows>"` (Vietnamese alt text for the Vietnamese article is fine for both). The first good photo is the `cover`;
   more go between paragraphs as `::image <id>`. Photos with big text or price overlays may go in the body, not the cover.
   The same photos serve both articles of the pair: upload each file once.
-- End each article with a link to the original post ("Xem bài gốc trên Facebook/Instagram" / "See the original post on
-  Facebook/Instagram", a Markdown link to the post's URL), then how to book (`/reservation`, the phone number).
+- End with one short, natural line on booking (`/reservation` or `/vi/dat-ban`, the phone 0795 077 886), worded
+  differently each time. No link to the original post. No stamped "Hours and address" / "Giờ mở cửa và địa chỉ" section
+  with the full address and hours in every article: say where and when only where it helps the story, in a phrase
+  ("off Võ Thị Sáu near Tân Định Church", "open from 15:30"), and never "(formerly District 3)" / "Quận 3 (cũ)" twice.
+  Vietnamese articles link to the Vietnamese pages (`/vi/thuc-don`, `/vi/dat-ban`).
 - Slugs: from what the post is about, in each article's language (`/vi/bai-viet/thuc-don-giang-sinh-2026`), never the
   post's code. Never two articles about the same thing: a post that only repeats an earlier one (the same holiday menu
   posted again) adds its new details to that article instead.
@@ -219,14 +223,17 @@ photo in them comes from the restaurant's own posts, newest first. Keep it that 
   at least 1080 px on the short side and taller than wide: the tiles crop to a portrait shape, so a small or wide
   photo comes out blurry; Facebook-only posts are often 720 px, skip those),
   add it to the set it fits: a plated dish or a drink on its own → Dishes, a table scene (food being served,
-  shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), set a short English `caption` in the voice of the existing
-  ones ("A laugh between courses") and Vietnamese alt text, and put it first in the set.
-- Each set holds 15 to 20 photos (owner, 2026-12-08). A set under 20 just grows; at 20, take the oldest photo out
-  of that set for each new one. Never let a set drop under 15.
+  shared or finished, candles and glasses) → The table, the dining room → The room, people, staff, the cat → Moments. Upload it once (the article's upload counts), set a short English `caption` the way a
+  person would label their own photo ("A laugh between courses", "Mango season again"), not a catalogue line
+  ("Delicious dish beautifully plated") and Vietnamese alt text, and put it first in the set.
+- About 80 photos in all, 20 in each set (owner, 2026-12-09): the newest strong photos, best quality first, no
+  duplicates or near-duplicates (the same shot posted twice, a crop of another), no collages, no blur bars. At 20,
+  take the oldest or weakest photo out of that set for each new one. Never let a set drop under 15.
   Only take it out of the set: never delete the media.
 - At most 3 new gallery photos a run; skip a post that has nothing better than what is there.
 - Captions show in Vietnamese on /vi only through `app/i18n/vi.json`: add the new caption there with the other photo
-  captions (a code change; /vi shows the English caption until the next deploy).
+  captions, written as natural Vietnamese, not a word-for-word translation ("Mango season again" → "Lại tới mùa
+  xoài") (a code change; /vi shows the English caption until the next deploy).
 - PATCH `/api/tenants/<id>` with the whole `photoSets` array, every set with its `id`, `title` and photo ids, or the
   other sets are lost. Read it first with `?depth=0`.
 
