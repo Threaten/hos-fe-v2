@@ -290,7 +290,7 @@
   "We could not submit the reservation. Please check the details and try again.": "Chưa gửi được đặt bàn. Bạn vui lòng kiểm tra lại thông tin và thử lại.",
   "Your booking is confirmed. If anything changes, we will call you.": "Đặt bàn của bạn đã được xác nhận. Nếu có thay đổi, nhà hàng sẽ gọi cho bạn.",
   "book a table": "đặt bàn",
-  "Pick a day and a time: your table is booked as soon as you send it. For tonight, or anything special, just ring us.": "Chọn ngày và giờ: bàn của bạn được giữ ngay khi bạn gửi. Đặt cho tối nay hoặc có yêu cầu đặc biệt, bạn cứ gọi cho chúng tôi.",
+  "Pick a day and a time: your table is booked as soon as you send it. For tonight, or anything special, just ring us.": "Chọn ngày và giờ: bàn của bạn được giữ ngay khi bạn gửi. Muốn đặt cho tối nay hay có yêu cầu đặc biệt, hãy gọi cho chúng tôi.",
   "Your reservation": "Thông tin đặt bàn",
   "{name} is closed at the moment, so we can't take reservations. Please check back soon or call {phone}.": "{name} đang tạm nghỉ nên chưa nhận đặt bàn. Bạn vui lòng quay lại sau hoặc gọi {phone}.",
   "{name} is closed at the moment, so we can't take reservations. Please check back soon.": "{name} đang tạm nghỉ nên chưa nhận đặt bàn. Bạn vui lòng quay lại sau.",

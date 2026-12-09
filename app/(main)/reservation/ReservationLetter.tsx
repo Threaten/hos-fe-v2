@@ -5,6 +5,7 @@ import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { mapsUrl } from "@/app/utils/maps";
 import { displayName } from "@/app/utils/tenantServer";
 import PrintButton from "./PrintButton";
+import { translate } from "@/app/i18n/translate";
 
 /** What GET /api/reservations/letter/<booking no.> returns (be: collections/Reservations/letter.ts) */
 export interface Letter {
@@ -90,7 +91,7 @@ export default async function ReservationLetter({ code }: { code: string }) {
         <>
           <dt className="hs-letter-dt">{vi ? "Địa chỉ" : "Where"}</dt>
           <dd>
-            {branch.address}
+            {vi ? translate(branch.address, "vi") : branch.address}
             {map && (
               <>
                 <br />

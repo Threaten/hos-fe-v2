@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tidyBreaks } from "@/app/utils/keepNames";
 import Tile from "../components/Tile";
 import CTA from "../components/CTA";
 import { format, type Lang } from "@/app/i18n/translate";
@@ -29,7 +30,7 @@ export function ArticleEntry({ article, lang, headingLevel = "h2", priority = fa
       <p className={`hs-label ${cover ? "mt-4" : ""}`}>
         <time dateTime={article.publishedAt}>{articleDate(article.publishedAt, lang)}</time>
       </p>
-      <Heading className="hs-title mt-2 transition-colors duration-300 group-hover:text-[var(--pen)]">{article.title}</Heading>
+      <Heading className="hs-title mt-2 transition-colors duration-300 group-hover:text-[var(--pen)]">{tidyBreaks(article.title)}</Heading>
       {article.excerpt?.trim() && <p className="hs-meta mt-3 max-w-[52ch]">{article.excerpt}</p>}
     </Link>
   );

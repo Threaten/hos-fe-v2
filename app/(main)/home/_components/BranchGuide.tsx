@@ -1,5 +1,6 @@
 "use client";
 
+import { tidyBreaks } from "@/app/utils/keepNames";
 import React from "react";
 import Link from "next/link";
 import type { GuideContent } from "@/api/queries";
@@ -67,7 +68,7 @@ export default function BranchGuide({
             className={asPage ? "hs-hero max-w-[16ch]" : "hs-display max-w-[20ch]"}
             style={{ color: "var(--ink)" }}
           >
-            {content.title}
+            {tidyBreaks(content.title)}
           </Heading>
         )}
         <CmsText value={content.intro} paragraphClassName="hs-lead mt-6 max-w-[62ch]" />

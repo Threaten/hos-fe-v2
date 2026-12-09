@@ -1,4 +1,5 @@
 import RichTextRenderer from "@/app/components/RichTextRenderer";
+import { tidyBreaks } from "@/app/utils/keepNames";
 import { articleDate } from "@/app/utils/articles";
 import { format, type Lang } from "@/app/i18n/translate";
 import type { CompanyInfo, LegalKind, LegalText, PrivacyText } from "@/app/utils/privacy";
@@ -42,7 +43,7 @@ export default function LegalView({
       <header className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
         <div className="hs-main">
           <h1 className="hs-display max-w-[22ch] animate-rise" style={{ color: "var(--pen)" }}>
-            {text.title}
+            {tidyBreaks(text.title ?? "")}
           </h1>
           {text.updatedOn && (
             <p className="hs-label mt-6 animate-rise">

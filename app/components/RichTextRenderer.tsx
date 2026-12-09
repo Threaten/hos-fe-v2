@@ -1,5 +1,6 @@
 import React from "react";
 
+import { tidyRichText } from "@/app/utils/keepNames";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { linkConverter } from "./CmsText";
 
@@ -40,7 +41,7 @@ export default function RichTextRenderer(props: Props) {
     return value;
   }
 
-  const normalized = transform<typeof data>(data);
+  const normalized = tidyRichText(transform<typeof data>(data));
 
   const wrapperClass = className
     ? `${className} richtext-content `

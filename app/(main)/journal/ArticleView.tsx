@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { tidyBreaks } from "@/app/utils/keepNames";
 import Tile from "../components/Tile";
 import CTA from "../components/CTA";
 import RichTextRenderer from "@/app/components/RichTextRenderer";
@@ -25,7 +26,7 @@ export default function ArticleView({ article, lang, more }: { article: Article;
         </p>
         <div className="hs-main text-center">
           <h1 className="hs-display max-w-[22ch] mx-auto animate-rise" style={{ color: "var(--pen)" }}>
-            {article.title}
+            {tidyBreaks(article.title)}
           </h1>
           <p className="hs-label mt-6 animate-rise flex flex-wrap justify-center gap-x-6 gap-y-2">
             <time dateTime={article.publishedAt}>{articleDate(article.publishedAt, lang)}</time>

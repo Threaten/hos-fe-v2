@@ -1,5 +1,6 @@
 "use client";
 
+import { tidyBreaks } from "@/app/utils/keepNames";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang } from "@/app/i18n/useT";
 
@@ -18,7 +19,7 @@ export default function Topbar() {
       className="hs-ui w-full py-2.5 hos-gutter text-center"
       style={{ backgroundColor: "var(--pen)", color: "var(--on-pen)" }}
     >
-      {message}
+      {tidyBreaks(message)}
     </p>
   );
 }

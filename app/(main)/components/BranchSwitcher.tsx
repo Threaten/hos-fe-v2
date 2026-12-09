@@ -1,5 +1,6 @@
 "use client";
 
+import AddressText from "@/app/(main)/components/AddressText";
 import { useEffect, useRef, useState } from "react";
 import OpeningStatus from "@/app/components/OpeningStatus";
 import { fetchTenants, type Tenant } from "@/api/queries";
@@ -43,7 +44,7 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
         <OpeningStatus branch={tenant} showHours />
       </span>
       <span className="block text-[1rem] leading-snug" style={{ color: "var(--ink)" }}>
-        {tenant.address && t(tenant.address)}
+        {tenant.address && <AddressText text={tenant.address} />}
       </span>
       <span className="block text-[1rem]" style={{ color: "var(--ink-soft)" }}>
         {tenant.phone}

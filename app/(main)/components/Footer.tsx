@@ -1,5 +1,6 @@
 "use client";
 
+import AddressText from "@/app/(main)/components/AddressText";
 import React, { useState } from "react";
 import Link from "next/link";
 import OpeningStatus, { OpeningHoursLines } from "@/app/components/OpeningStatus";
@@ -82,7 +83,7 @@ const Footer: React.FC = () => {
                 {tenant.address && (
                   <p className="mt-1 [text-wrap:balance]">
                     <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
-                      {t(tenant.address)}
+                      <AddressText text={tenant.address} />
                     </a>
                   </p>
                 )}

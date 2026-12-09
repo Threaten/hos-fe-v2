@@ -1,4 +1,6 @@
 "use client";
+import { tidyBreaks } from "@/app/utils/keepNames";
+import AddressText from "@/app/(main)/components/AddressText";
 import React, { useState, useEffect, useRef } from "react";
 import { format, translate, type Lang } from "@/app/i18n/translate";
 /** A closed day's reason from the CMS ("Private Event"), in the page's language when vi.json has it */
@@ -678,7 +680,7 @@ const ReservationForm = ({
 
       <section className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12">
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-8 items-start">
-          <h1 className="hs-hero animate-rise text-center lg:text-left">{t("book a table")}</h1>
+          <h1 className="hs-hero animate-rise text-center lg:text-left">{tidyBreaks(t("book a table"))}</h1>
           <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left max-w-[34ch] mx-auto lg:mx-0 animate-rise" style={{ color: "var(--pen)" }}>
             {t("Pick a day and a time: your table is booked as soon as you send it. For tonight, or anything special, just ring us.")}
           </p>
@@ -760,7 +762,7 @@ const ReservationForm = ({
               </select>
               {errors.branch && <p className="hs-error">{errors.branch}</p>}
               {formData.branch && branchAddresses[formData.branch] && (
-                <p className="hs-meta mt-1">{branchAddresses[formData.branch]}</p>
+                <p className="hs-meta mt-1"><AddressText text={branchAddresses[formData.branch]} /></p>
               )}
             </div>
 
@@ -885,7 +887,7 @@ const ReservationForm = ({
             </div>
 
             <div className="hs-field">
-              <label htmlFor="notes" className="hs-label">{t("Anything we should know?")} <span style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
+              <label htmlFor="notes" className="hs-label">{t("Anything we should know?")} <span className="whitespace-nowrap" style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
               <textarea
                 id="notes"
                 name="notes"

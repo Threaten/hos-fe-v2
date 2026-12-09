@@ -1,5 +1,6 @@
 "use client";
 
+import { tidyBreaks } from "@/app/utils/keepNames";
 import Link from "next/link";
 import { ArrowRight } from "../components/Icons";
 import { useLang, useT } from "@/app/i18n/useT";
@@ -31,7 +32,7 @@ export default function JournalTeaser({ articles }: { articles: Record<"en" | "v
                   <time dateTime={a.publishedAt}>{articleDate(a.publishedAt, lang)}</time>
                 </span>
                 <span>
-                  <span className="hs-title block transition-colors duration-300 group-hover:text-[var(--pen)]">{a.title}</span>
+                  <span className="hs-title block transition-colors duration-300 group-hover:text-[var(--pen)]">{tidyBreaks(a.title)}</span>
                   {a.excerpt?.trim() && <span className="hs-meta block mt-2 max-w-[60ch]">{a.excerpt}</span>}
                 </span>
               </Link>

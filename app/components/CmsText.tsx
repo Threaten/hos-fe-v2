@@ -1,4 +1,5 @@
 import React from "react";
+import { tidyRichText } from "@/app/utils/keepNames";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 
@@ -72,7 +73,7 @@ export default function CmsText({
   return (
     <div className={`cms-text ${className}`}>
       <RichText
-        data={value as SerializedEditorState}
+        data={tidyRichText(value as SerializedEditorState)}
         disableContainer
         converters={({ defaultConverters }) => ({
           ...defaultConverters,

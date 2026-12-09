@@ -1,5 +1,6 @@
 "use client";
 
+import AddressText from "@/app/(main)/components/AddressText";
 import React from "react";
 import type { Tenant } from "@/api/queries";
 import OpeningStatus from "@/app/components/OpeningStatus";
@@ -29,7 +30,7 @@ export default function VisitNotes({
               </span>
               {tenant.address && (
                 <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link" style={{ color: "var(--ink)" }}>
-                  {t(tenant.address)}
+                  <AddressText text={tenant.address} />
                 </a>
               )}
             </dd>

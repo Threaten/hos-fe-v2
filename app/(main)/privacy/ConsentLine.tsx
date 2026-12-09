@@ -26,10 +26,13 @@ export default function ConsentLine({ className = "" }: { className?: string }) 
   return (
     <p className={`hs-meta max-w-[60ch] ${className}`}>
       {text.consent}{" "}
-      <Link href={privacyPath(linkLang)} className="hs-link" target="_blank">
-        {text.title}
-      </Link>
-      .
+      {/* The policy name never splits across two lines; the full stop stays with it */}
+      <span className="whitespace-nowrap">
+        <Link href={privacyPath(linkLang)} className="hs-link" target="_blank">
+          {text.title}
+        </Link>
+        .
+      </span>
     </p>
   );
 }

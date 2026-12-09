@@ -346,7 +346,7 @@ const ContactForm = ({
               </div>
 
               <div className="hs-field">
-                <label htmlFor="message" className="hs-label">{t("Message")} <span style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
+                <label htmlFor="message" className="hs-label">{t("Message")} <span className="whitespace-nowrap" style={{ color: "var(--ink-faint)" }}>{t("(optional)")}</span></label>
                 <textarea
                   id="message"
                   name="message"

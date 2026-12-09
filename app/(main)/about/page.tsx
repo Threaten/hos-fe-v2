@@ -1,5 +1,6 @@
 "use client";
 
+import { tidyBreaks } from "@/app/utils/keepNames";
 import React from "react";
 import CTA from "../components/CTA";
 import Tile from "../components/Tile";
@@ -87,7 +88,7 @@ export default function AboutPage() {
       <section className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12" aria-labelledby="about-heading">
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-8 items-start">
           <h1 id="about-heading" className="hs-hero animate-rise text-center lg:text-left">
-            {aboutTitle}
+            {tidyBreaks(aboutTitle)}
           </h1>
           <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left max-w-[34ch] mx-auto lg:mx-0 animate-rise" style={{ color: "var(--pen)" }}>
             {aboutSubtitle}
