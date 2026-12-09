@@ -191,6 +191,7 @@ export interface Tenant {
   topbarNotification?: {
     enabled?: boolean;
     message?: string;
+    messageVi?: string;
   };
   mainColor?: string;
   /** "open" | "temporarily-closed" (REST) / "temporarily_closed" (GraphQL) */
@@ -364,6 +365,7 @@ const GET_TENANTS = `
         topbarNotification {
           enabled
           message
+          messageVi
         }
         meta {
           title
@@ -467,6 +469,7 @@ const GET_TENANT = `
         topbarNotification {
           enabled
           message
+          messageVi
         }
         vi {
           enabled
