@@ -854,11 +854,7 @@ const ReservationForm = ({
                   </select>
                 </div>
                 {errors.time && <p className="hs-error">{errors.time}</p>}
-                <p className="hs-meta mt-1">
-                  {t("Last booking 1 hour before closing.")}
-                  <br />
-                  {t("Last order 30 minutes before closing.")}
-                </p>
+                <p className="hs-meta mt-1">{t("Last booking 1 hour before closing.")}</p>
               </div>
             </div>
 
