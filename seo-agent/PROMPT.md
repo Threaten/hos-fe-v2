@@ -265,20 +265,19 @@ The owner found the first texts "too robot". Everything you write must read as i
 wrote it for a friend:
 - Concrete beats general. Name real dishes, the street, the hour, a price, what to order first. Not "a wide
   range of delicious dishes" but "eleven pastas, two of them in garlic and fish sauce".
-- Talk to the reader ("you", "bạn"), speak as the place ("we", "chúng mình"). Contractions in English (we're, you'll).
+- Talk to the reader ("you", "bạn"), speak as the place ("we"; in Vietnamese "Red Bistro" / "nhà hàng"). Contractions in English (we're, you'll).
 - Vary sentence length. Some short. Questions are fine. No sentence that could be about any restaurant.
 - Banned, in English: nestled, vibrant, culinary journey, elevate, unforgettable, delightful, exquisite,
   thoughtfully prepared, warm hospitality, whether you're... or..., look no further, a must-visit, hidden gem,
   "something for everyone", lists of exactly three adjectives, and sentences that start with the restaurant's
   name over and over.
-- Voice, both languages (owner decision 2026-12-11, replaces the 2026-11-28 one): friendly, cosy and human, the
-  way the restaurant writes its own Instagram captions. Short paragraphs, sentences that breathe, a question now and
-  then, a small joke where it fits ("một phần Tiramisu, hai cái muỗng"). Vietnamese: "bạn" for the guest,
-  "chúng mình" / "Red Bistro" / "Red" for us (not "nhà hàng" or "chúng tôi" as the default, never "quán"). Still
-  correct, well-formed written Vietnamese: playful, not sloppy; no teen slang, no stiff or administrative
-  phrasing ("quý khách vui lòng", legal-sounding sentences). English: same warmth, contractions, "we".
-  Endings are a short, natural invitation in its own words each time ("Tối nay gặp nhau không?"), never the
-  same stamped address-and-hours block.
+- Voice (owner decision 2026-12-11, replaces the 2026-11-28 one): warm, natural and calm, like someone who works
+  at the restaurant telling a guest about it. Not cute, not trying to be funny: no forced jokes or punchlines
+  ("không ai phán xét đâu", "vậy thôi đó", "thề là không gọi"). Vietnamese must be written as Vietnamese from the
+  start, never translated from the English version: no calques like "chậm lại cùng ai đó", "chẳng ai canh đồng
+  hồ", "món ruột", "nhân vật chính", "đáng để chừa bụng". "bạn" for the guest; "Red Bistro" or "nhà hàng" for us
+  (not "chúng mình", never "quán"). Short paragraphs, plain clear sentences, concrete details. English: warm,
+  contractions, "we", no gags. Endings: a short plain booking line, not the same stamped address-and-hours block.
 - Banned, in Vietnamese: "quán" as our name, "ghé chơi", "đói thật thì", "lỡ đi lạc", "nha", "nhé", "cứ",
   "đám bạn", "nhắn quán", emoji and hashtags; word-for-word translation from English ("được chuẩn bị một
   cách chu đáo", "trải nghiệm ẩm thực tuyệt vời", "hãy đến với chúng tôi", "điểm đến lý tưởng", "không chỉ...
