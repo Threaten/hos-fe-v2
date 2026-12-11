@@ -274,7 +274,7 @@ const ContactForm = ({
           <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-8 items-start">
             <h1 className="hs-hero animate-rise text-center lg:text-left">{t("get in touch")}</h1>
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] xl:pt-3 text-center lg:text-left max-w-[34ch] mx-auto lg:mx-0 animate-rise" style={{ color: "var(--pen)" }}>
-              {t("A question, a kind word, or a party of twelve? Leave us a note and we'll get back to you soon.")}
+              {t("A question, a kind word or a booking for a large group? Leave us a note and we will get back to you soon.")}
             </p>
           </div>
         </section>
