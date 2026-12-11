@@ -138,7 +138,9 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   only says which search phrase leads; both versions are always written. Keep at least 10 open topics: add new ones
   from Search Console queries, autocomplete-style phrasings in `keywords.txt`, the menu and facts.md. Never two articles for the same search (no doorway pages): a new
   angle on an existing topic goes into the existing article instead.
-- Content: 900–1,800 words, written for a person deciding where to go tonight, in the house voice (below). Only what is
+- Content (owner 2026-12-11: the long 900–1,800-word pieces read as awful): 350–700 words, a story told to one guest,
+  not a checklist. No FAQ block, no "what X needs" list, no section per fact; pick the few facts that matter for this
+  occasion and leave the rest to the menu and the booking page. In the house voice (below). Only what is
   true (facts.md, the menu, the CMS): what the evening is like, which dishes suit the occasion (title case, as printed),
   how to arrange it (book ahead by phone or the booking page, bring a cake, ask for the table to be decorated, the
   separate area for groups, a full buyout, VAT invoices, parking), when we are open, where we are (Võ Thị Sáu, near
@@ -312,8 +314,8 @@ wrote it for a friend:
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
 3. Make what exists rank before adding more (owner 2026-12-08: strong SEO, no spam). One existing page or article a
    run gets better: the thinnest one that has impressions or targets a keyword (`gsc.mjs pages`, `audit.mjs`) is
-   expanded with real facts (an article under 600 words grows to 900+, or is merged into a stronger article on the same
-   search and set to draft), its title and description sharpened for the query Search Console shows, and it gets links
+   improved with real facts (more useful, not longer: an article stays within 350–700 words, or is merged into a stronger
+   article on the same search and set to draft), its title and description sharpened for the query Search Console shows, and it gets links
    from and to the related pages (menu, booking page, guide, the article pair on the same occasion). Then the new article,
    only if one is due (see "Articles": at most two a week), and at most 1 waiting Facebook/Instagram post (see "Posts from
    the Facebook Page and Instagram"). Then pick the 1–3 highest-impact tasks not done recently. Rough priority:
