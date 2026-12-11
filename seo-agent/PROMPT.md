@@ -133,6 +133,14 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   `translation` on the second article to the first one's id (the CMS links the first back automatically), so each page
   shows "Read in English" / "Đọc bằng tiếng Việt" and search engines get hreflang. The pair counts as one CMS write.
   Older single-language articles: add the missing language version when there is no new topic due.
+- **Outline first, then two separate articles (owner 2026-12-11: "đừng viết tiếng Anh xong dịch ra tiếng Việt nữa").**
+  Before writing, put an outline in the run's notes: the search each article answers (one Vietnamese phrase, one
+  English), the angle, the facts to use (each from facts.md, the menu or the CMS), the dishes and photos, the order of
+  the sections and how it ends. Then write the Vietnamese article from that outline, in Vietnamese, for a Vietnamese
+  guest; and write the English article from the same outline, separately, for an English-speaking guest. Neither is
+  made from the other: never write one and translate or adapt it into the other. Same facts and photos, but each
+  language picks its own opening, headings, sentences and examples, so the two read differently. The same applies when
+  adding the missing language to an older article: outline it from the existing article's facts, then write fresh.
 - Topic: the first open line of `state/topics.md` (if it is missing, Read the kit's `topics.default.md` and Write it
   there first), unless a season is 2-3 weeks away: then that season's line first. A topic line's language column
   only says which search phrase leads; both versions are always written. Keep at least 10 open topics: add new ones
