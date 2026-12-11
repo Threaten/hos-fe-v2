@@ -138,7 +138,7 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   only says which search phrase leads; both versions are always written. Keep at least 10 open topics: add new ones
   from Search Console queries, autocomplete-style phrasings in `keywords.txt`, the menu and facts.md. Never two articles for the same search (no doorway pages): a new
   angle on an existing topic goes into the existing article instead.
-- Content (owner 2026-12-11: the long 900–1,800-word pieces read as awful): 350–700 words, a story told to one guest,
+- Content (owner 2026-12-11: the long 900–1,800-word pieces read as awful): 450–900 words, a story told to one guest,
   not a checklist. No FAQ block, no "what X needs" list, no section per fact; pick the few facts that matter for this
   occasion and leave the rest to the menu and the booking page. In the house voice (below). Only what is
   true (facts.md, the menu, the CMS): what the evening is like, which dishes suit the occasion (title case, as printed),
@@ -278,7 +278,8 @@ wrote it for a friend:
   ("không ai phán xét đâu", "vậy thôi đó", "thề là không gọi"). Vietnamese must be written as Vietnamese from the
   start, never translated from the English version: no calques like "chậm lại cùng ai đó", "chẳng ai canh đồng
   hồ", "món ruột", "nhân vật chính", "đáng để chừa bụng". "bạn" for the guest; "Red Bistro" or "nhà hàng" for us
-  (not "chúng mình", never "quán"). Short paragraphs, plain clear sentences, concrete details. English: warm,
+  (not "chúng mình", never "quán"). Vietnamese a little literary (văn vẻ, chọn chữ cẩn thận: "thong thả", "quây quần",
+  "khép lại bữa tối", "riêng tư"), never stiff or word-for-word ("bàn yên", "chỗ ngồi yên" are wrong). Concrete details. English: warm,
   contractions, "we", no gags. Endings: a short plain booking line, not the same stamped address-and-hours block.
 - Banned, in Vietnamese: "quán" as our name, "ghé chơi", "đói thật thì", "lỡ đi lạc", "nha", "nhé", "cứ",
   "đám bạn", "nhắn quán", emoji and hashtags; word-for-word translation from English ("được chuẩn bị một
@@ -314,7 +315,7 @@ wrote it for a friend:
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
 3. Make what exists rank before adding more (owner 2026-12-08: strong SEO, no spam). One existing page or article a
    run gets better: the thinnest one that has impressions or targets a keyword (`gsc.mjs pages`, `audit.mjs`) is
-   improved with real facts (more useful, not longer: an article stays within 350–700 words, or is merged into a stronger
+   improved with real facts (more useful, not longer: an article stays within 450–900 words, or is merged into a stronger
    article on the same search and set to draft), its title and description sharpened for the query Search Console shows, and it gets links
    from and to the related pages (menu, booking page, guide, the article pair on the same occasion). Then the new article,
    only if one is due (see "Articles": at most two a week), and at most 1 waiting Facebook/Instagram post (see "Posts from
