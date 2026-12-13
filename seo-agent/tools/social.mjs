@@ -38,8 +38,14 @@ if (cmd === "mark" && code) {
   else console.log(`${fresh.length} new of ${posts.length} posts.\n`);
   for (const p of fresh) {
     console.log(`## ${p.date} ${p.code} (${p.type}) ${p.url}`);
-    const where = p.source === "facebook" ? "Facebook" : "Instagram";
-    console.log(`posted on ${where}: ${p.takenAt ?? p.date} (use as the article's publishedAt)`);
+    // Facebook is the main source for House of Senses (owner 2026-12-13)
+    if (p.facebookAt) {
+      console.log(`posted on Facebook: ${p.facebookAt} (main source: use as the article's publishedAt)`);
+      console.log(`also on Instagram: ${p.takenAt ?? p.date} (its photos are usually sharper)`);
+    } else {
+      const where = p.source === "facebook" ? "Facebook" : "Instagram";
+      console.log(`posted on ${where}: ${p.takenAt ?? p.date} (use as the article's publishedAt)`);
+    }
     for (const u of p.alsoOn ?? []) console.log(`same post on Facebook: ${u}`);
     if (p.video) console.log(`video: ${path.join(DIR, p.video)}`);
     const photos = p.images?.length ? p.images : p.image ? [p.image] : [];

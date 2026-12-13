@@ -184,6 +184,10 @@ replaces it and is not counted in it.
   chút thường ngày", a couple at a table), past one-off notices (a closure or promotion that is over), job ads, reposts,
   giveaways. Mark them `node <tools>/social.mjs mark <code> "not used: <why>"`; their good photos may still go to the
   photo sets (below). A post the list shows as "same post on Facebook" is one post: one article pair.
+- **Facebook is the main source (owner 2026-12-13: House of Senses posts more on Facebook than on Instagram).** Read the
+  Facebook posts first and treat a Facebook-only post as fully valid, never as second-class. When a post is on both,
+  the Facebook one leads: its posting time is the article's `publishedAt` (the list says "posted on Facebook ... main
+  source"); the Instagram copy only lends sharper photos. Instagram-only posts are still used.
 - One subject, one article: a dish, wine or menu that already has an article gets the new post's details added to that
   article (an update, not a new page), and the post is marked "merged into <url>".
 - **At most one post per day** becomes an article pair, newest first; the rest wait. Old posts (the whole history was

@@ -158,6 +158,8 @@ async function main() {
     );
     if (twin) {
       twin.alsoOn = [...new Set([...(twin.alsoOn ?? []), p.permalink_url])];
+      // Facebook is the main source for House of Senses (owner 2026-12-13): its posting time wins
+      twin.facebookAt ??= vnTime(p.created_time);
       continue;
     }
     if (!p.message && !p.full_picture) continue; // cover-photo changes and the like
