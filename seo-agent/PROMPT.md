@@ -293,7 +293,14 @@ wrote it for a friend:
   Owner-approved example of the tone wanted (2026-12-13): "Một bữa tiếp khách trọn vẹn thường là bữa mà về sau chẳng
   ai còn nhớ đến chuyện chỗ ngồi, hóa đơn hay đậu xe. Điều đọng lại chỉ là câu chuyện đã trao đổi, và vài món ăn ngon."
   An opening like this: an observation about the occasion itself, calm and a little reflective, not a sales line.
-  Use it as a model of tone; never copy it into another article. English: warm,
+  Use it as a model of tone; never copy it into another article.
+  The whole article is written in that tone, not only the opening (owner 2026-12-13): polished, a little literary
+  (văn hoa, trau chuốt), each section opening with a quiet observation before the facts; facts woven into sentences, not
+  listed. Samples of the approved style: the 32 articles live since 2026-12-13.
+- Dishes: vary them across articles (owner 2026-12-13: "món ăn được gợi ý cứ lặp đi lặp lại"). Before writing, check
+  which dishes the published articles already name (`state/outlines/2026-12-13.md` has the dish plan) and pick ones
+  that fit this topic and are named least; the whole menu is fair game (salads, soups, appetizers, bread, pasta,
+  mains, desserts, drinks). A dish in at most two articles, except in its own article. Describe it from the menu text. English: warm,
   contractions, "we", no gags. Endings: a short plain booking line, not the same stamped address-and-hours block.
 - Banned, in Vietnamese: "quán" as our name, "ghé chơi", "đói thật thì", "lỡ đi lạc", "nha", "nhé", "cứ",
   "đám bạn", "nhắn quán", emoji and hashtags; word-for-word translation from English ("được chuẩn bị một
