@@ -289,7 +289,11 @@ wrote it for a friend:
   start, never translated from the English version: no calques like "chậm lại cùng ai đó", "chẳng ai canh đồng
   hồ", "món ruột", "nhân vật chính", "đáng để chừa bụng". "bạn" for the guest; "Red Bistro" or "nhà hàng" for us
   (not "chúng mình", never "quán"). Vietnamese a little literary (văn vẻ, chọn chữ cẩn thận: "thong thả", "quây quần",
-  "khép lại bữa tối", "riêng tư"), never stiff or word-for-word ("bàn yên", "chỗ ngồi yên" are wrong). Concrete details. English: warm,
+  "khép lại bữa tối", "riêng tư"), never stiff or word-for-word ("bàn yên", "chỗ ngồi yên" are wrong). Concrete details.
+  Owner-approved example of the tone wanted (2026-12-13): "Một bữa tiếp khách trọn vẹn thường là bữa mà về sau chẳng
+  ai còn nhớ đến chuyện chỗ ngồi, hóa đơn hay đậu xe. Điều đọng lại chỉ là câu chuyện đã trao đổi, và vài món ăn ngon."
+  An opening like this: an observation about the occasion itself, calm and a little reflective, not a sales line.
+  Use it as a model of tone; never copy it into another article. English: warm,
   contractions, "we", no gags. Endings: a short plain booking line, not the same stamped address-and-hours block.
 - Banned, in Vietnamese: "quán" as our name, "ghé chơi", "đói thật thì", "lỡ đi lạc", "nha", "nhé", "cứ",
   "đám bạn", "nhắn quán", emoji and hashtags; word-for-word translation from English ("được chuẩn bị một
