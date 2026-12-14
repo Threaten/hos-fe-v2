@@ -38,3 +38,32 @@ export function parseShopPath(tenant: Pick<Tenant, "shop" | "vi">, slug: string[
   return null;
 }
 
+
+/** The day in Saigon (YYYY-MM-DD) of a time */
+const saigonDay = (t: Date | string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+
+export interface TodaysBakes {
+  /** true when dated today, false when dated yesterday */
+  today: boolean;
+  date: string;
+  items: { key: string; name: string; price?: string }[];
+}
+
+/**
+ * The bakes typed in under "Today's bakes", in the page's language: shown on the day they are
+ * dated and the next day (a late update still counts), never older ones.
+ */
+export function todaysBakes(shop: Pick<TenantShop, "today"> | null | undefined, lang: Lang, now = new Date()): TodaysBakes | null {
+  const date = shop?.today?.date;
+  const items = (shop?.today?.items ?? []).flatMap((it, i) => {
+    const name = (lang === "vi" ? it.nameVi : it.name || it.nameVi)?.trim();
+    return name ? [{ key: it.id || String(i), name, price: it.price?.trim() || undefined }] : [];
+  });
+  if (!date || !items.length) return null;
+  const day = saigonDay(date);
+  const today = saigonDay(now);
+  const yesterday = saigonDay(new Date(now.getTime() - 86_400_000));
+  if (day !== today && day !== yesterday) return null;
+  return { today: day === today, date, items };
+}

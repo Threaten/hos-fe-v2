@@ -7,6 +7,8 @@ import type { Tenant } from "@/api/queries";
 import { toImage } from "@/app/utils/photos";
 import { articleDate } from "@/app/utils/articles";
 import { buildShopJsonLd, FRESH_DAYS, shopOf, type ShopPost } from "@/app/utils/shop";
+import { todaysBakes } from "@/app/utils/shopPaths";
+import BakesList from "./BakesList";
 
 /**
  * The shop downstairs (The Butter Club): who it is, where and when, and its latest posts from
@@ -27,6 +29,7 @@ export default function ShopPage({ tenant, lang, posts }: { tenant: Tenant; lang
   const fresh = posts.length > 0 && Date.now() - Date.parse(posts[0].postedAt) < FRESH_DAYS * 86_400_000;
   const noNews = (vi ? shop.noNewsVi : shop.noNews) || t("The bakes change with the day. Come downstairs and see what came out of the oven today.");
   const shown = posts.slice(0, fresh ? 4 : 3);
+  const bakes = todaysBakes(shop, lang);
 
   return (
     <div>
@@ -60,12 +63,14 @@ export default function ShopPage({ tenant, lang, posts }: { tenant: Tenant; lang
         </section>
       )}
 
+      {bakes && <BakesList bakes={bakes} lang={lang} />}
+
       <section className="hs-shell pt-10 md:pt-16" aria-labelledby="shop-news">
         <h2 id="shop-news" className="hs-label mb-8 lg:mb-0">
           <span className="hs-rail-sticky block">{fresh ? t("Fresh from the oven") : t("From the shop")}</span>
         </h2>
         <div className="hs-main flex flex-col gap-10">
-          {!fresh && <p className="hs-lead max-w-[44ch]">{noNews}</p>}
+          {!fresh && !bakes && <p className="hs-lead max-w-[44ch]">{noNews}</p>}
           {shown.map((post) => {
             const images = (post.images ?? []).flatMap((p, i) => toImage(p, t("{name}, photo {n}", { name: shop.name, n: String(i + 1) })) ?? []);
             return (

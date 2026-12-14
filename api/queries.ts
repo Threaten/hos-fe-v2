@@ -285,6 +285,13 @@ const GET_TENANTS = `
         id
         name
         domain
+        shop {
+          enabled
+          name
+          slug
+          kind
+          kindVi
+        }
         mainColor
         status
         openingHours
@@ -389,6 +396,13 @@ const GET_TENANT = `
         id
         name
         domain
+        shop {
+          enabled
+          name
+          slug
+          kind
+          kindVi
+        }
         mainColor
         status
         openingHours
@@ -801,6 +815,11 @@ export interface TenantShop {
   instagram?: string | null;
   noNews?: string | null;
   noNewsVi?: string | null;
+  /** The day's bakes, typed in by the staff (CMS "Today's bakes"); shown for two days */
+  today?: {
+    date?: string | null;
+    items?: { id?: string; name?: string | null; nameVi?: string | null; price?: string | null }[] | null;
+  } | null;
   metaTitle?: string | null;
   metaTitleVi?: string | null;
   metaDescription?: string | null;
