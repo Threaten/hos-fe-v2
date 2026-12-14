@@ -219,8 +219,8 @@ replaces it and is not counted in it.
   photo shows>"` (Vietnamese alt text for the Vietnamese article is fine for both). The first good photo is the `cover`;
   more go between paragraphs as `::image <id>`. Photos with big text or price overlays may go in the body, not the cover.
   The same photos serve both articles of the pair: upload each file once.
-- Sign-off (owner 2026-12-14): every English article ends with its own last paragraph, after the booking line
-  (never in the Vietnamese article, owner 2026-12-14), with the heart in the branch's `mainColor`: Red Bistro (red, #81180e)
+- Sign-off (owner 2026-12-14): every article, Vietnamese AND English, ends with its own last paragraph, after the
+  booking line, always in English, never translated (owner: the Vietnamese article carries the same English line), with the heart in the branch's `mainColor`: Red Bistro (red, #81180e)
   `From Red with Love ❤️!`, Blue Bistro (blue, #1b44a6) `From Blue with Love 💙!`. A new branch: its name and the
   heart emoji closest to its mainColor. It is the one emoji allowed in an article. Never drop it when rewriting.
 - No prices in articles (owner 2026-12-14: "khi gợi ý món đừng ghi giá vào, nhìn kì quá"), in either language: name
