@@ -219,9 +219,10 @@ replaces it and is not counted in it.
   photo shows>"` (Vietnamese alt text for the Vietnamese article is fine for both). The first good photo is the `cover`;
   more go between paragraphs as `::image <id>`. Photos with big text or price overlays may go in the body, not the cover.
   The same photos serve both articles of the pair: upload each file once.
-- Sign-off (owner 2026-12-14): every article, Vietnamese and English, ends with its own last paragraph, exactly
-  `From Red with Love ❤️!` (in English in both languages), after the booking line. It is the one emoji allowed in
-  an article. Never drop it when rewriting an article.
+- Sign-off (owner 2026-12-14): every article, Vietnamese and English, ends with its own last paragraph, after the
+  booking line, in English in both languages, with the heart in the branch's `mainColor`: Red Bistro (red, #81180e)
+  `From Red with Love ❤️!`, Blue Bistro (blue, #1b44a6) `From Blue with Love 💙!`. A new branch: its name and the
+  heart emoji closest to its mainColor. It is the one emoji allowed in an article. Never drop it when rewriting.
 - End with one short, natural line on booking (`/reservation` or `/vi/dat-ban`, the phone 0795 077 886), worded
   differently each time. No link to the original post. No stamped "Hours and address" / "Giờ mở cửa và địa chỉ" section
   with the full address and hours in every article: say where and when only where it helps the story, in a phrase
