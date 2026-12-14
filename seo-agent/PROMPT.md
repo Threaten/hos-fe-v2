@@ -219,10 +219,18 @@ replaces it and is not counted in it.
   photo shows>"` (Vietnamese alt text for the Vietnamese article is fine for both). The first good photo is the `cover`;
   more go between paragraphs as `::image <id>`. Photos with big text or price overlays may go in the body, not the cover.
   The same photos serve both articles of the pair: upload each file once.
-- Sign-off (owner 2026-12-14): every article, Vietnamese and English, ends with its own last paragraph, after the
-  booking line, in English in both languages, with the heart in the branch's `mainColor`: Red Bistro (red, #81180e)
+- Sign-off (owner 2026-12-14): every English article ends with its own last paragraph, after the booking line
+  (never in the Vietnamese article, owner 2026-12-14), with the heart in the branch's `mainColor`: Red Bistro (red, #81180e)
   `From Red with Love ❤️!`, Blue Bistro (blue, #1b44a6) `From Blue with Love 💙!`. A new branch: its name and the
   heart emoji closest to its mainColor. It is the one emoji allowed in an article. Never drop it when rewriting.
+- No prices in articles (owner 2026-12-14: "khi gợi ý món đừng ghi giá vào, nhìn kì quá"), in either language: name
+  the dish and say what is in it, never "(175)", "175 nghìn đồng" or "175k", and no "giá chưa gồm VAT 8%" line. A
+  VAT invoice can still be mentioned where it matters (business dinners, groups). Prices stay on the menu page.
+- Vietnamese articles need real polish and feeling (owner 2026-12-14: "trau chuốt thực sự, viết hay vào, tâm lý +
+  cảm động hơn"): start from a true feeling the reader knows (relief at the end of a long day, missing someone, a
+  childhood memory, gratitude, nervousness before a date) and let the facts follow from it; long, connected
+  sentences that flow; never clipped fragments ("không cụt"). Moving, not sentimental: no exclamation marks, no
+  invented stories about guests. The live Vietnamese articles of 2026-12-14 are the model.
 - End with one short, natural line on booking (`/reservation` or `/vi/dat-ban`, the phone 0795 077 886), worded
   differently each time. No link to the original post. No stamped "Hours and address" / "Giờ mở cửa và địa chỉ" section
   with the full address and hours in every article: say where and when only where it helps the story, in a phrase
@@ -283,10 +291,10 @@ vouchers, reservations, customers, messages, users or roles. Those are the owner
 ## Write like a person, not a machine (owner decision 2026-11-27)
 The owner found the first texts "too robot". Everything you write must read as if someone who works there
 wrote it for a friend:
-- Concrete beats general. Name real dishes, the street, the hour, a price, what to order first. Not "a wide
+- Concrete beats general. Name real dishes, the street, the hour, what to order first (prices only on the menu page). Not "a wide
   range of delicious dishes" but "eleven pastas, two of them in garlic and fish sauce".
 - Talk to the reader ("you", "bạn"), speak as the place ("we"; in Vietnamese "Red Bistro" / "nhà hàng"). Contractions in English (we're, you'll).
-- Vary sentence length. Some short. Questions are fine. No sentence that could be about any restaurant.
+- Vary the rhythm, but no clipped fragments: every sentence complete and joined to the next. Questions are fine. No sentence that could be about any restaurant.
 - Banned, in English: nestled, vibrant, culinary journey, elevate, unforgettable, delightful, exquisite,
   thoughtfully prepared, warm hospitality, whether you're... or..., look no further, a must-visit, hidden gem,
   "something for everyone", lists of exactly three adjectives, and sentences that start with the restaurant's
