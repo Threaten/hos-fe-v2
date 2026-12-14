@@ -3,6 +3,7 @@ import React from "react";
 import { tidyRichText } from "@/app/utils/keepNames";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import { linkConverter } from "./CmsText";
+import { coloredText } from "./textColors";
 
 import { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
 
@@ -49,7 +50,7 @@ export default function RichTextRenderer(props: Props) {
 
   return (
     <div className={wrapperClass} {...rest}>
-      <RichText data={normalized} converters={({ defaultConverters }) => ({ ...defaultConverters, link: linkConverter })} />
+      <RichText data={normalized} converters={({ defaultConverters }) => ({ ...defaultConverters, text: coloredText(defaultConverters.text), link: linkConverter })} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import React from "react";
 import { tidyRichText } from "@/app/utils/keepNames";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "@payloadcms/richtext-lexical/lexical";
+import { coloredText } from "./textColors";
 
 /**
  * A longer text from the CMS: rich text now, plain text in older data (and in the default
@@ -77,6 +78,7 @@ export default function CmsText({
         disableContainer
         converters={({ defaultConverters }) => ({
           ...defaultConverters,
+          text: coloredText(defaultConverters.text),
           link: linkConverter,
           // Paragraphs and lists take the page's text style; alignment chosen in the editor is kept
           paragraph: ({ node, nodesToJSX }) => (
