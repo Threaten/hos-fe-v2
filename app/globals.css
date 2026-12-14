@@ -26,6 +26,7 @@
 
   /* Accent tones ("pen" is the historical name, kept for the CMS colour) */
   --pen: var(--color-main);
+  --text-brand: var(--pen); /* branch colour picked as a text colour in the CMS */
   --pen-deep: color-mix(in oklab, var(--color-main) 82%, var(--ink));
   --pen-wash: color-mix(in oklab, var(--color-main) 8%, var(--paper));
   --on-pen: var(--paper);
