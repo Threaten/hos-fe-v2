@@ -76,70 +76,17 @@ export default function Welcome({
     }
   }, [bottomMarqueeItems, randomizedQuotes.length]);
 
+  // The two bands slide by CSS (globals.css .welcome-marquee): opening the branch list or any
+  // other re-render no longer restarts them. Only the speed is set here: 60 px a second.
   useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer || addresses.length === 0) return;
-
-    let animationFrame: number;
-    let scrollPosition = 0;
-    let lastTime = performance.now();
-
-    // Small delay to ensure DOM is ready
-    const timeoutId = setTimeout(() => {
-      const animate = (currentTime: number) => {
-        const deltaTime = (currentTime - lastTime) / 1000; // Convert to seconds
-        lastTime = currentTime;
-
-        scrollPosition += 60 * deltaTime; // 60 pixels per second
-
-        if (scrollPosition >= scrollContainer.scrollWidth / 2) {
-          scrollPosition = 0;
-        }
-
-        scrollContainer.scrollLeft = scrollPosition;
-        animationFrame = requestAnimationFrame(animate);
-      };
-
-      animationFrame = requestAnimationFrame(animate);
-    }, 100);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (animationFrame) {
-        cancelAnimationFrame(animationFrame);
-      }
-    };
-  }, [addresses]);
-
-  useEffect(() => {
-    const scrollContainer = bottomScrollRef.current;
-    if (!scrollContainer || randomizedQuotes.length === 0) return;
-
-    let animationFrame: number;
-    const maxScroll = scrollContainer.scrollWidth / 2;
-    scrollContainer.scrollLeft = maxScroll;
-    let scrollPosition = maxScroll;
-    let lastTime = performance.now();
-
-    const animate = (currentTime: number) => {
-      const deltaTime = (currentTime - lastTime) / 1000; // Convert to seconds
-      lastTime = currentTime;
-
-      scrollPosition -= 60 * deltaTime; // 60 pixels per second (reversed direction)
-
-      if (scrollPosition <= 0) {
-        scrollPosition = maxScroll;
-        scrollContainer.scrollLeft = maxScroll;
-      }
-
-      scrollContainer.scrollLeft = scrollPosition;
-      animationFrame = requestAnimationFrame(animate);
-    };
-
-    animationFrame = requestAnimationFrame(animate);
-
-    return () => cancelAnimationFrame(animationFrame);
-  }, [randomizedQuotes]);
+    const tracks = [scrollRef.current, bottomScrollRef.current].filter(Boolean) as HTMLDivElement[];
+    const setDuration = (track: HTMLDivElement) =>
+      track.style.setProperty("--marquee-duration", `${Math.max(track.scrollWidth / 2 / 60, 1)}s`);
+    tracks.forEach(setDuration);
+    const observer = new ResizeObserver((entries) => entries.forEach((e) => setDuration(e.target as HTMLDivElement)));
+    tracks.forEach((t) => observer.observe(t));
+    return () => observer.disconnect();
+  }, [addresses.length, randomizedQuotes.length]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -180,11 +127,9 @@ export default function Welcome({
 
       {/* Top section - Infinite Marquee - Addresses */}
       <div
-        ref={scrollRef}
         className="h-12 w-screen border-b border-[rgb(124,118,89)]/40 overflow-hidden"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
-        <div className="flex h-12">
+        <div ref={scrollRef} className="welcome-marquee flex h-12">
           {/* Duplicate items for seamless loop */}
           {[...addresses, ...addresses].map((item, index) => (
             <React.Fragment key={`marquee-${index}`}>
@@ -355,11 +300,9 @@ export default function Welcome({
 
       {/* Bottom section - Reversed Marquee - Quotes */}
       <div
-        ref={bottomScrollRef}
         className="h-12 w-screen border-t border-[rgb(124,118,89)]/40 overflow-hidden"
-        style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
       >
-        <div className="flex h-12">
+        <div ref={bottomScrollRef} className="welcome-marquee welcome-marquee--reverse flex h-12">
           {[...randomizedQuotes, ...randomizedQuotes].map((item, index) => (
             <div
               key={`quote-${index}-${item.id}`}

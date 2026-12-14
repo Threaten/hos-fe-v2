@@ -107,6 +107,23 @@ body {
 }
 
 /* Root welcome page */
+/* The two sliding bands (addresses, quotes): one copy of the items is half the track */
+@keyframes welcome-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.welcome-marquee {
+  width: max-content;
+  animation: welcome-marquee var(--marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+.welcome-marquee--reverse {
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-marquee { animation: none; }
+}
+
 .font-legacy {
   font-family: var(--font-body);
   line-height: 1.3;
