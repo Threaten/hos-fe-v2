@@ -7,7 +7,8 @@
 //   node threads-fetch.mjs           copy new posts; refresh the token when it is a week old
 //   node threads-fetch.mjs --check   only test the token: which account it reads
 //
-// Environment (from <agent home>/env, exported by run.sh): THREADS_TOKEN, THREADS_TOKEN_SAVED_AT.
+// Environment (from <agent home>/env, exported by run.sh): THREADS_TOKEN, THREADS_TOKEN_SAVED_AT,
+// CLAUDE_CODE_OAUTH_TOKEN (the Pro subscription, to read today's bakes from the posts; BAKES_MODEL, default haiku).
 // The branch is the one whose "Shop downstairs" Threads link names this account.
 import fs from "node:fs";
 import path from "node:path";
@@ -90,6 +91,66 @@ async function refreshToken() {
   log(`token refreshed, valid ${Math.round((body.expires_in ?? 0) / 86400)} more days`);
 }
 
+/** The day in Saigon (YYYY-MM-DD) of a time */
+function saigonDay(t) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+}
+
+/**
+ * "Today's bakes" from today's posts: the baker writes freely ("hôm nay bếp chỉ có pâté chaud"),
+ * so Claude (the Pro subscription the agent already uses, a small model, no tools) reads today's
+ * posts and returns what is on offer today. It writes nothing when the posts do not say what is
+ * baked (a closing notice, a thank-you), so a list typed in the CMS is never replaced by guesswork.
+ */
+function updateTodaysBakes(branch) {
+  const day = saigonDay(new Date());
+  const start = new Date(`${day}T00:00:00+07:00`).toISOString();
+  const { docs } = cms("GET", `/api/shop-posts?where[branch][equals]=${branch.id}&where[postedAt][greater_than_equal]=${start}&sort=postedAt&limit=20&depth=0`);
+  const posts = docs.filter((d) => d.text?.trim() && !d.hidden);
+  if (!posts.length) return;
+  const prompt = [
+    "Below are today's posts from a small bakery in Saigon, oldest first, written by the shop in Vietnamese.",
+    "List the bakes (and drinks, jams or sauces) the posts say are available today, as they stand after the last post: drop anything a later post says is sold out.",
+    "Answer with JSON only, no other text, in this shape:",
+    '{"menu": true, "items": [{"nameVi": "Pâté chaud", "name": "Pâté chaud", "price": "35.000 ₫"}]}',
+    "nameVi: the name as the shop writes it, with correct Vietnamese diacritics and capitalised like a menu item. name: the usual English name (keep French or other names as they are; same as nameVi when there is no better English). price: only if the posts give one, written like 35.000 ₫; otherwise an empty string.",
+    'If the posts do not say what is baked today (a closing notice, a thank-you, news only), answer {"menu": false, "items": []}. Never invent an item.',
+    "",
+    ...posts.map((d, i) => `Post ${i + 1}, ${new Date(d.postedAt).toLocaleTimeString("en-GB", { timeZone: "Asia/Ho_Chi_Minh", hour: "2-digit", minute: "2-digit" })}:\n${d.text.trim()}\n`),
+  ].join("\n");
+  const env = { ...process.env };
+  delete env.ANTHROPIC_API_KEY; // Pro subscription only, never API credit
+  const r = spawnSync("claude", ["-p", prompt, "--model", process.env.BAKES_MODEL || "haiku", "--max-turns", "1", "--output-format", "text"], {
+    cwd: DIR,
+    env,
+    encoding: "utf8",
+    timeout: 180_000,
+  });
+  const out = (r.stdout || "").trim();
+  fs.writeFileSync(path.join(DIR, `bakes-${day}.txt`), `${prompt}\n\n=== answer ===\n${out}\n${r.stderr || ""}`);
+  let parsed;
+  try {
+    parsed = JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
+  } catch {
+    log(`today's bakes: no answer to read (${r.status ?? r.error?.message ?? "?"}); the list was left as it is`);
+    return;
+  }
+  const items = (parsed.items ?? [])
+    .map((it) => ({ nameVi: String(it.nameVi ?? "").trim(), name: String(it.name ?? "").trim(), price: String(it.price ?? "").trim() }))
+    .filter((it) => it.nameVi)
+    .map((it) => ({ ...it, name: it.name && it.name !== it.nameVi ? it.name : "" }))
+    .slice(0, 30);
+  if (!parsed.menu || !items.length) {
+    log("today's bakes: today's posts name no bakes; the list was left as it is");
+    return;
+  }
+  // The whole group goes back as it was, with only today's list replaced
+  const tenant = cms("GET", `/api/tenants/${branch.id}?depth=0`);
+  const shop = { ...(tenant.shop ?? {}), today: { date: posts[posts.length - 1].postedAt, items } };
+  cms("PATCH", `/api/tenants/${branch.id}`, { shop });
+  log(`today's bakes: ${items.map((it) => it.nameVi).join(", ")}`);
+}
+
 const extOf = (url) => (new URL(url).pathname.match(/\.(jpe?g|png|webp)$/i)?.[1] ?? "jpg").toLowerCase();
 async function download(url, name) {
   const res = await fetch(url);
@@ -140,6 +201,8 @@ try {
   });
   let added = 0;
   let updated = 0;
+  let todayChanged = false;
+  const isToday = (iso) => saigonDay(iso) === saigonDay(new Date());
   for (const post of posts) {
     if (post.media_type === "REPOST_FACADE") continue; // someone else's post, shared
     const { docs } = cms("GET", `/api/shop-posts?where[threadsId][equals]=${post.id}&depth=0&limit=1`);
@@ -151,6 +214,7 @@ try {
       if (existing.text !== text) {
         cms("PATCH", `/api/shop-posts/${existing.id}`, { text });
         updated++;
+        if (isToday(post.timestamp)) todayChanged = true;
       }
       continue;
     }
@@ -169,9 +233,11 @@ try {
       images,
     });
     added++;
+    if (isToday(post.timestamp)) todayChanged = true;
   }
   fs.rmSync(ERROR_FILE, { force: true });
   log(`@${me.username} → ${branch.name}: ${added} new, ${updated} updated`);
+  if (todayChanged) updateTodaysBakes(branch);
 } catch (e) {
   fs.writeFileSync(ERROR_FILE, `${new Date().toISOString()} ${e.message}\n`);
   log(`FAILED: ${e.message}`);
