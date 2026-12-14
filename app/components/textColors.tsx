@@ -7,8 +7,11 @@ import React from "react";
  */
 const COLOR = /(?:^|;)\s*color:\s*(#[0-9a-f]{3,8}|var\(--text-brand,\s*#[0-9a-f]{3,8}\))\s*(?:;|$)/i;
 
-export const textColor = (style: unknown): string | undefined =>
-  typeof style === "string" ? style.match(COLOR)?.[1] : undefined;
+export const textColor = (style: unknown): string | undefined => {
+  const color = typeof style === "string" ? style.match(COLOR)?.[1] : undefined;
+  // The brand colour is drawn with the site's own variable (the build may drop an unused --text-brand)
+  return color?.startsWith("var(") ? "var(--pen)" : color;
+};
 
 /** The default text converter, with the colour chosen in the editor around it */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
