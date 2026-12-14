@@ -6,12 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTenant } from "@/app/contexts/TenantContext";
 import OpeningStatus from "@/app/components/OpeningStatus";
-import BranchSwitcher, { BranchEntry, useBranches } from "./BranchSwitcher";
+import BranchSwitcher, { BranchEntry, ShopEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import LanguageMenu from "./LanguageMenu";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
+import { shopOf, shopPath } from "@/app/utils/shopPaths";
 import { pagePath, type PageKey } from "@/app/i18n/pages";
 
 
@@ -35,6 +36,9 @@ export default function Navbar() {
   const lang = useLang();
   const journal = articlePath(lang);
   const navLinks = NAV_LINKS.map(({ page, label }) => ({ label, href: page === "journal" ? journal : pagePath(page, lang) }));
+  // The shop downstairs (The Butter Club at Red Bistro), before Contact
+  const shop = shopOf(tenant);
+  if (shop) navLinks.splice(navLinks.length - 1, 0, { label: shop.name, href: shopPath(shop, lang) });
 
   // Close the mobile menu on navigation and lock page scroll while it is open
   useEffect(() => setIsMenuOpen(false), [pathname]);
@@ -148,13 +152,13 @@ export default function Navbar() {
           </ul>
 
           {tenant && (
-            <p className="hs-ui mt-10 hos-menu-item" style={{ color: "var(--ink-soft)", "--i": NAV_LINKS.length } as React.CSSProperties}>
+            <p className="hs-ui mt-10 hos-menu-item" style={{ color: "var(--ink-soft)", "--i": navLinks.length } as React.CSSProperties}>
               <OpeningStatus branch={tenant} showDetail />
             </p>
           )}
 
           {branches.length > 1 && (
-            <div className="mt-10 hos-menu-item" style={{ "--i": NAV_LINKS.length + 1 } as React.CSSProperties}>
+            <div className="mt-10 hos-menu-item" style={{ "--i": navLinks.length + 1 } as React.CSSProperties}>
               <p className="hs-label mb-5">
                 {t("Our homes")}<span className="hs-count">{branches.length}</span>
               </p>
@@ -162,6 +166,7 @@ export default function Navbar() {
                 {branches.map((b) => (
                   <li key={b.id}>
                     <BranchEntry tenant={b} isCurrent={tenant?.id === b.id} />
+                    <ShopEntry tenant={b} />
                   </li>
                 ))}
               </ul>
