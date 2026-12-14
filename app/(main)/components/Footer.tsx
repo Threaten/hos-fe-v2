@@ -15,6 +15,7 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { keepNames } from "@/app/utils/keepNames";
 import { articlePath } from "@/app/utils/articles";
 import { pagePath } from "@/app/i18n/pages";
+import { shopOf, shopPath } from "@/app/utils/shopPaths";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
 import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
 
@@ -28,6 +29,7 @@ const Footer: React.FC = () => {
   const t = useT();
   const lang = useLang();
   const legal = usePrivacyLinks();
+  const shop = shopOf(tenant);
   // The privacy policy and terms of use, in the page's language when written in it
   const legalLinks = (["privacy", "terms"] as LegalKind[]).flatMap((kind) => {
     const inLang = legal[kind][lang] ? lang : legal[kind].en ? "en" : null;
@@ -118,6 +120,11 @@ const Footer: React.FC = () => {
                 <Link href={articlePath(lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
                   {t("Journal")}
                 </Link>
+                {shop && (
+                  <Link href={shopPath(shop, lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
+                    {shop.name}
+                  </Link>
+                )}
                 <ReservationLink className="hs-ui hs-nav-link text-[1rem] inline-flex items-center gap-1.5" style={{ color: "var(--pen)" }}>
                   {t("Book a table")} <ArrowRight className="w-3 h-3" />
                 </ReservationLink>

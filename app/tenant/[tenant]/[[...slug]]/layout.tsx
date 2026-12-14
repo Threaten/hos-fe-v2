@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { buildShopMetadata, parseShopPath } from '@/app/utils/shop'
 import { buildArticleJsonLd, buildArticleListMetadata, buildArticleMetadata, buildLegalMetadata, buildTenantJsonLd, buildTenantMetadata } from '@/app/utils/seo'
 import { fetchArticleServer, fetchArticlesServer, parseArticlePath, type Article } from '@/app/utils/articles'
 import { displayName, fetchTenantServer } from '@/app/utils/tenantServer'
@@ -42,6 +43,8 @@ export async function generateMetadata({
     metadata = text
       ? buildLegalMetadata(tenant, kind, lang, text, legalIn(pages, kind, lang === 'vi' ? 'en' : 'vi'))
       : { title: 'House of Senses', robots: { index: false } }
+  } else if (parseShopPath(tenant, path ?? [])) {
+    metadata = buildShopMetadata(tenant, parseShopPath(tenant, path ?? [])!)
   } else if (pageOfViSlug(path ?? [])) {
     // A Vietnamese page: /vi/gioi-thieu, /vi/lien-he, /vi/hinh-anh, /vi/dat-ban
     metadata = buildTenantMetadata(tenant, pageOfViSlug(path ?? [])!, 'vi')

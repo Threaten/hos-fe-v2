@@ -20,6 +20,7 @@ fi
 command -v node >/dev/null || { echo "node not found: run install.sh again from a normal login shell"; exit 1; }
 export CLAUDE_CODE_OAUTH_TOKEN GSC_KEY_FILE GSC_SITE
 export META_PAGE_ID="${META_PAGE_ID:-}" META_PAGE_TOKEN="${META_PAGE_TOKEN:-}" META_IG_ID="${META_IG_ID:-}" SOCIAL_VIDEOS="${SOCIAL_VIDEOS:-}"
+export THREADS_TOKEN="${THREADS_TOKEN:-}" THREADS_TOKEN_SAVED_AT="${THREADS_TOKEN_SAVED_AT:-}"
 # Long tools (competitor fetch: several minutes) may run up to 10 minutes per command.
 export BASH_DEFAULT_TIMEOUT_MS=600000 BASH_MAX_TIMEOUT_MS=900000
 # Pro/Max subscription only: an API key in the environment would bill API credit instead.
@@ -31,6 +32,11 @@ MODE="${RUN_MODE:-full}"
 if [ -n "${META_PAGE_TOKEN:-}" ]; then
   mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
   flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/meta-fetch.mjs" >>"$HOME_DIR/logs/meta-fetch.log" 2>&1 || true
+fi
+# The shop downstairs (The Butter Club): its Threads posts into the CMS "Shop posts" (no AI, a few seconds)
+if [ -n "${THREADS_TOKEN:-}" ]; then
+  mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
+  flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/threads-fetch.mjs" >>"$HOME_DIR/logs/threads-fetch.log" 2>&1 || true
 fi
 if [ "$MODE" = social ]; then
   waiting="$(node "$KIT/tools/social.mjs" list 2>/dev/null | sed -n 's/^\([0-9][0-9]*\) new of .*/\1/p')"

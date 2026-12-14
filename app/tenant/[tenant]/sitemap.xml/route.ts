@@ -1,5 +1,5 @@
 import { fetchTenantServer } from "@/app/utils/tenantServer";
-import { articleSitemapEntries, tenantSitemapEntries, toSitemapXml } from "@/app/utils/sitemapEntries";
+import { articleSitemapEntries, shopSitemapEntries, tenantSitemapEntries, toSitemapXml } from "@/app/utils/sitemapEntries";
 import { fetchArticlesServer } from "@/app/utils/articles";
 
 /**
@@ -19,7 +19,11 @@ export async function GET(
 
   const updatedAt = (tenant as { updatedAt?: string }).updatedAt;
   const articles = await fetchArticlesServer(tenant.id, undefined, 500);
-  const entries = [...tenantSitemapEntries(tenant.domain, updatedAt, !!tenant.vi?.enabled), ...articleSitemapEntries(tenant.domain, articles)];
+  const entries = [
+    ...tenantSitemapEntries(tenant.domain, updatedAt, !!tenant.vi?.enabled),
+    ...shopSitemapEntries(tenant.domain, tenant),
+    ...articleSitemapEntries(tenant.domain, articles),
+  ];
   return new Response(toSitemapXml(entries), {
     headers: { "Content-Type": "application/xml; charset=utf-8" },
   });

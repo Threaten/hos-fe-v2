@@ -26,6 +26,9 @@ import { companyOf, fetchLegalServer, legalIn, parseLegalPath } from "@/app/util
 import LegalView from "../../../(main)/privacy/LegalView";
 import { pageOfViSlug } from "@/app/i18n/pages";
 import { format, type Lang } from "@/app/i18n/translate";
+import ShopPage from "../../../(main)/shop/ShopPage";
+import ShopTeaser from "../../../(main)/shop/ShopTeaser";
+import { fetchShopPostsServer, parseShopPath, shopOf } from "@/app/utils/shop";
 
 interface PageProps {
   params: Promise<{ tenant: string; slug?: string[] }>;
@@ -76,12 +79,21 @@ export default async function TenantPage({ params }: PageProps) {
     return <LegalView kind={legalRoute.kind} text={text} lang={legalRoute.lang} company={companyOf(pages)} branchId={tenant.id} />;
   }
 
+  // The shop downstairs (The Butter Club): /<its address> and /vi/<its address>
+  const shopLang = parseShopPath(tenant, slug);
+  if (shopLang) {
+    return <ShopPage tenant={tenant} lang={shopLang} posts={await fetchShopPostsServer(tenant.id)} />;
+  }
+
   // Home (English and /vi): the newest articles in both languages, for the "From the journal" list
   const isHome = pathname === "" || pathname === "home" || pathname === "vi";
   const [teaserEn, teaserVi] = isHome
     ? await Promise.all([fetchArticlesServer(tenant.id, "en", 3), fetchArticlesServer(tenant.id, "vi", 3)])
     : [[], []];
   const teaser = { en: teaserEn, vi: teaserVi };
+  // The shop downstairs (The Butter Club) and its newest post, on the home page
+  const homeShop = isHome ? shopOf(tenant) : null;
+  const shopLatest = homeShop ? (await fetchShopPostsServer(tenant.id, 1))[0] ?? null : null;
 
   // Vietnamese pages: the English page under its Vietnamese address; each component
   // translates its own words from the address (app/i18n). Only while the branch's
@@ -111,6 +123,7 @@ export default async function TenantPage({ params }: PageProps) {
         <>
           {/* The updates modal opens over the page on load, so its image gets the bandwidth */}
           <HomeSections tenant={tenant} prioritizeImages={!hasUpdates} />
+          {homeShop && <ShopTeaser shop={homeShop} latest={shopLatest} />}
           <BranchGuide content={tenant.guide} />
           <JournalTeaser articles={teaser} />
           <TenantHomeInteractive newMenu={tenant.newMenu ?? []} tenantName={tenant.name} />
@@ -127,6 +140,7 @@ export default async function TenantPage({ params }: PageProps) {
       return (
         <>
           <HomeSections tenant={tenant} prioritizeImages={!hasUpdates} />
+          {homeShop && <ShopTeaser shop={homeShop} latest={shopLatest} />}
           <BranchGuide content={tenant.guide} />
           <JournalTeaser articles={teaser} />
           <TenantHomeInteractive newMenu={tenant.newMenu ?? []} tenantName={tenant.name} />

@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import { shopOf, shopPath } from "@/app/utils/shopPaths";
 import OpeningStatus from "@/app/components/OpeningStatus";
 import Image from "next/image";
 import SkeletonImage from "@/app/components/SkeletonImage";
@@ -233,8 +234,8 @@ export default function Welcome({
                   className={`absolute w-full mt-0 bg-white rounded-3xl border border-gray-300 shadow-xl overflow-hidden z-10 ${isDropdownOpen ? "" : "hidden"}`}
                 >
                     {branches.map((branch, index) => (
+                      <React.Fragment key={branch.name}>
                       <a
-                        key={branch.name}
                         href={`${tenantSiteUrl(branch.domain)}/`}
                         onClick={(e) => {
                           // Use the current host (e.g. *.localhost in development)
@@ -265,6 +266,24 @@ export default function Welcome({
                           )}
                         </div>
                       </a>
+                      {/* The shop downstairs (The Butter Club), under the branch it belongs to */}
+                      {shopOf(branch) && (
+                        <a
+                          href={`${tenantSiteUrl(branch.domain)}${shopPath(shopOf(branch)!, "en")}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setIsDropdownOpen(false);
+                            window.location.href = `${getTenantUrl(branch.domain)}${shopPath(shopOf(branch)!, "en")}`;
+                          }}
+                          className={`w-full px-6 pl-10 py-2.5 text-left italic text-black hover:bg-gray-100 transition-colors flex flex-col border-t border-gray-300 ${index !== branches.length - 1 ? "border-b" : ""}`}
+                        >
+                          <span className="text-[0.95rem]">{shopOf(branch)!.name.toLowerCase()}</span>
+                          <span className="text-[0.78rem] text-gray-500 not-italic">
+                            {(shopOf(branch)!.kind || "The bakery downstairs").toLowerCase()}, {branch.name.toLowerCase()}
+                          </span>
+                        </a>
+                      )}
+                      </React.Fragment>
                     ))}
                 </nav>
               </div>

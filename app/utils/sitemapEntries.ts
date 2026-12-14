@@ -3,6 +3,8 @@ import { TENANT_PAGES } from "@/app/utils/seo";
 import { tenantSiteUrl } from "@/app/utils/tenantServer";
 import { articlePath, type Article } from "@/app/utils/articles";
 import { pagePath, TRANSLATED_PAGES } from "@/app/i18n/pages";
+import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import type { Tenant } from "@/api/queries";
 
 /** Branch pages to list, most important first */
 const PAGE_PRIORITY: Record<string, number> = {
@@ -40,6 +42,14 @@ export function tenantSitemapEntries(
       ...(lastModified ? { lastModified } : {}),
       priority,
     }));
+}
+
+/** The shop downstairs' page (The Butter Club), in each language the branch has */
+export function shopSitemapEntries(domain: string, branch: Pick<Tenant, "shop" | "vi">): MetadataRoute.Sitemap {
+  const shop = shopOf(branch);
+  if (!shop) return [];
+  const base = tenantSiteUrl(domain);
+  return (branch.vi?.enabled ? (["en", "vi"] as const) : (["en"] as const)).map((lang) => ({ url: `${base}${shopPath(shop, lang)}`, priority: 0.6 }));
 }
 
 /** The article list pages (a language only once it has an article) and every published article */

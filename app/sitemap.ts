@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, fetchTenantsServer } from "@/app/utils/tenantServer";
-import { tenantSitemapEntries } from "@/app/utils/sitemapEntries";
+import { shopSitemapEntries, tenantSitemapEntries } from "@/app/utils/sitemapEntries";
+import type { Tenant } from "@/api/queries";
 
 export const revalidate = 3600; // regenerate every hour
 
@@ -19,6 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: `${SITE_URL}/`, ...(latest ? { lastModified: new Date(latest) } : {}), priority: 1 },
-    ...branches.flatMap((b) => tenantSitemapEntries(b.domain, b.updatedAt, !!b.vi?.enabled)),
+    ...branches.flatMap((b) => [
+      ...tenantSitemapEntries(b.domain, b.updatedAt, !!b.vi?.enabled),
+      ...shopSitemapEntries(b.domain, b as Pick<Tenant, "shop" | "vi">),
+    ]),
   ];
 }

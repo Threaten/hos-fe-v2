@@ -151,6 +151,8 @@ export interface Tenant {
   menuText?: string | null;
   /** English guide and FAQ at the bottom of the home page (CMS tab "Guide & FAQ") */
   guide?: GuideContent | null;
+  /** A small shop at the same address, with one page on the branch site (CMS tab "Shop downstairs") */
+  shop?: TenantShop | null;
   /** The branch page in Vietnamese at /vi (CMS tab "Vietnamese page") */
   vi?: (GuideContent & {
     enabled?: boolean | null;
@@ -782,3 +784,25 @@ export const recordSpin = async (token: string, reward: string, branchId: string
 };
 
 /* END OF MUTATIONS */
+
+/** The shop downstairs (The Butter Club at Red Bistro): app/utils/shop.ts */
+export interface TenantShop {
+  enabled?: boolean | null;
+  name?: string | null;
+  slug?: string | null;
+  kind?: string | null;
+  kindVi?: string | null;
+  intro?: CmsRichText;
+  introVi?: CmsRichText;
+  hours?: string | null;
+  hoursVi?: string | null;
+  photos?: CmsMedia[] | null;
+  threads?: string | null;
+  instagram?: string | null;
+  noNews?: string | null;
+  noNewsVi?: string | null;
+  metaTitle?: string | null;
+  metaTitleVi?: string | null;
+  metaDescription?: string | null;
+  metaDescriptionVi?: string | null;
+}
