@@ -8,7 +8,6 @@ import { hoursSchedule } from "@/app/utils/openingStatus";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { mapsEmbedUrl, mapsUrl } from "@/app/utils/maps";
 import SocialIcons from "./SocialIcons";
-import { buildSocials } from "./InstagramEmbed";
 import { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
@@ -24,31 +23,6 @@ import { displayName } from "@/app/utils/tenantServer";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import type { Tenant } from "@/api/queries";
 
-
-/** A branch's accounts and, on their own line, those of its shop downstairs, each led by its name */
-function BranchSocials({ tenant }: { tenant: Tenant }) {
-  const shop = shopOf(tenant);
-  const shopAccounts = shop ? ({ name: shop.name, instagram: shop.instagram, threads: shop.threads } as Tenant) : null;
-  const rows = [
-    ...(buildSocials(tenant).length
-      ? [{ key: "branch", name: tenant.name.toLowerCase(), color: tenant.mainColor || "var(--pen)", accounts: tenant }]
-      : []),
-    ...(shop && buildSocials(shopAccounts).length
-      ? [{ key: "shop", name: shop.name.replace(/^the\s+/i, "").toLowerCase(), color: SHOP_COLOR, accounts: shopAccounts! }]
-      : []),
-  ];
-  if (!rows.length) return <span aria-hidden="true" />;
-  return (
-    <div className="mt-4 self-start grid grid-cols-[max-content_auto] gap-x-5 gap-y-3 items-center">
-      {rows.map((row) => (
-        <React.Fragment key={row.key}>
-          <span className="hs-ui" style={{ color: row.color }}>{row.name}</span>
-          <SocialIcons tenant={row.accounts} iconClassName="w-4 h-4" />
-        </React.Fragment>
-      ))}
-    </div>
-  );
-}
 
 /** Wordmark, map and contacts for this branch, then every other home */
 const Footer: React.FC = () => {
@@ -260,8 +234,7 @@ const Footer: React.FC = () => {
                   <ul className="lg:col-start-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-0 py-10">
                     {tenants.map((t) => (
                       <li key={t.id} className="grid grid-rows-subgrid row-span-6 content-start pb-10 last:pb-0 sm:pb-10">
-                        <BranchEntry tenant={t} isCurrent={tenant?.id === t.id} />
-                        <BranchSocials tenant={t} />
+                        <BranchEntry tenant={t} isCurrent={tenant?.id === t.id} socials />
                       </li>
                     ))}
                   </ul>

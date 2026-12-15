@@ -5,6 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import OpeningStatus from "@/app/components/OpeningStatus";
 import { fetchTenants, type Tenant } from "@/api/queries";
 import { getTenantUrl } from "@/app/utils/domain";
+import SocialIcons from "./SocialIcons";
+import { buildSocials } from "./InstagramEmbed";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang, useT } from "@/app/i18n/useT";
 import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
@@ -24,15 +26,19 @@ export function useBranches() {
  * phone, then the shop's own hours. Uses five subgrid rows so each field lines up with the same field of the
  * neighbouring branches; the parent <li> must be a subgrid spanning >= 5 rows.
  */
-export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: boolean }) {
+export function BranchEntry({ tenant, isCurrent, socials = false }: { tenant: Tenant; isCurrent: boolean; socials?: boolean }) {
   const t = useT();
   const lang = useLang();
   const shop = shopOf(tenant);
   const home = getTenantUrl(tenant.domain);
   const color = tenant.mainColor || "var(--pen)";
   const bakeryHours = shopHours(shop, lang);
+  const shopName = shop ? shop.name.replace(/^the\s+/i, "").toLowerCase() : "";
+  // The shop's own accounts, under its line (footer only)
+  const shopAccounts = shop ? ({ name: shop.name, instagram: shop.instagram, threads: shop.threads } as Tenant) : null;
+  const shopHasAccounts = socials && !!shopAccounts && buildSocials(shopAccounts).length > 0;
   return (
-    <div className="grid grid-rows-subgrid row-span-5 content-start" aria-current={isCurrent ? "true" : undefined}>
+    <div className={`grid grid-rows-subgrid ${socials ? "row-span-6" : "row-span-5"} content-start`} aria-current={isCurrent ? "true" : undefined}>
       <span className="flex flex-wrap items-baseline gap-x-3 mb-2">
         <span className="hs-title [overflow-wrap:anywhere]" style={{ color }}>
           <a href={home} className="hover:opacity-70 transition-opacity duration-300">
@@ -42,7 +48,7 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
             <>
               <span style={{ color: "var(--ink-faint)" }}> x </span>
               <a href={`${home}${shopPath(shop, lang)}`} className="hover:opacity-70 transition-opacity duration-300" style={{ color: SHOP_COLOR }}>
-                {shop.name.replace(/^the\s+/i, "").toLowerCase()}
+                {shopName}
               </a>
             </>
           )}
@@ -60,11 +66,20 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
           {tenant.phone}
         </span>
       </a>
-      {shop && bakeryHours ? (
-        <a href={`${home}${shopPath(shop, lang)}`} className="block mt-3 text-[1rem] leading-snug hover:opacity-70 transition-opacity duration-300">
-          <span className="hs-ui" style={{ color: SHOP_COLOR }}>{shop.name.replace(/^the\s+/i, "").toLowerCase()}</span>{" "}
-          <span style={{ color: "var(--ink-soft)" }}>{endSentence(t("Open {hours}", { hours: bakeryHours }))}</span>
-        </a>
+      {socials && <SocialIcons tenant={tenant} className="mt-4 self-start" iconClassName="w-4 h-4" />}
+      {shop && (bakeryHours || shopHasAccounts) ? (
+        <div className="mt-5 self-start">
+          <a href={`${home}${shopPath(shop, lang)}`} className="block text-[1rem] leading-snug hover:opacity-70 transition-opacity duration-300">
+            <span className="hs-ui" style={{ color: SHOP_COLOR }}>{shopName}</span>
+            {bakeryHours && (
+              <>
+                {" "}
+                <span style={{ color: "var(--ink-soft)" }}>{endSentence(t("Open {hours}", { hours: bakeryHours }))}</span>
+              </>
+            )}
+          </a>
+          {shopHasAccounts && <SocialIcons tenant={shopAccounts} className="mt-3" iconClassName="w-4 h-4" />}
+        </div>
       ) : (
         <span aria-hidden="true" />
       )}
