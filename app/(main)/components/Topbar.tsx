@@ -4,11 +4,11 @@ import { tidyBreaks } from "@/app/utils/keepNames";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang } from "@/app/i18n/useT";
 import { usePathname } from "next/navigation";
-import { SHOP_COLOR, shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_CREAM, shopOf, shopPath } from "@/app/utils/shopPaths";
 
 /**
  * Announcement strip in the branch colour, when the CMS has one switched on. On the page of the
- * shop downstairs (The Butter Club) the shop's own announcement shows instead, black, in its butter yellow.
+ * shop downstairs (The Butter Club) the shop's own announcement shows instead, black, in the butter cream of its logo.
  */
 export default function Topbar() {
   const { tenant } = useTenant();
@@ -25,7 +25,7 @@ export default function Topbar() {
   return (
     <p
       className="hs-ui w-full py-2.5 hos-gutter text-center"
-      style={onShop ? { backgroundColor: "var(--ink)", color: SHOP_COLOR } : { backgroundColor: "var(--pen)", color: "var(--on-pen)" }}
+      style={onShop ? { backgroundColor: "var(--ink)", color: SHOP_CREAM } : { backgroundColor: "var(--pen)", color: "var(--on-pen)" }}
     >
       {tidyBreaks(message)}
     </p>

@@ -567,6 +567,9 @@
   "The Butter Club, the bakery downstairs": "The Butter Club, tiệm bánh dưới lầu",
   "Our bakes": "Các loại bánh",
   "On today": "Hôm nay có",
+  "Previous photo": "Hình trước",
+  "Next photo": "Hình sau",
+  "Photo {n}": "Hình {n}",
   "On today: {n} of our {total} bakes.": "Hôm nay tiệm có {n} trong {total} loại bánh.",
   "{kind} at {name}": "{kind} {name}",
   "See our bakes": "Xem các loại bánh"

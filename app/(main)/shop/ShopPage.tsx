@@ -1,4 +1,5 @@
 import Tile from "../components/Tile";
+import BakeCarousel from "./BakeCarousel";
 import CmsText, { hasText } from "@/app/components/CmsText";
 import { JsonLd } from "@/app/components/JsonLd";
 import { format, translate, type Lang } from "@/app/i18n/translate";
@@ -81,14 +82,19 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
             )}
             <ul className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-10" data-reveal-stagger>
               {shown.map((b) => {
-                const img = toImage(b.photo, b.name);
+                const imgs = b.photos.flatMap((p, i) => toImage(p, b.photos.length > 1 ? `${b.name}, ${i + 1}` : b.name) ?? []);
                 const off = todayKnown && !b.today;
                 return (
                   <li key={b.key} data-reveal>
                     {/* Faded on an inner box: the reveal animation sets the item's own opacity */}
                     <div className={`transition-[filter,opacity] duration-500 ${off ? "grayscale opacity-40 hover:opacity-80 hover:grayscale-0" : ""}`}>
-                    {img ? (
-                      <Tile src={img.src} alt={img.alt} aspect="4 / 5" sizes="(max-width: 1024px) 46vw, (max-width: 1280px) 26vw, 19vw" />
+                    {imgs.length ? (
+                      <BakeCarousel
+                        photos={imgs}
+                        name={b.name}
+                        sizes="(max-width: 1024px) 46vw, (max-width: 1280px) 26vw, 19vw"
+                        labels={{ previous: t("Previous photo"), next: t("Next photo"), photo: t("Photo {n}") }}
+                      />
                     ) : (
                       // No photo yet: the shop's logo stands in until one is added in the CMS
                       <div className="relative flex items-center justify-center" style={{ aspectRatio: "4 / 5", background: "var(--paper-2)" }} aria-hidden="true">

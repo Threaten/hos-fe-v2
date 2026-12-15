@@ -33,7 +33,7 @@ export interface ShopBake {
   name: string;
   note?: string;
   price?: string;
-  photo?: CmsMedia | null;
+  photos: CmsMedia[];
   /** On today (only meaningful when shopTodayKnown) */
   today: boolean;
 }
@@ -54,12 +54,15 @@ export function shopBakes(shop: Pick<TenantShop, "bakes"> | null | undefined, la
   return (shop?.bakes ?? []).flatMap((it, i) => {
     const name = (lang === "vi" ? it.nameVi : it.name || it.nameVi)?.trim();
     const note = (lang === "vi" ? it.noteVi : it.note || it.noteVi)?.trim();
-    return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photo: it.photo, today: !!it.today }] : [];
+    return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photos: (it.photos ?? []).filter((p): p is CmsMedia => !!p && typeof p === "object"), today: !!it.today }] : [];
   });
 }
 
 /** The shop's own colour in branch lists: the butter yellow of its logo, deepened so it reads on light paper */
 export const SHOP_COLOR = "oklch(66% 0.135 78)";
+
+/** The logo's own butter cream, for text on black (the shop's announcement bar) */
+export const SHOP_CREAM = "oklch(93.5% 0.075 92)";
 
 /** The shop's opening hours (CMS "Opening hours") in the page's language, falling back to the English */
 export function shopHours(shop: Pick<TenantShop, "hours" | "hoursVi"> | null | undefined, lang: Lang): string {

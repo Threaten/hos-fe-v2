@@ -846,7 +846,7 @@ export interface TenantShop {
   noNewsVi?: string | null;
   /** The kinds of bakes the shop makes (CMS "Our bakes"), in its order; "today" ticks the ones on today */
   bakes?:
-    | { id?: string; nameVi?: string | null; name?: string | null; price?: string | null; noteVi?: string | null; note?: string | null; photo?: CmsMedia | null; today?: boolean | null }[]
+    | { id?: string; nameVi?: string | null; name?: string | null; price?: string | null; noteVi?: string | null; note?: string | null; photos?: (CmsMedia | string)[] | null; today?: boolean | null }[]
     | null;
   /** When the "today" ticks were last changed: they count only on that day (Saigon) */
   todayDate?: string | null;
