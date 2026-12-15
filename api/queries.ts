@@ -844,11 +844,12 @@ export interface TenantShop {
   instagram?: string | null;
   noNews?: string | null;
   noNewsVi?: string | null;
-  /** The day's bakes, typed in by the staff (CMS "Today's bakes"); shown for two days */
-  /** The kinds of bakes the shop makes (CMS "Our bakes"), in its order */
+  /** The kinds of bakes the shop makes (CMS "Our bakes"), in its order; "today" ticks the ones on today */
   bakes?:
-    | { id?: string; nameVi?: string | null; name?: string | null; price?: string | null; noteVi?: string | null; note?: string | null; photo?: CmsMedia | null }[]
+    | { id?: string; nameVi?: string | null; name?: string | null; price?: string | null; noteVi?: string | null; note?: string | null; photo?: CmsMedia | null; today?: boolean | null }[]
     | null;
+  /** When the "today" ticks were last changed: they count only on that day (Saigon) */
+  todayDate?: string | null;
   metaTitle?: string | null;
   metaTitleVi?: string | null;
   metaDescription?: string | null;

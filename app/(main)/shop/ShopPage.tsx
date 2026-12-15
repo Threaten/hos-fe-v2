@@ -7,7 +7,7 @@ import type { Tenant } from "@/api/queries";
 import { toImage } from "@/app/utils/photos";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { buildShopJsonLd, shopOf } from "@/app/utils/shop";
-import { shopBakes, shopHours, endSentence } from "@/app/utils/shopPaths";
+import { shopBakes, shopHours, shopTodayKnown, endSentence } from "@/app/utils/shopPaths";
 
 /**
  * The shop's own colours (owner 2026-12-15): white paper and black ink, header and footer included,
@@ -33,19 +33,10 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
   const home = displayName(tenant.name);
   const address = tenant.address ? translate(tenant.address, lang) : "";
   const bakes = shopBakes(shop, lang);
-  const withPhoto = bakes.flatMap((b) => {
-    const img = toImage(b.photo, b.name);
-    return img ? [{ ...b, img }] : [];
-  });
-  const plain = bakes.filter((b) => !toImage(b.photo, b.name));
+  // Every bake is shown; when today's are ticked (today, Saigon time) the others are faded
+  const todayKnown = shopTodayKnown(shop);
+  const onToday = bakes.filter((b) => b.today).length;
   const note = (vi ? shop.noNewsVi : shop.noNews) || t("The bakes change with the day. Come downstairs and see what came out of the oven today.");
-
-  const Price = ({ price }: { price?: string }) =>
-    price ? (
-      <span className="hs-ui shrink-0" style={{ color: "var(--ink-soft)" }}>
-        {price}
-      </span>
-    ) : null;
 
   return (
     <div>
@@ -81,34 +72,51 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
             <span className="hs-rail-sticky block">{t("Our bakes")}</span>
           </h2>
           <div className="hs-main">
-            {withPhoto.length > 0 && (
-              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 md:gap-x-5 gap-y-10" data-reveal-stagger>
-                {withPhoto.map((b) => (
+            {todayKnown && (
+              <p className="hs-note mb-8">
+                {t("On today: {n} of our {total} bakes.", { n: String(onToday), total: String(bakes.length) })}
+              </p>
+            )}
+            <ul className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-10" data-reveal-stagger>
+              {bakes.map((b) => {
+                const img = toImage(b.photo, b.name);
+                const off = todayKnown && !b.today;
+                return (
                   <li key={b.key} data-reveal>
-                    <Tile src={b.img.src} alt={b.img.alt} aspect="4 / 5" sizes="(max-width: 1024px) 46vw, 26vw" />
-                    <p className="flex items-baseline justify-between gap-4 mt-4">
-                      <span className="hs-title">{b.name}</span>
-                      <Price price={b.price} />
-                    </p>
+                    {/* Faded on an inner box: the reveal animation sets the item's own opacity */}
+                    <div className={`transition-[filter,opacity] duration-500 ${off ? "grayscale opacity-40 hover:opacity-80 hover:grayscale-0" : ""}`}>
+                    {img ? (
+                      <Tile src={img.src} alt={img.alt} aspect="4 / 5" sizes="(max-width: 1024px) 46vw, (max-width: 1280px) 26vw, 19vw" />
+                    ) : (
+                      // No photo yet: the shop's logo stands in until one is added in the CMS
+                      <div className="relative flex items-center justify-center" style={{ aspectRatio: "4 / 5", background: "var(--paper-2)" }} aria-hidden="true">
+                        {logo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={logo} alt="" className="w-[62%] h-auto brightness-0 opacity-25" />
+                        ) : (
+                          <span className="hs-title opacity-30">{shop.name.toLowerCase()}</span>
+                        )}
+                      </div>
+                    )}
+                    <p className="hs-title mt-4 [overflow-wrap:anywhere]">{b.name}</p>
+                    {b.price && (
+                      <p className="hs-ui mt-1.5" style={{ color: "var(--ink-soft)" }}>
+                        {b.price}
+                      </p>
+                    )}
+                    {todayKnown && b.today && (
+                      <p className="hs-ui mt-1.5 inline-flex items-center gap-1.5" style={{ color: "var(--ink)" }}>
+                        <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: "oklch(62% 0.15 145)" }} aria-hidden="true" />
+                        {t("On today")}
+                      </p>
+                    )}
                     {b.note && <p className="mt-2 max-w-[40ch]" style={{ color: "var(--ink-soft)" }}>{b.note}</p>}
+                    </div>
                   </li>
-                ))}
-              </ul>
-            )}
-            {plain.length > 0 && (
-              <ul className={`flex flex-col border-t max-w-[44rem] ${withPhoto.length ? "mt-12" : ""}`} style={{ borderColor: "var(--line)" }} data-reveal>
-                {plain.map((b) => (
-                  <li key={b.key} className="py-4 border-b" style={{ borderColor: "var(--line)" }}>
-                    <p className="flex items-baseline justify-between gap-6">
-                      <span className="hs-title">{b.name}</span>
-                      <Price price={b.price} />
-                    </p>
-                    {b.note && <p className="mt-1 max-w-[52ch]" style={{ color: "var(--ink-soft)" }}>{b.note}</p>}
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="hs-note mt-6">{note}</p>
+                );
+              })}
+            </ul>
+            <p className="hs-note mt-10">{note}</p>
           </div>
         </section>
       )}

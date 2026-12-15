@@ -6,7 +6,7 @@ import { ArrowRight } from "../components/Icons";
 import { useLang, useT } from "@/app/i18n/useT";
 import { toImage } from "@/app/utils/photos";
 import type { TenantShop } from "@/api/queries";
-import { shopBakes, shopPath } from "@/app/utils/shopPaths";
+import { shopBakes, shopPath, shopTodayKnown } from "@/app/utils/shopPaths";
 
 /**
  * The shop downstairs (The Butter Club) on the branch home page: what it is, a few of its bakes,
@@ -18,7 +18,9 @@ export default function ShopTeaser({ shop }: { shop: TenantShop & { slug: string
   const t = useT();
   const kind = (lang === "vi" ? shop.kindVi : shop.kind) || t("The bakery downstairs");
   const photo = toImage(shop.photos?.[0], shop.name);
-  const bakes = shopBakes(shop, lang).slice(0, 4);
+  // Today's bakes when the shop has ticked them today, else the first few it makes
+  const todayKnown = shopTodayKnown(shop);
+  const bakes = shopBakes(shop, lang).filter((b) => !todayKnown || b.today).slice(0, 4);
 
   return (
     <section className="hs-shell pt-[var(--section)]" aria-labelledby="shop-teaser">
@@ -28,6 +30,7 @@ export default function ShopTeaser({ shop }: { shop: TenantShop & { slug: string
       <div className="hs-main grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] gap-x-10 gap-y-6 items-center" data-reveal>
         <div>
           <p className="hs-title">{shop.name.toLowerCase()}</p>
+          {todayKnown && bakes.length > 0 && <p className="hs-note mt-3">{t("On today")}</p>}
           {bakes.length > 0 ? (
             <ul className="flex flex-col border-t mt-5 max-w-[36rem]" style={{ borderColor: "var(--line)" }}>
               {bakes.map((b) => (

@@ -34,6 +34,19 @@ export interface ShopBake {
   note?: string;
   price?: string;
   photo?: CmsMedia | null;
+  /** On today (only meaningful when shopTodayKnown) */
+  today: boolean;
+}
+
+/** The day in Saigon (YYYY-MM-DD) of a time */
+export function saigonDay(t: string | number | Date): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+}
+
+/** Whether the "On today" ticks were set today (Saigon) and tick at least one bake */
+export function shopTodayKnown(shop: Pick<TenantShop, "bakes" | "todayDate"> | null | undefined, now: Date = new Date()): boolean {
+  if (!shop?.todayDate || !(shop.bakes ?? []).some((b) => b.today)) return false;
+  return saigonDay(shop.todayDate) === saigonDay(now);
 }
 
 /** The shop's bakes (CMS "Our bakes") in the page's language; English falls back to the Vietnamese */
@@ -41,7 +54,7 @@ export function shopBakes(shop: Pick<TenantShop, "bakes"> | null | undefined, la
   return (shop?.bakes ?? []).flatMap((it, i) => {
     const name = (lang === "vi" ? it.nameVi : it.name || it.nameVi)?.trim();
     const note = (lang === "vi" ? it.noteVi : it.note || it.noteVi)?.trim();
-    return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photo: it.photo }] : [];
+    return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photo: it.photo, today: !!it.today }] : [];
   });
 }
 
