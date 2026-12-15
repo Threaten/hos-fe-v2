@@ -12,7 +12,7 @@ import ReservationLink from "./ReservationLink";
 import LanguageMenu from "./LanguageMenu";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
-import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import { shopOf, shopPath, SHOP_COLOR } from "@/app/utils/shopPaths";
 import { displayName } from "@/app/utils/tenantServer";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { pagePath, type PageKey } from "@/app/i18n/pages";
@@ -37,14 +37,17 @@ export default function Navbar() {
   const t = useT();
   const lang = useLang();
   const journal = articlePath(lang);
-  const navLinks = NAV_LINKS.map(({ page, label }) => ({ label, href: page === "journal" ? journal : pagePath(page, lang) }));
+  const navLinks: { label: string; href: string; color?: string }[] = NAV_LINKS.map(({ page, label }) => ({ label, href: page === "journal" ? journal : pagePath(page, lang) }));
   // The shop downstairs (The Butter Club at Red Bistro), before Contact
   const shop = shopOf(tenant);
   const home = pagePath("home", lang);
   // On the shop's own page the wordmark is the shop, and the link leads back up to the bistro
   const onShop = !!shop && pathname.replace(/\/$/, "") === shopPath(shop, lang);
   if (shop) {
-    const link = onShop ? { label: displayName(tenant?.name ?? ""), href: home } : { label: shop.name, href: shopPath(shop, lang) };
+    // Each in its own colour: the bistro's red on the shop's page, the shop's butter yellow elsewhere
+    const link = onShop
+      ? { label: displayName(tenant?.name ?? ""), href: home, color: tenant?.mainColor || undefined }
+      : { label: shop.name, href: shopPath(shop, lang), color: SHOP_COLOR };
     navLinks.splice(navLinks.length - 1, 0, link);
   }
   const wordmark = onShop ? shop.name.toLowerCase() : brandName;
@@ -76,13 +79,13 @@ export default function Navbar() {
         <div className="h-full grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6">
           {/* Desktop: page links on the left */}
           <ul className="hidden lg:flex items-center gap-6 justify-self-start">
-            {navLinks.map(({ href, label }) => (
+            {navLinks.map(({ href, label, color }) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={isActive(href) ? "page" : undefined}
                   className="hs-ui hs-nav-link text-[1rem]"
-                  style={{ color: "var(--pen)" }}
+                  style={{ color: color || "var(--pen)" }}
                 >
                   {t(label)}
                 </Link>
@@ -153,13 +156,13 @@ export default function Navbar() {
 
         <nav aria-label={t("Main navigation menu")} className="flex-1 overflow-y-auto hos-gutter pt-10 pb-8 flex flex-col">
           <ul className="flex flex-col">
-            {navLinks.map(({ href, label }, i) => (
+            {navLinks.map(({ href, label, color }, i) => (
               <li key={href} className="hos-menu-item" style={{ "--i": i } as React.CSSProperties}>
                 <Link
                   href={href}
                   aria-current={isActive(href) ? "page" : undefined}
                   className="hs-display hs-nav-link inline-block lowercase py-1 leading-[1.15]"
-                  style={{ color: "var(--pen)" }}
+                  style={{ color: color || "var(--pen)" }}
                   onClick={toggleMenu}
                 >
                   {t(label)}
