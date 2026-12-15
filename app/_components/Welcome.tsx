@@ -279,11 +279,11 @@ export default function Welcome({
                           <SocialIcons tenant={branch} className="mt-2.5" iconClassName="w-3.5 h-3.5" />
                           {shop && (bakeryHours || (shopAccounts && buildSocials(shopAccounts).length > 0)) && (
                             <div className="mt-3">
-                              <a href={shopHref} onClick={toShop} className="block text-[0.78rem] leading-snug text-gray-500 hover:opacity-70 transition-opacity">
-                                <span className="italic text-[0.9rem]" style={{ color: SHOP_COLOR }}>
+                              <a href={shopHref} onClick={toShop} className="block hover:opacity-70 transition-opacity">
+                                <span className="block italic text-[1rem] whitespace-nowrap" style={{ color: SHOP_COLOR }}>
                                   {shop.name.replace(/^the\s+/i, "").toLowerCase()}
                                 </span>
-                                {bakeryHours && <> {endSentence(`Open ${bakeryHours}`)}</>}
+                                {bakeryHours && <span className="block text-[0.78rem] leading-snug text-gray-500 mt-0.5">{endSentence(`Open ${bakeryHours}`)}</span>}
                               </a>
                               <SocialIcons tenant={shopAccounts} className="mt-2" iconClassName="w-3.5 h-3.5" />
                             </div>

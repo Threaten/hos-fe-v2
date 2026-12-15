@@ -69,13 +69,13 @@ export function BranchEntry({ tenant, isCurrent, socials = false }: { tenant: Te
       {socials && <SocialIcons tenant={tenant} className="mt-4 self-start" iconClassName="w-4 h-4" />}
       {shop && (bakeryHours || shopHasAccounts) ? (
         <div className="mt-5 self-start">
-          <a href={`${home}${shopPath(shop, lang)}`} className="block text-[1rem] leading-snug hover:opacity-70 transition-opacity duration-300">
-            <span className="hs-ui" style={{ color: SHOP_COLOR }}>{shopName}</span>
+          {/* The shop's name as big as the branch's, on its own line; its hours under it */}
+          <a href={`${home}${shopPath(shop, lang)}`} className="block hover:opacity-70 transition-opacity duration-300">
+            <span className="hs-title block whitespace-nowrap" style={{ color: SHOP_COLOR }}>{shopName}</span>
             {bakeryHours && (
-              <>
-                {" "}
-                <span style={{ color: "var(--ink-soft)" }}>{endSentence(t("Open {hours}", { hours: bakeryHours }))}</span>
-              </>
+              <span className="block mt-1.5 text-[1rem] leading-snug" style={{ color: "var(--ink-soft)" }}>
+                {endSentence(t("Open {hours}", { hours: bakeryHours }))}
+              </span>
             )}
           </a>
           {shopHasAccounts && <SocialIcons tenant={shopAccounts} className="mt-3" iconClassName="w-4 h-4" />}
