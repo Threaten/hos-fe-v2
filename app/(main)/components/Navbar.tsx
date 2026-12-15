@@ -182,7 +182,7 @@ export default function Navbar() {
               <ul className="flex flex-col gap-7">
                 {branches.map((b) => (
                   <li key={b.id}>
-                    <BranchEntry tenant={b} isCurrent={tenant?.id === b.id} />
+                    <BranchEntry tenant={b} isCurrent={tenant?.id === b.id} socials />
                   </li>
                 ))}
               </ul>

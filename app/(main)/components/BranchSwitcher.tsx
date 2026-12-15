@@ -34,7 +34,7 @@ export function BranchEntry({ tenant, isCurrent, socials = false }: { tenant: Te
   const color = tenant.mainColor || "var(--pen)";
   const bakeryHours = shopHours(shop, lang);
   const shopName = shop ? shop.name.replace(/^the\s+/i, "").toLowerCase() : "";
-  // The shop's own accounts, under its line (footer only)
+  // The shop's own accounts, under its line
   const shopAccounts = shop ? ({ name: shop.name, instagram: shop.instagram, threads: shop.threads } as Tenant) : null;
   const shopHasAccounts = socials && !!shopAccounts && buildSocials(shopAccounts).length > 0;
   return (
@@ -138,8 +138,8 @@ export default function BranchSwitcher() {
           <p className="hs-label mb-6 lg:mb-0">{t("Our homes")}</p>
           <ul className="hs-main grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-0">
             {tenants.map((t) => (
-              <li key={t.id} className="grid grid-rows-subgrid row-span-5 pb-9 last:pb-0 sm:pb-9">
-                <BranchEntry tenant={t} isCurrent={current?.id === t.id} />
+              <li key={t.id} className="grid grid-rows-subgrid row-span-6 pb-9 last:pb-0 sm:pb-9">
+                <BranchEntry tenant={t} isCurrent={current?.id === t.id} socials />
               </li>
             ))}
           </ul>
