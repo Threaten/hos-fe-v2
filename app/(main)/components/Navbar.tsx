@@ -52,7 +52,7 @@ export default function Navbar() {
   const shopLogo = onShop ? resolveBackendMediaUrl(shop.logo) : "";
   const mark = shopLogo ? (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={shopLogo} alt={shop!.name} className="block h-[2.1rem] lg:h-[2.4rem] w-auto" />
+    <img src={shopLogo} alt={shop!.name} className="block h-[2.1rem] lg:h-[2.4rem] w-auto brightness-0" />
   ) : (
     wordmark
   );

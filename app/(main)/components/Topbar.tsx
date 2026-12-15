@@ -3,12 +3,20 @@
 import { tidyBreaks } from "@/app/utils/keepNames";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang } from "@/app/i18n/useT";
+import { usePathname } from "next/navigation";
+import { shopOf, shopPath } from "@/app/utils/shopPaths";
 
-/** Announcement strip in the branch colour, when the CMS has one switched on */
+/**
+ * Announcement strip in the branch colour, when the CMS has one switched on. On the page of the
+ * shop downstairs (The Butter Club) the shop's own announcement shows instead of the branch's.
+ */
 export default function Topbar() {
   const { tenant } = useTenant();
   const lang = useLang();
-  const notification = tenant?.topbarNotification;
+  const pathname = usePathname();
+  const shop = shopOf(tenant);
+  const onShop = !!shop && pathname.replace(/\/$/, "") === shopPath(shop, lang);
+  const notification = onShop ? shop.topbar : tenant?.topbarNotification;
   // On /vi the Vietnamese message from the CMS wins; without one, the English message
   // (already run through vi.json by the branch context) is shown
   const message = (lang === "vi" && notification?.messageVi?.trim()) || notification?.message;

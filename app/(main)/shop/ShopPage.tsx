@@ -10,11 +10,11 @@ import { buildShopJsonLd, shopOf } from "@/app/utils/shop";
 import { shopBakes } from "@/app/utils/shopPaths";
 
 /**
- * The shop's own colours (owner 2026-12-15): its logo is butter-cream ink on black, so the whole
- * page, header and footer included, turns dark with cream ink while it is open. html:root outranks
- * the branch colour the layout sets on :root.
+ * The shop's own colours (owner 2026-12-15): white paper and black ink, header and footer included,
+ * while its page is open, with its logo in black. html:root outranks the branch colour the layout
+ * sets on :root.
  */
-const SHOP_THEME = `html:root{color-scheme:dark;--paper:oklch(16.5% 0.006 75);--paper-2:oklch(21% 0.008 75);--ink:oklch(93% 0.045 92);--ink-soft:oklch(80% 0.035 88);--ink-faint:oklch(64% 0.025 85);--color-main:oklch(91% 0.075 92)}`;
+const SHOP_THEME = `html:root{--paper:oklch(99.2% 0.002 90);--paper-2:oklch(96.5% 0.003 90);--ink:oklch(17% 0.004 75);--ink-soft:oklch(42% 0.004 75);--ink-faint:oklch(58% 0.004 75);--color-main:oklch(17% 0.004 75)}`;
 
 /**
  * The shop downstairs (The Butter Club): a landing page. Who it is and where, the kinds of bakes it
@@ -59,7 +59,7 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
           <h1 id="shop-heading" className="hs-hero animate-rise">
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} alt={shop.name} className="block h-auto w-[min(100%,46rem)]" />
+              <img src={logo} alt={shop.name} className="block h-auto w-[min(100%,46rem)] brightness-0" />
             ) : (
               shop.name.toLowerCase()
             )}

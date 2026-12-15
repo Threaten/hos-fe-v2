@@ -295,6 +295,11 @@ const GET_TENANTS = `
             url
             alt
           }
+          topbar {
+            enabled
+            message
+            messageVi
+          }
         }
         mainColor
         status
@@ -409,6 +414,11 @@ const GET_TENANT = `
           logo {
             url
             alt
+          }
+          topbar {
+            enabled
+            message
+            messageVi
           }
         }
         mainColor
@@ -819,6 +829,8 @@ export interface TenantShop {
   hours?: string | null;
   hoursVi?: string | null;
   logo?: CmsMedia | null;
+  /** The shop's own announcement bar, on its page instead of the branch's */
+  topbar?: { enabled?: boolean | null; message?: string | null; messageVi?: string | null } | null;
   photos?: CmsMedia[] | null;
   threads?: string | null;
   instagram?: string | null;
