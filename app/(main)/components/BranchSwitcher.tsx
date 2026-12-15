@@ -20,59 +20,46 @@ export function useBranches() {
 }
 
 /**
- * One branch: name in its own colour, hours, address, phone.
+ * One branch: name in its own colour (with its shop downstairs, "red bistro x butter club"), hours, address, phone.
  * Uses four subgrid rows so each field lines up with the same field of the
  * neighbouring branches; the parent <li> must be a subgrid spanning >= 4 rows.
  */
 export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: boolean }) {
   const t = useT();
+  const lang = useLang();
+  const shop = shopOf(tenant);
+  const home = getTenantUrl(tenant.domain);
+  const color = tenant.mainColor || "var(--pen)";
   return (
-    <a
-      href={getTenantUrl(tenant.domain)}
-      className="group grid grid-rows-subgrid row-span-4 content-start"
-      aria-current={isCurrent ? "true" : undefined}
-    >
+    <div className="grid grid-rows-subgrid row-span-4 content-start" aria-current={isCurrent ? "true" : undefined}>
       <span className="flex flex-wrap items-baseline gap-x-3 mb-2">
-        <span
-          className="hs-title [overflow-wrap:anywhere] group-hover:opacity-70 transition-opacity duration-300"
-          style={{ color: tenant.mainColor || "var(--pen)" }}
-        >
-          {tenant.name.toLowerCase()}
+        <span className="hs-title [overflow-wrap:anywhere]" style={{ color }}>
+          <a href={home} className="hover:opacity-70 transition-opacity duration-300">
+            {tenant.name.toLowerCase()}
+          </a>
+          {shop && (
+            <>
+              <span style={{ color: "var(--ink-faint)" }}> x </span>
+              <a href={`${home}${shopPath(shop, lang)}`} className="hover:opacity-70 transition-opacity duration-300">
+                {shop.name.replace(/^the\s+/i, "").toLowerCase()}
+              </a>
+            </>
+          )}
         </span>
         {isCurrent && <span className="hs-label">{t("you are here")}</span>}
       </span>
-      <span className="hs-ui block mb-1.5" style={{ color: "var(--ink-soft)" }}>
-        <OpeningStatus branch={tenant} showHours />
-      </span>
-      <span className="block text-[1rem] leading-snug" style={{ color: "var(--ink)" }}>
-        {tenant.address && <AddressText text={tenant.address} />}
-      </span>
-      <span className="block text-[1rem]" style={{ color: "var(--ink-soft)" }}>
-        {tenant.phone}
-      </span>
-    </a>
-  );
-}
-
-/**
- * The shop downstairs of a branch (The Butter Club under Red Bistro), on its own row under the
- * branch so the rows of neighbouring branches stay aligned; an empty row for the others.
- */
-export function ShopEntry({ tenant }: { tenant: Tenant }) {
-  const lang = useLang();
-  const t = useT();
-  const shop = shopOf(tenant);
-  if (!shop) return <span aria-hidden="true" />;
-  const kind = (lang === "vi" ? shop.kindVi : shop.kind) || t("The bakery downstairs");
-  return (
-    <a href={`${getTenantUrl(tenant.domain)}${shopPath(shop, lang)}`} className="group block mt-4 self-start">
-      <span className="hs-ui block group-hover:opacity-70 transition-opacity duration-300" style={{ color: tenant.mainColor || "var(--pen)" }}>
-        {shop.name.toLowerCase()}
-      </span>
-      <span className="block text-[0.9375rem]" style={{ color: "var(--ink-soft)" }}>
-        {kind.toLowerCase()}
-      </span>
-    </a>
+      <a href={home} className="grid grid-rows-subgrid row-span-3 content-start hover:opacity-70 transition-opacity duration-300">
+        <span className="hs-ui block mb-1.5" style={{ color: "var(--ink-soft)" }}>
+          <OpeningStatus branch={tenant} showHours />
+        </span>
+        <span className="block text-[1rem] leading-snug" style={{ color: "var(--ink)" }}>
+          {tenant.address && <AddressText text={tenant.address} />}
+        </span>
+        <span className="block text-[1rem]" style={{ color: "var(--ink-soft)" }}>
+          {tenant.phone}
+        </span>
+      </a>
+    </div>
   );
 }
 
@@ -127,9 +114,8 @@ export default function BranchSwitcher() {
           <p className="hs-label mb-6 lg:mb-0">{t("Our homes")}</p>
           <ul className="hs-main grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-0">
             {tenants.map((t) => (
-              <li key={t.id} className="grid grid-rows-subgrid row-span-5 pb-9 last:pb-0 sm:pb-9">
+              <li key={t.id} className="grid grid-rows-subgrid row-span-4 pb-9 last:pb-0 sm:pb-9">
                 <BranchEntry tenant={t} isCurrent={current?.id === t.id} />
-                <ShopEntry tenant={t} />
               </li>
             ))}
           </ul>

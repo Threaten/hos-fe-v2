@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTenant } from "@/app/contexts/TenantContext";
 import OpeningStatus from "@/app/components/OpeningStatus";
-import BranchSwitcher, { BranchEntry, ShopEntry, useBranches } from "./BranchSwitcher";
+import BranchSwitcher, { BranchEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import LanguageMenu from "./LanguageMenu";
@@ -183,7 +183,6 @@ export default function Navbar() {
                 {branches.map((b) => (
                   <li key={b.id}>
                     <BranchEntry tenant={b} isCurrent={tenant?.id === b.id} />
-                    <ShopEntry tenant={b} />
                   </li>
                 ))}
               </ul>
