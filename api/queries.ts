@@ -291,6 +291,10 @@ const GET_TENANTS = `
           slug
           kind
           kindVi
+          logo {
+            url
+            alt
+          }
         }
         mainColor
         status
@@ -402,6 +406,10 @@ const GET_TENANT = `
           slug
           kind
           kindVi
+          logo {
+            url
+            alt
+          }
         }
         mainColor
         status
@@ -810,16 +818,17 @@ export interface TenantShop {
   introVi?: CmsRichText;
   hours?: string | null;
   hoursVi?: string | null;
+  logo?: CmsMedia | null;
   photos?: CmsMedia[] | null;
   threads?: string | null;
   instagram?: string | null;
   noNews?: string | null;
   noNewsVi?: string | null;
   /** The day's bakes, typed in by the staff (CMS "Today's bakes"); shown for two days */
-  today?: {
-    date?: string | null;
-    items?: { id?: string; name?: string | null; nameVi?: string | null; price?: string | null }[] | null;
-  } | null;
+  /** The kinds of bakes the shop makes (CMS "Our bakes"), in its order */
+  bakes?:
+    | { id?: string; nameVi?: string | null; name?: string | null; price?: string | null; noteVi?: string | null; note?: string | null; photo?: CmsMedia | null }[]
+    | null;
   metaTitle?: string | null;
   metaTitleVi?: string | null;
   metaDescription?: string | null;

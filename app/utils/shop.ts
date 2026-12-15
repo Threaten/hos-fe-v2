@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { API_URL } from "@/app/utils/constants";
 import type { Tenant } from "@/api/queries";
 import type { Lang } from "@/app/i18n/translate";
 import { getTenantBaseUrl } from "@/app/utils/seo";
@@ -7,27 +6,13 @@ import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { plainText } from "@/app/components/CmsText";
 
 /**
- * The shop downstairs (owner 2026-12-15: The Butter Club, the bakery under Red Bistro): one page
- * on the branch site, /<slug> in English and /vi/<slug> in Vietnamese. Its bakes change with the
- * day, so the page shows the shop's latest Threads posts (CMS "Shop posts", copied hourly by the
- * SEO agent's threads-fetch.mjs) instead of a menu.
+ * The shop downstairs (owner 2026-12-15: The Butter Club, the bakery under Red Bistro): a landing
+ * page on the branch site, /<slug> in English and /vi/<slug> in Vietnamese, with its bakes (CMS
+ * "Our bakes") and photos. Nothing is copied from its social accounts.
  */
 
-export { FRESH_DAYS, parseShopPath, shopOf, shopPath, type ShopPost } from "./shopPaths";
-import { shopOf, shopPath, type ShopPost } from "./shopPaths";
-
-export async function fetchShopPostsServer(branchId: string, limit = 6): Promise<ShopPost[]> {
-  try {
-    const res = await fetch(
-      `${API_URL}/api/shop-posts?where[branch][equals]=${branchId}&where[hidden][not_equals]=true&sort=-postedAt&limit=${limit}&depth=1`,
-      { next: { revalidate: 300 } },
-    );
-    if (!res.ok) return [];
-    return ((await res.json())?.docs ?? []) as ShopPost[];
-  } catch {
-    return [];
-  }
-}
+export { parseShopPath, shopOf, shopPath } from "./shopPaths";
+import { shopOf, shopPath } from "./shopPaths";
 
 const clamp = (text: string, max = 160) => (text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, "")}…` : text);
 

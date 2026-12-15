@@ -14,6 +14,7 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
 import { shopOf, shopPath } from "@/app/utils/shopPaths";
 import { displayName } from "@/app/utils/tenantServer";
+import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { pagePath, type PageKey } from "@/app/i18n/pages";
 
 
@@ -47,6 +48,14 @@ export default function Navbar() {
     navLinks.splice(navLinks.length - 1, 0, link);
   }
   const wordmark = onShop ? shop.name.toLowerCase() : brandName;
+  // The shop's own logo in place of its name, on its page
+  const shopLogo = onShop ? resolveBackendMediaUrl(shop.logo) : "";
+  const mark = shopLogo ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={shopLogo} alt={shop!.name} className="block h-[2.1rem] lg:h-[2.4rem] w-auto" />
+  ) : (
+    wordmark
+  );
 
   // Close the mobile menu on navigation and lock page scroll while it is open
   useEffect(() => setIsMenuOpen(false), [pathname]);
@@ -88,7 +97,7 @@ export default function Navbar() {
             style={{ color: "var(--pen)" }}
             aria-label={t("{name} home", { name: wordmark })}
           >
-            {wordmark}
+            {mark}
           </Link>
 
           <div className="justify-self-end flex items-center gap-6">
@@ -133,7 +142,7 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between hos-gutter shrink-0" style={{ height: "var(--header-h)" }}>
           <Link href={onShop ? shopPath(shop, lang) : home} className="text-[1.75rem] leading-none tracking-[-0.045em]" style={{ color: "var(--pen)" }} onClick={toggleMenu}>
-            {wordmark}
+            {mark}
           </Link>
           <button onClick={toggleMenu} className="hs-icon-btn !w-9 !h-9" aria-label={t("Close menu")}>
             <svg viewBox="0 0 16 16" className="w-4 h-4 rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

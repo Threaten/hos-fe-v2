@@ -7,17 +7,6 @@ import type { Lang } from "@/app/i18n/translate";
  * No server code here, so client components (the branch list on houseofsenses.vn) can use it.
  */
 
-/** A post older than this no longer counts as "today's bakes" */
-export const FRESH_DAYS = 5;
-
-export interface ShopPost {
-  id: string;
-  text?: string | null;
-  images?: CmsMedia[] | null;
-  postedAt: string;
-  permalink?: string | null;
-}
-
 /** The branch's shop, when its page is switched on */
 export function shopOf(tenant: Pick<Tenant, "shop"> | null | undefined): (TenantShop & { slug: string; name: string }) | null {
   const shop = tenant?.shop;
@@ -39,31 +28,19 @@ export function parseShopPath(tenant: Pick<Tenant, "shop" | "vi">, slug: string[
 }
 
 
-/** The day in Saigon (YYYY-MM-DD) of a time */
-const saigonDay = (t: Date | string) =>
-  new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
-
-export interface TodaysBakes {
-  /** true when dated today, false when dated yesterday */
-  today: boolean;
-  date: string;
-  items: { key: string; name: string; price?: string }[];
+export interface ShopBake {
+  key: string;
+  name: string;
+  note?: string;
+  price?: string;
+  photo?: CmsMedia | null;
 }
 
-/**
- * The bakes typed in under "Today's bakes", in the page's language: shown on the day they are
- * dated and the next day (a late update still counts), never older ones.
- */
-export function todaysBakes(shop: Pick<TenantShop, "today"> | null | undefined, lang: Lang, now = new Date()): TodaysBakes | null {
-  const date = shop?.today?.date;
-  const items = (shop?.today?.items ?? []).flatMap((it, i) => {
+/** The shop's bakes (CMS "Our bakes") in the page's language; English falls back to the Vietnamese */
+export function shopBakes(shop: Pick<TenantShop, "bakes"> | null | undefined, lang: Lang): ShopBake[] {
+  return (shop?.bakes ?? []).flatMap((it, i) => {
     const name = (lang === "vi" ? it.nameVi : it.name || it.nameVi)?.trim();
-    return name ? [{ key: it.id || String(i), name, price: it.price?.trim() || undefined }] : [];
+    const note = (lang === "vi" ? it.noteVi : it.note || it.noteVi)?.trim();
+    return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photo: it.photo }] : [];
   });
-  if (!date || !items.length) return null;
-  const day = saigonDay(date);
-  const today = saigonDay(now);
-  const yesterday = saigonDay(new Date(now.getTime() - 86_400_000));
-  if (day !== today && day !== yesterday) return null;
-  return { today: day === today, date, items };
 }

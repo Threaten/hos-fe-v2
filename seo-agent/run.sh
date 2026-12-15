@@ -33,11 +33,9 @@ if [ -n "${META_PAGE_TOKEN:-}" ]; then
   mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
   flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/meta-fetch.mjs" >>"$HOME_DIR/logs/meta-fetch.log" 2>&1 || true
 fi
-# The shop downstairs (The Butter Club): its Threads posts into the CMS "Shop posts" (no AI, a few seconds)
-if [ -n "${THREADS_TOKEN:-}" ]; then
-  mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
-  flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/threads-fetch.mjs" >>"$HOME_DIR/logs/threads-fetch.log" 2>&1 || true
-fi
+# The shop downstairs (The Butter Club) is a landing page of its bakes and photos, typed in the CMS:
+# nothing is copied from its Threads any more (owner 2026-12-15). tools/threads-fetch.mjs stays
+# for the record and is not run.
 if [ "$MODE" = social ]; then
   waiting="$(node "$KIT/tools/social.mjs" list 2>/dev/null | sed -n 's/^\([0-9][0-9]*\) new of .*/\1/p')"
   [ "${waiting:-0}" -gt 0 ] || exit 0
