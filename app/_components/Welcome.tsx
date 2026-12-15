@@ -1,6 +1,8 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
-import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
+import SocialIcons from "@/app/(main)/components/SocialIcons";
+import { buildSocials } from "@/app/(main)/components/InstagramEmbed";
 import OpeningStatus from "@/app/components/OpeningStatus";
 import Image from "next/image";
 import SkeletonImage from "@/app/components/SkeletonImage";
@@ -233,58 +235,62 @@ export default function Welcome({
                   aria-label="Our restaurants"
                   className={`absolute w-full mt-0 bg-white rounded-3xl border border-gray-300 shadow-xl overflow-hidden z-10 ${isDropdownOpen ? "" : "hidden"}`}
                 >
-                    {branches.map((branch, index) => (
-                      <React.Fragment key={branch.name}>
-                      <a
-                        href={`${tenantSiteUrl(branch.domain)}/`}
-                        onClick={(e) => {
-                          // Use the current host (e.g. *.localhost in development)
-                          e.preventDefault();
-                          setSelectedBranch(branch.name.toLowerCase());
-                          setIsDropdownOpen(false);
-                          window.location.href = getTenantUrl(branch.domain);
-                        }}
-                        className={`w-full px-6 py-3 text-left italic text-black hover:bg-gray-100 transition-colors flex items-center gap-3 ${
-                          index !== branches.length - 1
-                            ? "border-b border-gray-300"
-                            : ""
-                        }`}
-                      >
-                        <div className="flex flex-col w-full">
-                          <span className="text-[1rem]">
-                            {branch.name.toLowerCase()}
-                          </span>
-                          <OpeningStatus
-                            branch={branch}
-                            variant="status"
-                            className="text-[0.8rem] not-italic text-gray-600 mt-0.5"
-                          />
-                          {branch.address && (
-                            <span className="text-[0.78rem] text-gray-500 not-italic">
-                              {branch.address}
-                            </span>
+                    {branches.map((branch, index) => {
+                      // As in the site footer: "red bistro x butter club", the branch's status, address and
+                      // accounts, then the shop's line (its hours) and its own accounts
+                      const shop = shopOf(branch);
+                      const home = `${tenantSiteUrl(branch.domain)}/`;
+                      const shopHref = shop ? `${tenantSiteUrl(branch.domain)}${shopPath(shop, "en")}` : "";
+                      const go = (e: React.MouseEvent, local: string) => {
+                        // Use the current host (e.g. *.localhost in development)
+                        e.preventDefault();
+                        setIsDropdownOpen(false);
+                        window.location.href = local;
+                      };
+                      const toHome = (e: React.MouseEvent) => {
+                        setSelectedBranch(branch.name.toLowerCase());
+                        go(e, getTenantUrl(branch.domain));
+                      };
+                      const toShop = (e: React.MouseEvent) => go(e, `${getTenantUrl(branch.domain)}${shopPath(shop!, "en")}`);
+                      const bakeryHours = shopHours(shop, "en");
+                      const shopAccounts = shop ? ({ name: shop.name, instagram: shop.instagram, threads: shop.threads } as typeof branch) : null;
+                      return (
+                        <div
+                          key={branch.name}
+                          className={`px-6 py-4 text-left text-black ${index !== branches.length - 1 ? "border-b border-gray-300" : ""}`}
+                        >
+                          <p className="italic text-[1rem]">
+                            <a href={home} onClick={toHome} className="hover:opacity-70 transition-opacity" style={{ color: branch.mainColor || undefined }}>
+                              {branch.name.toLowerCase()}
+                            </a>
+                            {shop && (
+                              <>
+                                <span className="text-gray-400"> x </span>
+                                <a href={shopHref} onClick={toShop} className="hover:opacity-70 transition-opacity" style={{ color: SHOP_COLOR }}>
+                                  {shop.name.replace(/^the\s+/i, "").toLowerCase()}
+                                </a>
+                              </>
+                            )}
+                          </p>
+                          <a href={home} onClick={toHome} className="flex flex-col hover:opacity-70 transition-opacity">
+                            <OpeningStatus branch={branch} variant="status" className="text-[0.8rem] text-gray-600 mt-0.5" />
+                            {branch.address && <span className="text-[0.78rem] text-gray-500">{branch.address}</span>}
+                          </a>
+                          <SocialIcons tenant={branch} className="mt-2.5" iconClassName="w-3.5 h-3.5" />
+                          {shop && (bakeryHours || (shopAccounts && buildSocials(shopAccounts).length > 0)) && (
+                            <div className="mt-3">
+                              <a href={shopHref} onClick={toShop} className="block text-[0.78rem] leading-snug text-gray-500 hover:opacity-70 transition-opacity">
+                                <span className="italic text-[0.9rem]" style={{ color: SHOP_COLOR }}>
+                                  {shop.name.replace(/^the\s+/i, "").toLowerCase()}
+                                </span>
+                                {bakeryHours && <> {endSentence(`Open ${bakeryHours}`)}</>}
+                              </a>
+                              <SocialIcons tenant={shopAccounts} className="mt-2" iconClassName="w-3.5 h-3.5" />
+                            </div>
                           )}
                         </div>
-                      </a>
-                      {/* The shop downstairs (The Butter Club), under the branch it belongs to */}
-                      {shopOf(branch) && (
-                        <a
-                          href={`${tenantSiteUrl(branch.domain)}${shopPath(shopOf(branch)!, "en")}`}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            setIsDropdownOpen(false);
-                            window.location.href = `${getTenantUrl(branch.domain)}${shopPath(shopOf(branch)!, "en")}`;
-                          }}
-                          className={`w-full px-6 pl-10 py-2.5 text-left italic text-black hover:bg-gray-100 transition-colors flex flex-col border-t border-gray-300 ${index !== branches.length - 1 ? "border-b" : ""}`}
-                        >
-                          <span className="text-[0.95rem]">{shopOf(branch)!.name.toLowerCase()}</span>
-                          <span className="text-[0.78rem] text-gray-500 not-italic">
-                            {(shopOf(branch)!.kind || "The bakery downstairs").toLowerCase()}, {branch.name.toLowerCase()}
-                          </span>
-                        </a>
-                      )}
-                      </React.Fragment>
-                    ))}
+                      );
+                    })}
                 </nav>
               </div>
             </div>
