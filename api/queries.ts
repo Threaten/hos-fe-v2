@@ -293,6 +293,8 @@ const GET_TENANTS = `
           kindVi
           hours
           hoursVi
+          instagram
+          threads
           logo {
             url
             alt
@@ -415,6 +417,8 @@ const GET_TENANT = `
           kindVi
           hours
           hoursVi
+          instagram
+          threads
           logo {
             url
             alt
