@@ -28,7 +28,7 @@ export default function ShopTeaser({ shop }: { shop: TenantShop & { slug: string
       <h2 className="hs-label mb-8 lg:mb-0">
         <span className="hs-rail-sticky block">{kind}</span>
       </h2>
-      <div className="hs-main grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] gap-x-10 gap-y-6 items-center" data-reveal>
+      <div className="hs-main grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] gap-x-10 gap-y-6 items-center" data-reveal>
         <div>
           <p id="shop-teaser" className="hs-title">
             {tenant?.name && (
@@ -48,8 +48,9 @@ export default function ShopTeaser({ shop }: { shop: TenantShop & { slug: string
           </Link>
         </div>
         {photo && (
-          <Link href={href} className="block" aria-label={shop.name}>
-            <Tile src={photo.src} alt={photo.alt} aspect="4 / 5" sizes="(max-width: 768px) 92vw, 18rem" />
+          // A small landscape photo, on phones too
+          <Link href={href} className="block w-full max-w-[20rem]" aria-label={shop.name}>
+            <Tile src={photo.src} alt={photo.alt} aspect="3 / 2" sizes="20rem" />
           </Link>
         )}
       </div>
