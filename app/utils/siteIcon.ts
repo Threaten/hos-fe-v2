@@ -25,11 +25,14 @@ export function logoVersion(logo: Logo): string {
   return (hash >>> 0).toString(36);
 }
 
-/** Metadata `icons` pointing at /api/icon, or nothing when there is no logo. */
-export function siteIcons(logo: Logo): Metadata["icons"] | undefined {
+/**
+ * Metadata `icons` pointing at /api/icon, or nothing when there is no logo. With `shop`, the icon
+ * of the shop downstairs' page (The Butter Club): its own logo, in its cream on black.
+ */
+export function siteIcons(logo: Logo, { shop = false }: { shop?: boolean } = {}): Metadata["icons"] | undefined {
   const v = logoVersion(logo);
   if (!v) return undefined;
-  const at = (size: number) => `/api/icon?s=${size}&v=${v}`;
+  const at = (size: number) => `/api/icon?s=${size}&v=${v}${shop ? "&shop=1" : ""}`;
   return {
     icon: [
       { url: at(48), sizes: "48x48", type: "image/png" },
@@ -41,8 +44,8 @@ export function siteIcons(logo: Logo): Metadata["icons"] | undefined {
   };
 }
 
-/** The raw logo for a request's host: the branch's on a subdomain, the group's otherwise. */
-export async function logoForHost(host: string): Promise<string | null> {
+/** The raw logo for a request's host: the branch's on a subdomain, the group's otherwise; with `shop`, the branch's shop's logo. */
+export async function logoForHost(host: string, shop = false): Promise<string | null> {
   const name = host.split(":")[0];
   const parts = name.split(".");
   const isLocal = name.endsWith("localhost");
@@ -50,11 +53,12 @@ export async function logoForHost(host: string): Promise<string | null> {
   try {
     if (sub && sub !== "www" && sub !== "admin") {
       const res = await fetch(
-        `${API_URL}/api/tenants?where[domain][equals]=${encodeURIComponent(sub)}&depth=1&limit=1&select[logo]=true`,
+        `${API_URL}/api/tenants?where[domain][equals]=${encodeURIComponent(sub)}&depth=1&limit=1&select[${shop ? "shop" : "logo"}]=true`,
         { next: { revalidate: 60 } },
       );
       if (!res.ok) return null;
-      const logo = (await res.json())?.docs?.[0]?.logo as Logo;
+      const doc = (await res.json())?.docs?.[0];
+      const logo = (shop ? doc?.shop?.logo : doc?.logo) as Logo;
       return resolveBackendMediaUrl(logo) || null;
     }
     const res = await fetch(`${API_URL}/api/globals/home-information?depth=1`, { next: { revalidate: 300 } });

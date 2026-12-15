@@ -1,3 +1,4 @@
+import { siteIcons } from "@/app/utils/siteIcon";
 import type { Metadata } from "next";
 import type { Tenant } from "@/api/queries";
 import type { Lang } from "@/app/i18n/translate";
@@ -44,6 +45,8 @@ export function buildShopMetadata(tenant: Tenant, lang: Lang): Metadata {
         : undefined,
     },
     openGraph: { title, description, url, type: "website", ...(image ? { images: [{ url: image, alt: shop.name }] } : {}) },
+    // The shop's own logo in the browser tab
+    ...(siteIcons(shop.logo, { shop: true }) ? { icons: siteIcons(shop.logo, { shop: true }) } : {}),
   };
 }
 

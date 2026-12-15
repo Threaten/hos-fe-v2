@@ -51,7 +51,8 @@ export async function generateMetadata({
   } else {
     metadata = buildTenantMetadata(tenant, path?.[0] ?? '')
   }
-  // The branch's own logo as its tab icon (app/utils/siteIcon.ts)
+  // The branch's own logo as its tab icon (app/utils/siteIcon.ts); the shop's page sets its own
+  if (metadata.icons) return metadata
   const icons = siteIcons(tenant.logo)
   return icons ? { ...metadata, icons } : metadata
 }
