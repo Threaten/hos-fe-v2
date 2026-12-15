@@ -7,7 +7,7 @@ import { fetchTenants, type Tenant } from "@/api/queries";
 import { getTenantUrl } from "@/app/utils/domain";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang, useT } from "@/app/i18n/useT";
-import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_COLOR, shopOf, shopPath } from "@/app/utils/shopPaths";
 
 
 /** Shared list of branches, fetched once per page */
@@ -40,7 +40,7 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
           {shop && (
             <>
               <span style={{ color: "var(--ink-faint)" }}> x </span>
-              <a href={`${home}${shopPath(shop, lang)}`} className="hover:opacity-70 transition-opacity duration-300">
+              <a href={`${home}${shopPath(shop, lang)}`} className="hover:opacity-70 transition-opacity duration-300" style={{ color: SHOP_COLOR }}>
                 {shop.name.replace(/^the\s+/i, "").toLowerCase()}
               </a>
             </>

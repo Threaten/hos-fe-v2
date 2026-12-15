@@ -44,3 +44,6 @@ export function shopBakes(shop: Pick<TenantShop, "bakes"> | null | undefined, la
     return name ? [{ key: it.id || String(i), name, note: note || undefined, price: it.price?.trim() || undefined, photo: it.photo }] : [];
   });
 }
+
+/** The shop's own colour in branch lists: the butter yellow of its logo, deepened so it reads on light paper */
+export const SHOP_COLOR = "oklch(66% 0.135 78)";

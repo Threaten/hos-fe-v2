@@ -15,7 +15,7 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { keepNames } from "@/app/utils/keepNames";
 import { articlePath } from "@/app/utils/articles";
 import { pagePath } from "@/app/i18n/pages";
-import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_COLOR, shopOf, shopPath } from "@/app/utils/shopPaths";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
 import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
 import { useShopPage } from "../shop/useShopPage";
@@ -197,7 +197,7 @@ const Footer: React.FC = () => {
                         {shopOf(t) && (
                           <>
                             <span style={{ color: "var(--ink-faint)" }}> x </span>
-                            {shopOf(t)!.name.replace(/^the\s+/i, "").toLowerCase()}
+                            <span style={{ color: SHOP_COLOR }}>{shopOf(t)!.name.replace(/^the\s+/i, "").toLowerCase()}</span>
                           </>
                         )}
                       </span>
