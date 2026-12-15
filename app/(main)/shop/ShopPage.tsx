@@ -34,43 +34,61 @@ export default function ShopPage({ tenant, lang, posts }: { tenant: Tenant; lang
   return (
     <div>
       <JsonLd data={buildShopJsonLd(tenant, lang)} />
-      <section className="hs-shell pt-8 md:pt-12 pb-8 md:pb-12" aria-labelledby="shop-heading">
+      {/* 1. Who and where, with the intro right under the name */}
+      <section className="hs-shell pt-8 md:pt-12" aria-labelledby="shop-heading">
         <div className="hs-main">
           <p className="hs-note mb-6">{kind}</p>
           <h1 id="shop-heading" className="hs-hero animate-rise">
             {shop.name.toLowerCase()}
           </h1>
-          <p className="hs-lead mt-8 max-w-[44ch]">
-            {address ? t("Downstairs at {name}, {address}.", { name: home, address }) : t("Downstairs at {name}.", { name: home })}
-            {hours ? <> {t("Open {hours}.", { hours })}</> : null}
-          </p>
+          <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-6 items-start">
+            <p className="hs-lead max-w-[36ch]">
+              {address ? t("Downstairs at {name}, {address}.", { name: home, address }) : t("Downstairs at {name}.", { name: home })}
+              {hours ? <> {t("Open {hours}.", { hours })}</> : null}
+            </p>
+            {hasText(intro) && <CmsText value={intro} className="richtext-content max-w-[60ch]" />}
+          </div>
         </div>
       </section>
 
-      {lead && (
-        <div className="hs-shell">
-          <div className="hs-main">
-            <Tile src={lead.src} alt={lead.alt} aspect="16 / 9" priority reveal="load" sizes="(max-width: 1024px) 96vw, 78vw" />
-          </div>
-        </div>
-      )}
-
-      {hasText(intro) && (
-        <section className="hs-shell pt-8 md:pt-12" aria-label={t("About {name}", { name: shop.name })}>
-          <div className="hs-main">
-            <CmsText value={intro} className="richtext-content max-w-[44ch]" />
+      {/* 2. Today's bakes, or a word on why there is no list yet */}
+      {bakes ? (
+        <BakesList bakes={bakes} lang={lang} />
+      ) : (
+        <section className="hs-shell pt-10 md:pt-16" aria-labelledby="shop-today">
+          <h2 id="shop-today" className="hs-label mb-8 lg:mb-0">
+            <span className="hs-rail-sticky block">{t("Today's bakes")}</span>
+          </h2>
+          <div className="hs-main" data-reveal>
+            <p className="hs-lead max-w-[44ch]">{noNews}</p>
           </div>
         </section>
       )}
 
-      {bakes && <BakesList bakes={bakes} lang={lang} />}
+      {/* 3. Photos */}
+      {lead && (
+        <section className="hs-shell pt-10 md:pt-16" aria-label={t("Photos of {name}", { name: shop.name })}>
+          <div className="hs-main">
+            <Tile src={lead.src} alt={lead.alt} aspect="16 / 9" reveal="load" sizes="(max-width: 1024px) 96vw, 78vw" />
+            {more.length > 0 && (
+              <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-3 md:gap-x-5 gap-y-8 mt-3 md:mt-5" data-reveal-stagger>
+                {more.slice(0, 6).map((img) => (
+                  <li key={img.src} data-reveal>
+                    <Tile src={img.src} alt={img.alt} aspect="15 / 16" sizes="(max-width: 1024px) 46vw, 26vw" />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
 
-      <section className="hs-shell pt-10 md:pt-16" aria-labelledby="shop-news">
+      {/* 4. News from the shop */}
+      <section className="hs-shell pt-10 md:pt-16 pb-4" aria-labelledby="shop-news">
         <h2 id="shop-news" className="hs-label mb-8 lg:mb-0">
           <span className="hs-rail-sticky block">{fresh ? t("Fresh from the oven") : t("From the shop")}</span>
         </h2>
         <div className="hs-main flex flex-col gap-10">
-          {!fresh && !bakes && <p className="hs-lead max-w-[44ch]">{noNews}</p>}
           {shown.map((post) => {
             const images = (post.images ?? []).flatMap((p, i) => toImage(p, t("{name}, photo {n}", { name: shop.name, n: String(i + 1) })) ?? []);
             return (
@@ -124,17 +142,6 @@ export default function ShopPage({ tenant, lang, posts }: { tenant: Tenant; lang
         </div>
       </section>
 
-      {more.length > 0 && (
-        <section className="hs-shell pt-10 md:pt-16 pb-4" aria-label={t("Photos of {name}", { name: shop.name })}>
-          <ul className="hs-main grid grid-cols-2 lg:grid-cols-3 gap-x-3 md:gap-x-5 gap-y-8" data-reveal-stagger>
-            {more.slice(0, 6).map((img) => (
-              <li key={img.src} data-reveal>
-                <Tile src={img.src} alt={img.alt} aspect="15 / 16" sizes="(max-width: 1024px) 46vw, 26vw" />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }
