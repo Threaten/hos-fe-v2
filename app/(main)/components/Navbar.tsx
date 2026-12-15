@@ -13,6 +13,7 @@ import LanguageMenu from "./LanguageMenu";
 import { useLang, useT } from "@/app/i18n/useT";
 import { articlePath } from "@/app/utils/articles";
 import { shopOf, shopPath } from "@/app/utils/shopPaths";
+import { displayName } from "@/app/utils/tenantServer";
 import { pagePath, type PageKey } from "@/app/i18n/pages";
 
 
@@ -38,7 +39,14 @@ export default function Navbar() {
   const navLinks = NAV_LINKS.map(({ page, label }) => ({ label, href: page === "journal" ? journal : pagePath(page, lang) }));
   // The shop downstairs (The Butter Club at Red Bistro), before Contact
   const shop = shopOf(tenant);
-  if (shop) navLinks.splice(navLinks.length - 1, 0, { label: shop.name, href: shopPath(shop, lang) });
+  const home = pagePath("home", lang);
+  // On the shop's own page the wordmark is the shop, and the link leads back up to the bistro
+  const onShop = !!shop && pathname.replace(/\/$/, "") === shopPath(shop, lang);
+  if (shop) {
+    const link = onShop ? { label: displayName(tenant?.name ?? ""), href: home } : { label: shop.name, href: shopPath(shop, lang) };
+    navLinks.splice(navLinks.length - 1, 0, link);
+  }
+  const wordmark = onShop ? shop.name.toLowerCase() : brandName;
 
   // Close the mobile menu on navigation and lock page scroll while it is open
   useEffect(() => setIsMenuOpen(false), [pathname]);
@@ -75,12 +83,12 @@ export default function Navbar() {
 
           {/* Wordmark: left on mobile, centred on desktop */}
           <Link
-            href={pagePath("home", lang)}
+            href={onShop ? shopPath(shop, lang) : home}
             className="justify-self-start lg:justify-self-center text-[1.75rem] lg:text-[2rem] leading-none tracking-[-0.045em] whitespace-nowrap transition-opacity duration-300 hover:opacity-70"
             style={{ color: "var(--pen)" }}
-            aria-label={t("{name} home", { name: brandName })}
+            aria-label={t("{name} home", { name: wordmark })}
           >
-            {brandName}
+            {wordmark}
           </Link>
 
           <div className="justify-self-end flex items-center gap-6">
@@ -124,8 +132,8 @@ export default function Navbar() {
         inert={!isMenuOpen}
       >
         <div className="flex items-center justify-between hos-gutter shrink-0" style={{ height: "var(--header-h)" }}>
-          <Link href={pagePath("home", lang)} className="text-[1.75rem] leading-none tracking-[-0.045em]" style={{ color: "var(--pen)" }} onClick={toggleMenu}>
-            {brandName}
+          <Link href={onShop ? shopPath(shop, lang) : home} className="text-[1.75rem] leading-none tracking-[-0.045em]" style={{ color: "var(--pen)" }} onClick={toggleMenu}>
+            {wordmark}
           </Link>
           <button onClick={toggleMenu} className="hs-icon-btn !w-9 !h-9" aria-label={t("Close menu")}>
             <svg viewBox="0 0 16 16" className="w-4 h-4 rotate-45" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
