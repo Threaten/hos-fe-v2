@@ -15,7 +15,7 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { keepNames } from "@/app/utils/keepNames";
 import { articlePath } from "@/app/utils/articles";
 import { pagePath } from "@/app/i18n/pages";
-import { SHOP_COLOR, shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
 import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
 import { useShopPage } from "../shop/useShopPage";
@@ -38,7 +38,7 @@ const Footer: React.FC = () => {
   const onShop = useShopPage();
   const shopLogo = onShop ? resolveBackendMediaUrl(onShop.logo) : "";
   const shopKind = onShop ? (lang === "vi" ? onShop.kindVi : onShop.kind) || t("The bakery downstairs") : "";
-  const shopHours = onShop ? ((lang === "vi" ? onShop.hoursVi : onShop.hours) || onShop.hours || "").trim() : "";
+  const openHours = shopHours(onShop, lang);
   const shopSocials = onShop ? ({ name: onShop.name, instagram: onShop.instagram, threads: onShop.threads } as Tenant) : null;
   // The privacy policy and terms of use, in the page's language when written in it
   const legalLinks = (["privacy", "terms"] as LegalKind[]).flatMap((kind) => {
@@ -101,7 +101,7 @@ const Footer: React.FC = () => {
                 {/* Status and address each on a line of their own; the status line keeps its height while it loads, so nothing moves.
                     With different weekend hours, the hours get their own two lines below */}
                 {onShop ? (
-                  shopHours && <p>{t("Open {hours}.", { hours: shopHours })}</p>
+                  openHours && <p>{endSentence(t("Open {hours}", { hours: openHours }))}</p>
                 ) : (
                   <p className="min-h-[1.25em]">
                     <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} className="justify-center lg:justify-start" />
@@ -233,7 +233,7 @@ const Footer: React.FC = () => {
                 <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,3.75fr)] gap-x-[var(--gutter)]">
                   <ul className="lg:col-start-2 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-0 py-10">
                     {tenants.map((t) => (
-                      <li key={t.id} className="grid grid-rows-subgrid row-span-5 content-start pb-10 last:pb-0 sm:pb-10">
+                      <li key={t.id} className="grid grid-rows-subgrid row-span-6 content-start pb-10 last:pb-0 sm:pb-10">
                         <BranchEntry tenant={t} isCurrent={tenant?.id === t.id} />
                         <SocialIcons tenant={t} className="mt-4 self-start" iconClassName="w-4 h-4" />
                       </li>

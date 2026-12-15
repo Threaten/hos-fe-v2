@@ -7,7 +7,7 @@ import { fetchTenants, type Tenant } from "@/api/queries";
 import { getTenantUrl } from "@/app/utils/domain";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { useLang, useT } from "@/app/i18n/useT";
-import { SHOP_COLOR, shopOf, shopPath } from "@/app/utils/shopPaths";
+import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
 
 
 /** Shared list of branches, fetched once per page */
@@ -20,9 +20,9 @@ export function useBranches() {
 }
 
 /**
- * One branch: name in its own colour (with its shop downstairs, "red bistro x butter club"), hours, address, phone.
- * Uses four subgrid rows so each field lines up with the same field of the
- * neighbouring branches; the parent <li> must be a subgrid spanning >= 4 rows.
+ * One branch: name in its own colour (with its shop downstairs, "red bistro x butter club"), hours, address,
+ * phone, then the shop's own hours. Uses five subgrid rows so each field lines up with the same field of the
+ * neighbouring branches; the parent <li> must be a subgrid spanning >= 5 rows.
  */
 export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: boolean }) {
   const t = useT();
@@ -30,8 +30,9 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
   const shop = shopOf(tenant);
   const home = getTenantUrl(tenant.domain);
   const color = tenant.mainColor || "var(--pen)";
+  const bakeryHours = shopHours(shop, lang);
   return (
-    <div className="grid grid-rows-subgrid row-span-4 content-start" aria-current={isCurrent ? "true" : undefined}>
+    <div className="grid grid-rows-subgrid row-span-5 content-start" aria-current={isCurrent ? "true" : undefined}>
       <span className="flex flex-wrap items-baseline gap-x-3 mb-2">
         <span className="hs-title [overflow-wrap:anywhere]" style={{ color }}>
           <a href={home} className="hover:opacity-70 transition-opacity duration-300">
@@ -59,6 +60,14 @@ export function BranchEntry({ tenant, isCurrent }: { tenant: Tenant; isCurrent: 
           {tenant.phone}
         </span>
       </a>
+      {shop && bakeryHours ? (
+        <a href={`${home}${shopPath(shop, lang)}`} className="block mt-3 text-[1rem] leading-snug hover:opacity-70 transition-opacity duration-300">
+          <span className="hs-ui" style={{ color: SHOP_COLOR }}>{shop.name.replace(/^the\s+/i, "").toLowerCase()}</span>{" "}
+          <span style={{ color: "var(--ink-soft)" }}>{endSentence(t("Open {hours}", { hours: bakeryHours }))}</span>
+        </a>
+      ) : (
+        <span aria-hidden="true" />
+      )}
     </div>
   );
 }
@@ -114,7 +123,7 @@ export default function BranchSwitcher() {
           <p className="hs-label mb-6 lg:mb-0">{t("Our homes")}</p>
           <ul className="hs-main grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-10 gap-y-0">
             {tenants.map((t) => (
-              <li key={t.id} className="grid grid-rows-subgrid row-span-4 pb-9 last:pb-0 sm:pb-9">
+              <li key={t.id} className="grid grid-rows-subgrid row-span-5 pb-9 last:pb-0 sm:pb-9">
                 <BranchEntry tenant={t} isCurrent={current?.id === t.id} />
               </li>
             ))}

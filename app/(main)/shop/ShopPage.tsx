@@ -7,7 +7,7 @@ import type { Tenant } from "@/api/queries";
 import { toImage } from "@/app/utils/photos";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 import { buildShopJsonLd, shopOf } from "@/app/utils/shop";
-import { shopBakes } from "@/app/utils/shopPaths";
+import { shopBakes, shopHours, endSentence } from "@/app/utils/shopPaths";
 
 /**
  * The shop's own colours (owner 2026-12-15): white paper and black ink, header and footer included,
@@ -26,7 +26,7 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
   const vi = lang === "vi";
   const kind = (vi ? shop.kindVi : shop.kind) || t("The bakery downstairs");
   const intro = vi && hasText(shop.introVi) ? shop.introVi : shop.intro;
-  const hours = (vi ? shop.hoursVi : shop.hours) || shop.hours;
+  const hours = shopHours(shop, lang);
   const logo = resolveBackendMediaUrl(shop.logo);
   const photos = (shop.photos ?? []).flatMap((p, i) => toImage(p, t("{name}, photo {n}", { name: shop.name, n: String(i + 1) })) ?? []);
   const [lead, ...more] = photos;
@@ -67,7 +67,7 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-6 items-start">
             <p className="hs-lead max-w-[36ch]">
               {address ? t("Downstairs at {name}, {address}.", { name: home, address }) : t("Downstairs at {name}.", { name: home })}
-              {hours ? <> {t("Open {hours}.", { hours })}</> : null}
+              {hours ? <> {endSentence(t("Open {hours}", { hours }))}</> : null}
             </p>
             {hasText(intro) && <CmsText value={intro} className="richtext-content max-w-[60ch]" />}
           </div>

@@ -47,3 +47,14 @@ export function shopBakes(shop: Pick<TenantShop, "bakes"> | null | undefined, la
 
 /** The shop's own colour in branch lists: the butter yellow of its logo, deepened so it reads on light paper */
 export const SHOP_COLOR = "oklch(66% 0.135 78)";
+
+/** The shop's opening hours (CMS "Opening hours") in the page's language, falling back to the English */
+export function shopHours(shop: Pick<TenantShop, "hours" | "hoursVi"> | null | undefined, lang: Lang): string {
+  if (!shop) return "";
+  return ((lang === "vi" ? shop.hoursVi : shop.hours) || shop.hours || shop.hoursVi || "").trim();
+}
+
+/** A full stop after the hours, unless they already end in punctuation or an emoji */
+export function endSentence(text: string): string {
+  return /[\p{L}\p{N})]$/u.test(text) ? `${text}.` : text;
+}
