@@ -189,20 +189,31 @@ const Footer: React.FC = () => {
               </span>
               <span className="flex flex-wrap items-baseline justify-center lg:justify-between gap-x-6 gap-y-2">
                 <span className="text-[1.5rem] md:text-[1.75rem] leading-tight tracking-[-0.03em]">
-                  {tenants.map((t, i) => (
-                    <React.Fragment key={t.id}>
-                      {i > 0 && <span style={{ color: "var(--ink-faint)" }}>, </span>}
-                      <span style={{ color: t.mainColor || "var(--pen)" }}>
-                        {t.name.toLowerCase()}
-                        {shopOf(t) && (
-                          <>
-                            <span style={{ color: "var(--ink-faint)" }}> x </span>
-                            <span style={{ color: SHOP_COLOR }}>{shopOf(t)!.name.replace(/^the\s+/i, "").toLowerCase()}</span>
-                          </>
-                        )}
-                      </span>
-                    </React.Fragment>
-                  ))}
+                  {/* Lines break only between names (and around the "x"), never inside one */}
+                  {tenants.map((t, i) => {
+                    const comma = i < tenants.length - 1 ? <span style={{ color: "var(--ink-faint)" }}>,</span> : null;
+                    const shop = shopOf(t);
+                    return (
+                      <React.Fragment key={t.id}>
+                        {i > 0 && " "}
+                        <span style={{ color: t.mainColor || "var(--pen)" }}>
+                          <span className="whitespace-nowrap">
+                            {t.name.toLowerCase()}
+                            {!shop && comma}
+                          </span>
+                          {shop && (
+                            <>
+                              <span style={{ color: "var(--ink-faint)" }}> x </span>
+                              <span className="whitespace-nowrap" style={{ color: SHOP_COLOR }}>
+                                {shop.name.replace(/^the\s+/i, "").toLowerCase()}
+                                {comma}
+                              </span>
+                            </>
+                          )}
+                        </span>
+                      </React.Fragment>
+                    );
+                  })}
                 </span>
                 <span className="hs-ui inline-flex items-center gap-2 group-hover:opacity-60 transition-opacity duration-300" style={{ color: "var(--pen)" }}>
                   {expanded ? t("Fold away") : t("Show all")}

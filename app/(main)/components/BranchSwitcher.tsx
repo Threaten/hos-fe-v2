@@ -40,14 +40,14 @@ export function BranchEntry({ tenant, isCurrent, socials = false }: { tenant: Te
   return (
     <div className={`grid grid-rows-subgrid ${socials ? "row-span-6" : "row-span-5"} content-start`} aria-current={isCurrent ? "true" : undefined}>
       <span className="flex flex-wrap items-baseline gap-x-3 mb-2">
-        <span className="hs-title [overflow-wrap:anywhere]" style={{ color }}>
-          <a href={home} className="hover:opacity-70 transition-opacity duration-300">
+        <span className="hs-title" style={{ color }}>
+          <a href={home} className="whitespace-nowrap hover:opacity-70 transition-opacity duration-300">
             {tenant.name.toLowerCase()}
           </a>
           {shop && (
             <>
               <span style={{ color: "var(--ink-faint)" }}> x </span>
-              <a href={`${home}${shopPath(shop, lang)}`} className="hover:opacity-70 transition-opacity duration-300" style={{ color: SHOP_COLOR }}>
+              <a href={`${home}${shopPath(shop, lang)}`} className="whitespace-nowrap hover:opacity-70 transition-opacity duration-300" style={{ color: SHOP_COLOR }}>
                 {shopName}
               </a>
             </>

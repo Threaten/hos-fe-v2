@@ -260,13 +260,13 @@ export default function Welcome({
                           className={`px-6 py-4 text-left text-black ${index !== branches.length - 1 ? "border-b border-gray-300" : ""}`}
                         >
                           <p className="italic text-[1rem]">
-                            <a href={home} onClick={toHome} className="hover:opacity-70 transition-opacity" style={{ color: branch.mainColor || undefined }}>
+                            <a href={home} onClick={toHome} className="whitespace-nowrap hover:opacity-70 transition-opacity" style={{ color: branch.mainColor || undefined }}>
                               {branch.name.toLowerCase()}
                             </a>
                             {shop && (
                               <>
                                 <span className="text-gray-400"> x </span>
-                                <a href={shopHref} onClick={toShop} className="hover:opacity-70 transition-opacity" style={{ color: SHOP_COLOR }}>
+                                <a href={shopHref} onClick={toShop} className="whitespace-nowrap hover:opacity-70 transition-opacity" style={{ color: SHOP_COLOR }}>
                                   {shop.name.replace(/^the\s+/i, "").toLowerCase()}
                                 </a>
                               </>
