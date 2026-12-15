@@ -21,6 +21,8 @@ const ERROR_FILE = path.join(DIR, "fetch-error.txt");
 const ENV_FILE = path.join(HOME, "env");
 const log = (msg) => console.log(`threads-fetch: ${msg}`);
 const CHECK = process.argv.includes("--check");
+/** --bakes: read today's bakes again even when no post changed */
+const FORCE_BAKES = process.argv.includes("--bakes");
 /** Posts younger than this are read again: the shop often adds a reply under its post a bit later */
 const RECHECK_HOURS = 24;
 
@@ -59,6 +61,16 @@ function upload(file, alt) {
   const r = spawnSync(path.join(KIT, "tools", "upload.sh"), ["media", file, alt], { encoding: "utf8" });
   if (r.status !== 0) throw new Error(`upload failed: ${(r.stderr || r.stdout).slice(0, 300)}`);
   return JSON.parse(r.stdout).doc.id;
+}
+
+/** A KEY=value line of the env file (when this script runs outside run.sh, e.g. from threads-token.mjs) */
+function envValue(key) {
+  try {
+    const m = fs.readFileSync(ENV_FILE, "utf8").match(new RegExp(`^${key}=(.*)$`, "m"));
+    return m ? m[1].trim().replace(/^(["'])(.*)\1$/, "$2") : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /** Set KEY=value lines in the env file, keeping every other line */
@@ -120,6 +132,10 @@ function updateTodaysBakes(branch) {
   ].join("\n");
   const env = { ...process.env };
   delete env.ANTHROPIC_API_KEY; // Pro subscription only, never API credit
+  env.CLAUDE_CODE_OAUTH_TOKEN ||= envValue("CLAUDE_CODE_OAUTH_TOKEN");
+  // claude lives in ~/.local/bin, which a bare PATH (cron, a plain ssh command) does not include
+  const home = process.env.HOME || "";
+  env.PATH = [path.join(home, ".local/bin"), path.join(home, ".npm-global/bin"), "/usr/local/bin", env.PATH].filter(Boolean).join(":");
   const r = spawnSync("claude", ["-p", prompt, "--model", process.env.BAKES_MODEL || "haiku", "--max-turns", "1", "--output-format", "text"], {
     cwd: DIR,
     env,
@@ -237,7 +253,10 @@ try {
   }
   fs.rmSync(ERROR_FILE, { force: true });
   log(`@${me.username} → ${branch.name}: ${added} new, ${updated} updated`);
-  if (todayChanged) updateTodaysBakes(branch);
+  // Also when today's posts are in but the list is not yet today's (an earlier read failed)
+  const todaysPost = posts.some((p) => p.media_type !== "REPOST_FACADE" && isToday(p.timestamp));
+  const listIsToday = branch.shop?.today?.date && isToday(branch.shop.today.date);
+  if (todayChanged || FORCE_BAKES || (todaysPost && !listIsToday)) updateTodaysBakes(branch);
 } catch (e) {
   fs.writeFileSync(ERROR_FILE, `${new Date().toISOString()} ${e.message}\n`);
   log(`FAILED: ${e.message}`);
