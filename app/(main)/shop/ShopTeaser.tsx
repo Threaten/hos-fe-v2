@@ -29,12 +29,12 @@ export default function ShopTeaser({ shop }: { shop: TenantShop & { slug: string
         <div>
           <p className="hs-title">{shop.name.toLowerCase()}</p>
           {bakes.length > 0 ? (
-            <ul className="flex flex-col border-t mt-5 max-w-[32rem]" style={{ borderColor: "var(--line)" }}>
+            <ul className="flex flex-col border-t mt-5 max-w-[36rem]" style={{ borderColor: "var(--line)" }}>
               {bakes.map((b) => (
-                <li key={b.key} className="flex items-baseline justify-between gap-6 py-3 border-b" style={{ borderColor: "var(--line)" }}>
-                  <span>{b.name}</span>
+                <li key={b.key} className="flex items-baseline justify-between gap-6 py-3.5 border-b" style={{ borderColor: "var(--line)" }}>
+                  <span className="text-[clamp(1.25rem,1.9vw,1.625rem)] leading-tight">{b.name}</span>
                   {b.price && (
-                    <span className="hs-ui shrink-0" style={{ color: "var(--ink-soft)" }}>
+                    <span className="hs-ui shrink-0 text-[1rem]" style={{ color: "var(--ink-soft)" }}>
                       {b.price}
                     </span>
                   )}
