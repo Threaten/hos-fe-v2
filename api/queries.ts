@@ -291,6 +291,8 @@ const GET_TENANTS = `
           slug
           kind
           kindVi
+          hours
+          hoursVi
           logo {
             url
             alt
@@ -411,6 +413,8 @@ const GET_TENANT = `
           slug
           kind
           kindVi
+          hours
+          hoursVi
           logo {
             url
             alt
