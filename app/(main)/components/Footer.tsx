@@ -18,6 +18,10 @@ import { pagePath } from "@/app/i18n/pages";
 import { shopOf, shopPath } from "@/app/utils/shopPaths";
 import { legalPath, type LegalKind } from "@/app/utils/privacy";
 import { usePrivacyLinks } from "@/app/contexts/PrivacyContext";
+import { useShopPage } from "../shop/useShopPage";
+import { displayName } from "@/app/utils/tenantServer";
+import { resolveBackendMediaUrl } from "@/app/utils/media";
+import type { Tenant } from "@/api/queries";
 
 
 /** Wordmark, map and contacts for this branch, then every other home */
@@ -30,6 +34,12 @@ const Footer: React.FC = () => {
   const lang = useLang();
   const legal = usePrivacyLinks();
   const shop = shopOf(tenant);
+  // On the shop's own page the footer is the shop's: its logo, what it is, its hours and accounts
+  const onShop = useShopPage();
+  const shopLogo = onShop ? resolveBackendMediaUrl(onShop.logo) : "";
+  const shopKind = onShop ? (lang === "vi" ? onShop.kindVi : onShop.kind) || t("The bakery downstairs") : "";
+  const shopHours = onShop ? ((lang === "vi" ? onShop.hoursVi : onShop.hours) || onShop.hours || "").trim() : "";
+  const shopSocials = onShop ? ({ name: onShop.name, instagram: onShop.instagram, threads: onShop.threads } as Tenant) : null;
   // The privacy policy and terms of use, in the page's language when written in it
   const legalLinks = (["privacy", "terms"] as LegalKind[]).flatMap((kind) => {
     const inLang = legal[kind][lang] ? lang : legal[kind].en ? "en" : null;
@@ -43,12 +53,23 @@ const Footer: React.FC = () => {
       <div className="hs-shell" data-reveal>
         <div className="hs-main grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(0,300px)] gap-x-10 gap-y-4 items-start">
           <Link
-            href={pagePath("home", lang)}
+            href={onShop ? shopPath(onShop, lang) : pagePath("home", lang)}
             className="hs-hero block text-center lg:text-left [overflow-wrap:anywhere] transition-opacity duration-300 hover:opacity-80"
           >
-            {name}
+            {shopLogo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={shopLogo} alt={onShop!.name} className="inline-block h-auto w-[min(100%,40rem)] brightness-0" />
+            ) : onShop ? (
+              onShop.name.toLowerCase()
+            ) : (
+              name
+            )}
           </Link>
-          {tenant?.heroSubtitle && (
+          {onShop && tenant ? (
+            <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-center lg:text-left xl:pt-4" style={{ color: "var(--pen)" }}>
+              {t("{kind} at {name}", { kind: shopKind, name: displayName(tenant.name) })}
+            </p>
+          ) : tenant?.heroSubtitle && (
             <p className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em] text-center lg:text-left xl:pt-4" style={{ color: "var(--pen)" }}>
               {keepNames(tenant.heroSubtitle)}
             </p>
@@ -79,9 +100,13 @@ const Footer: React.FC = () => {
               <div className="text-[1.1875rem] leading-[1.25] tracking-[-0.015em]" style={{ color: "var(--ink)" }}>
                 {/* Status and address each on a line of their own; the status line keeps its height while it loads, so nothing moves.
                     With different weekend hours, the hours get their own two lines below */}
-                <p className="min-h-[1.25em]">
-                  <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} className="justify-center lg:justify-start" />
-                </p>
+                {onShop ? (
+                  shopHours && <p>{t("Open {hours}.", { hours: shopHours })}</p>
+                ) : (
+                  <p className="min-h-[1.25em]">
+                    <OpeningStatus branch={tenant} showHours={hoursSchedule(tenant).length < 2} className="justify-center lg:justify-start" />
+                  </p>
+                )}
                 {tenant.address && (
                   <p className="mt-1 [text-wrap:balance]">
                     <a href={mapsUrl(tenant)} target="_blank" rel="noopener noreferrer" className="hs-link">
@@ -90,13 +115,14 @@ const Footer: React.FC = () => {
                   </p>
                 )}
               </div>
-              {hoursSchedule(tenant).length > 1 && (
+              {!onShop && hoursSchedule(tenant).length > 1 && (
                 <OpeningHoursLines
                   branch={tenant}
                   className="mt-3 justify-center lg:justify-start text-[1rem]"
                 />
               )}
-              <SocialIcons tenant={tenant} className="mt-6 justify-center lg:justify-start" iconClassName="w-[18px] h-[18px]" />
+              <SocialIcons tenant={shopSocials ?? tenant} className="mt-6 justify-center lg:justify-start" iconClassName="w-[18px] h-[18px]" />
+              {!onShop && (
               <ul className="hs-ui mt-7 flex flex-col items-center lg:items-start gap-2.5 text-[1rem]">
                 {tenant.phone && (
                   <li>
@@ -113,6 +139,14 @@ const Footer: React.FC = () => {
                   </li>
                 )}
               </ul>
+              )}
+              {onShop ? (
+                <p className="mt-9 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2">
+                  <Link href={pagePath("home", lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
+                    {displayName(tenant.name)}
+                  </Link>
+                </p>
+              ) : (
               <p className="mt-9 flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2">
                 <Link href={pagePath("menu", lang)} className="hs-ui hs-nav-link text-[1rem]" style={{ color: "var(--pen)" }}>
                   {t("Menu")}
@@ -129,6 +163,7 @@ const Footer: React.FC = () => {
                   {t("Book a table")} <ArrowRight className="w-3 h-3" />
                 </ReservationLink>
               </p>
+              )}
             </div>
           </div>
         </section>

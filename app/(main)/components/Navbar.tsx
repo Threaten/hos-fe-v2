@@ -101,7 +101,7 @@ export default function Navbar() {
           </Link>
 
           <div className="justify-self-end flex items-center gap-6">
-            {tenant && (
+            {tenant && !onShop && (
               <span className="hs-ui hidden xl:inline-flex" style={{ color: "var(--ink-soft)" }}>
                 <OpeningStatus branch={tenant} showDetail />
               </span>
@@ -168,7 +168,7 @@ export default function Navbar() {
             ))}
           </ul>
 
-          {tenant && (
+          {tenant && !onShop && (
             <p className="hs-ui mt-10 hos-menu-item" style={{ color: "var(--ink-soft)", "--i": navLinks.length } as React.CSSProperties}>
               <OpeningStatus branch={tenant} showDetail />
             </p>
