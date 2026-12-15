@@ -36,6 +36,8 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
   // Every bake is shown; when today's are ticked (today, Saigon time) the others are faded
   const todayKnown = shopTodayKnown(shop);
   const onToday = bakes.filter((b) => b.today).length;
+  // Today's first, then the rest, each in the CMS order
+  const shown = todayKnown ? [...bakes.filter((b) => b.today), ...bakes.filter((b) => !b.today)] : bakes;
   const note = (vi ? shop.noNewsVi : shop.noNews) || t("The bakes change with the day. Come downstairs and see what came out of the oven today.");
 
   return (
@@ -78,7 +80,7 @@ export default function ShopPage({ tenant, lang }: { tenant: Tenant; lang: Lang 
               </p>
             )}
             <ul className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-3 md:gap-x-5 gap-y-10" data-reveal-stagger>
-              {bakes.map((b) => {
+              {shown.map((b) => {
                 const img = toImage(b.photo, b.name);
                 const off = todayKnown && !b.today;
                 return (
