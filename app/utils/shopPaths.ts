@@ -38,15 +38,12 @@ export interface ShopBake {
   today: boolean;
 }
 
-/** The day in Saigon (YYYY-MM-DD) of a time */
-export function saigonDay(t: string | number | Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
-}
-
-/** Whether the "On today" ticks were set today (Saigon) and tick at least one bake */
-export function shopTodayKnown(shop: Pick<TenantShop, "bakes" | "todayDate"> | null | undefined, now: Date = new Date()): boolean {
-  if (!shop?.todayDate || !(shop.bakes ?? []).some((b) => b.today)) return false;
-  return saigonDay(shop.todayDate) === saigonDay(now);
+/**
+ * Whether the shop says which bakes are on: at least one is ticked "On today". The ticks stand
+ * until they are changed, by hand in the CMS or by the agent from the shop's Threads post of the day.
+ */
+export function shopTodayKnown(shop: Pick<TenantShop, "bakes"> | null | undefined): boolean {
+  return (shop?.bakes ?? []).some((b) => b.today);
 }
 
 /** The shop's bakes (CMS "Our bakes") in the page's language; English falls back to the Vietnamese */
