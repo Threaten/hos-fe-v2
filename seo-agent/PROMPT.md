@@ -126,6 +126,9 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   when the journal shows no "article:" line in the last 3 days and fewer than 2 this week. Log it as
   "article: <vi url> + <en url>". Better than a new article, and always first: make an existing page or article rank
   (see "Every run": expand a thin one, sharpen its title for a query Search Console shows, add internal links).
+- **Spread the dishes (owner 2026-12-16)**: a dish may appear again, but not the same dishes article after article
+  (the first articles all suggested the same few, and the owner noticed). Before writing, list the dishes named in the
+  last 3 articles; the new article names at most one of them and is built on other dishes from the menu.
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
   at `/vi/bai-viet/<vi slug>` and an English one at `/journal/<en slug>`, the same day. Write each one natively for its
   reader (Vietnamese search phrases in the Vietnamese one, English ones in the English one), never a word-for-word
