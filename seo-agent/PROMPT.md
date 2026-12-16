@@ -260,6 +260,9 @@ photo in them comes from the restaurant's own posts, newest first. Keep it that 
   take the oldest or weakest photo out of that set for each new one. Never let a set drop under 15.
   Only take it out of the set: never delete the media.
 - At most 3 new gallery photos a run; skip a post that has nothing better than what is there.
+- Look at the photos of EVERY new post (open the files in state/social/), also when the post does not become an article
+  and also for carousels: a post marked "not used" for articles can still hold the best photos (owner 2026-12-16; the
+  12-16 "December at Red" carousel was skipped unseen though its 10 photos were 1365x1706 and strong).
 - Alt texts show in Vietnamese on /vi through `app/i18n/vi.json`: add the new alt text there in natural Vietnamese (a code
   change; /vi uses the English alt until the next deploy).
 - PATCH `/api/tenants/<id>` with the whole `photoSets` array, every set with its `id`, `title` and photo ids, or the
