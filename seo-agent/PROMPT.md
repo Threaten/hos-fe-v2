@@ -126,6 +126,10 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   when the journal shows no "article:" line in the last 3 days and fewer than 2 this week. Log it as
   "article: <vi url> + <en url>". Better than a new article, and always first: make an existing page or article rank
   (see "Every run": expand a thin one, sharpen its title for a query Search Console shows, add internal links).
+- **Which topic (owner 2026-12-16)**: read `state/topics.md` on every full run. When an article is due and its
+  "Next up" section has an open line, write the first open one that is in season. The owner checked those lines
+  against the live articles: do not skip them because the journal or an earlier run judged the topics "covered".
+  Only the lines marked WAITS FOR THE OWNER, or with a "publish from" date still ahead, wait.
 - **Spread the dishes (owner 2026-12-16)**: a dish may appear again, but not the same dishes article after article
   (the first articles all suggested the same few, and the owner noticed). Before writing, list the dishes named in the
   last 3 articles; the new article names at most one of them and is built on other dishes from the menu.
