@@ -155,7 +155,7 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   only says which search phrase leads; both versions are always written. Keep at least 10 open topics: add new ones
   from Search Console queries, autocomplete-style phrasings in `keywords.txt`, the menu and facts.md. Never two articles for the same search (no doorway pages): a new
   angle on an existing topic goes into the existing article instead.
-- Content (owner 2026-12-11: the long 900–1,800-word pieces read as awful): 450–900 words, a story told to one guest,
+- Content (owner 2026-12-11: the long 900–1,800-word pieces read as awful; 2026-12-16: a 300-word piece was too short): 600–900 words, a story told to one guest,
   not a checklist. No FAQ block, no "what X needs" list, no section per fact; pick the few facts that matter for this
   occasion and leave the rest to the menu and the booking page. In the house voice (below). Only what is
   true (facts.md, the menu, the CMS): what the evening is like, which dishes suit the occasion (title case, as printed),
@@ -320,6 +320,20 @@ wrote it for a friend:
   ai còn nhớ đến chuyện chỗ ngồi, hóa đơn hay đậu xe. Điều đọng lại chỉ là câu chuyện đã trao đổi, và vài món ăn ngon."
   An opening like this: an observation about the occasion itself, calm and a little reflective, not a sales line.
   Use it as a model of tone; never copy it into another article.
+  **Literary, not clumsy (owner 2026-12-16: "văn hoa nhưng cứ dẩm dẩm", every article read forced and silly).**
+  The owner approved `seo-agent/content/2026-12-16-tat-nien-mau.md` as THE model of length, tone and structure: read
+  it before every article (never copy its sentences). What made the earlier ones clumsy, and is now banned:
+  - Literary language on practical facts ("những đĩa để cả bàn cùng chạm đũa", "không có ai giục bạn đứng dậy").
+    Keep the literary voice for the occasion, the people, the room and the food; say bookings, invoices, hours and
+    parking plainly, once, gathered near the end.
+  - Lecturing the reader ("Một buổi tất niên ít khi hỏng vì món ăn. Nó thường trục trặc vì...").
+  - Keyword lines no one says ("Nếu bạn đang tìm một nơi tổ chức tiệc tất niên ở Quận 3, ...").
+  - Defensive notes nobody asked for ("dù không có phòng riêng"): say what there is, not what there isn't.
+  - A catalogue of dishes with the menu text pasted in. Pick 5 to 8 dishes that fit the occasion, call them by their
+    Vietnamese name in the Vietnamese article (English name in the English one), and give each a few words of taste
+    or feel, not the ingredient list.
+  - Every practical fact in every article. Only the ones this occasion needs (VAT for a company party, a cake for a
+    birthday); the rest live on the booking and contact pages.
   The whole article is written in that tone, not only the opening (owner 2026-12-13): polished, a little literary
   (văn hoa, trau chuốt), each section opening with a quiet observation before the facts; facts woven into sentences, not
   listed. Samples of the approved style: the 32 articles live since 2026-12-13.
@@ -362,7 +376,7 @@ wrote it for a friend:
    IMPRESSIONS clusters. Compare with what earlier runs changed (`state/experiments.md`): keep what moved, stop what didn't.
 3. Make what exists rank before adding more (owner 2026-12-08: strong SEO, no spam). One existing page or article a
    run gets better: the thinnest one that has impressions or targets a keyword (`gsc.mjs pages`, `audit.mjs`) is
-   improved with real facts (more useful, not longer: an article stays within 450–900 words, or is merged into a stronger
+   improved with real facts (more useful, not longer: an article stays within 600–900 words, or is merged into a stronger
    article on the same search and set to draft), its title and description sharpened for the query Search Console shows, and it gets links
    from and to the related pages (menu, booking page, guide, the article pair on the same occasion). Then the new article,
    only if one is due (see "Articles": at most two a week), and at most 1 waiting Facebook/Instagram post (see "Posts from
