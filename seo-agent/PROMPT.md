@@ -332,6 +332,8 @@ wrote it for a friend:
   - A catalogue of dishes with the menu text pasted in. Pick 5 to 8 dishes that fit the occasion, call them by their
     Vietnamese name in the Vietnamese article (English name in the English one), and give each a few words of taste
     or feel, not the ingredient list.
+  - Handmade pasta in Vietnamese is "pasta thủ công" / "mì Ý thủ công" (owner 2026-12-16), never "pasta làm tay" or
+    "mì làm tay"; "nhào bằng tay" is fine only for the act of kneading.
   - Every practical fact in every article. Only the ones this occasion needs (VAT for a company party, a cake for a
     birthday); the rest live on the booking and contact pages.
   The whole article is written in that tone, not only the opening (owner 2026-12-13): polished, a little literary
