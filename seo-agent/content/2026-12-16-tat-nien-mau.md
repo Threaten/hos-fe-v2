@@ -6,7 +6,7 @@ Có những buổi tất niên mà về sau người ta không còn nhớ đã �
 
 Red Bistro nằm trong một con hẻm trên đường Võ Thị Sáu, cách nhà thờ Tân Định một quãng ngắn. Khi trời vừa tối, phòng ăn đã thắp nến, và những ngọn đèn bàn nhỏ khiến căn phòng ấm hẳn lên. Một nhóm đông người ngồi ở đây vẫn có cảm giác như đang quây quần trong phòng khách của ai đó, hơn là giữa một nhà hàng.
 
-Với tiệc tất niên, nhà hàng có thể dành riêng một khu để cả công ty ngồi cùng nhau, không lẫn với những bàn khác. Nếu công ty bạn có khoảng hai mươi đến hai mươi lăm người, chừng ấy đã đủ để bao trọn cả nhà hàng, và buổi tối ấy hoàn toàn là của riêng các bạn. Bàn cũng có thể được bày theo ý riêng, một dải hoa chạy dọc bàn dài hay vài cây nến đỏ, miễn là bạn báo trước để nhà hàng chuẩn bị.
+Với tiệc tất niên, nhà hàng có thể dành riêng một khu để cả công ty ngồi cùng nhau, không lẫn với những bàn khác. Nếu muốn buổi tối ấy hoàn toàn là của riêng mình, công ty bạn có thể bao trọn cả nhà hàng. Bàn cũng có thể được bày theo ý riêng, một dải hoa chạy dọc bàn dài hay vài cây nến đỏ, miễn là bạn báo trước để nhà hàng chuẩn bị.
 
 ## Món ăn chung cho cả bàn
 

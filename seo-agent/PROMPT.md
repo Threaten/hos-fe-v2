@@ -139,8 +139,8 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   Grant Burge Shiraz, Gossips Shiraz, or a newer one), with the facts in that article. One suggestion per article,
   woven into the meal, never a sales line, a price push or "order more"; skip it where wine does not fit (breakfast-like
   topics, a pure bakery piece). Vary the wine and the wording from article to article.
-- **Group size (owner 2026-12-17)**: a group of about 20 to 25 people fills the whole restaurant (that is a full
-  buyout). Never write about separate areas or groups of thirty or more.
+- **No guest numbers for groups (owner 2026-12-17)**: never state how many people a group, separate area or buyout
+  takes (no "thirty or more", no "20 to 25"). Say only that groups are welcome and the whole restaurant can be booked.
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
   at `/vi/bai-viet/<vi slug>` and an English one at `/journal/<en slug>`, the same day. Write each one natively for its
   reader (Vietnamese search phrases in the Vietnamese one, English ones in the English one), never a word-for-word
