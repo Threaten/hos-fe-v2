@@ -130,6 +130,8 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   "Next up" section has an open line, write the first open one that is in season. The owner checked those lines
   against the live articles: do not skip them because the journal or an earlier run judged the topics "covered".
   Only the lines marked WAITS FOR THE OWNER, or with a "publish from" date still ahead, wait.
+- **Never "đặt giữa bàn" (owner 2026-12-17)**: the owner finds "những món/đĩa đặt giữa bàn" odd. Write "món ăn chung",
+  "vài đĩa nhỏ để cả bàn cùng chia", "cùng gắp" instead, in headings, excerpts and body.
 - **Spread the dishes (owner 2026-12-16)**: a dish may appear again, but not the same dishes article after article
   (the first articles all suggested the same few, and the owner noticed). Before writing, list the dishes named in the
   last 3 articles; the new article names at most one of them and is built on other dishes from the menu.
@@ -138,8 +140,12 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   list in facts.md (for example the Gossips Shiraz with grilled pork, the Clou du Pin with fish), and you may link its
   article if one exists; otherwise just write "vang đỏ" / "vang trắng" / "a glass of red". Never write a wine price
   (bottle or glass). No sales lines, no "order more".
-  The pairing must make sense to someone who knows wine (owner 2026-12-17). Match weight to weight and give the reason
-  in a few words (why they suit each other), never a pairing just to fit a bottle in:
+  The pairing must make sense to someone who knows wine (owner 2026-12-17). Match weight to weight, never a pairing
+  just to fit a bottle in. Say it the way a friend at the table would, in one short sentence: no tasting-note jargon
+  ("khô và mát", "độ chát", "hương mọng quả"), no explaining why it works ("vì vị chua của rượu làm...", "không bên nào
+  lấn át bên nào"). At most two wine mentions in an article, usually one. Bad: "Một ly vang trắng khô và mát như Cielo
+  Sauvignon Blanc đi cùng cá hồi muối khá hợp, vì vị chua nhẹ của rượu làm đĩa cá nhẹ bụng hơn." Good: "Ai muốn uống
+  chút gì cùng Cold Pizza thì một ly Cielo Sauvignon Blanc ướp lạnh là hợp nhất."
   - Full reds (Grant Burge Shiraz, Luccarelli Negroamaro): steak, grilled pork, slow-cooked or rich meat, black pepper
     sauces, the beef pasta in garlic fish sauce cream.
   - Medium, soft reds (Gossips Shiraz, Tavernello Sangiovese Merlot, Tini Sangiovese Cabernet, Bát Mã Quần Phi):
