@@ -133,10 +133,11 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
 - **Spread the dishes (owner 2026-12-16)**: a dish may appear again, but not the same dishes article after article
   (the first articles all suggested the same few, and the owner noticed). Before writing, list the dishes named in the
   last 3 articles; the new article names at most one of them and is built on other dishes from the menu.
-- **Wine, only lightly (owner 2026-12-17)**: a passing, generic mention of wine is fine where it fits a dinner or a
-  celebration ("a glass of red", "a few bottles going round the table"), in some articles, not all. Never name a bottle,
-  producer or grape as something we pour, and never link the wine articles as a recommendation: the owner says those
-  wines may no longer be on the list. No sales lines.
+- **Wine, only lightly (owner 2026-12-17)**: a passing mention of wine is welcome where it fits a dinner or a
+  celebration, in some articles, not all. Naming a bottle is optional: when it suits the dish, name one from the wine
+  list in facts.md (for example the Gossips Shiraz with grilled pork, the Clou du Pin with fish), and you may link its
+  article if one exists; otherwise just write "vang đỏ" / "vang trắng" / "a glass of red". Never write a wine price
+  (bottle or glass). No sales lines, no "order more".
 - **No guest numbers for groups (owner 2026-12-17)**: never state how many people a group, separate area or buyout
   takes (no "thirty or more", no "20 to 25"). Say only that groups are welcome and the whole restaurant can be booked.
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
