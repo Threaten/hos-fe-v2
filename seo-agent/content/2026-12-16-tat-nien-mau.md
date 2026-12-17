@@ -12,7 +12,7 @@ Với tiệc tất niên, nhà hàng có thể dành riêng một khu để cả
 
 Tiệc đông người thường vui nhất khi món ăn được đặt ra giữa bàn và chuyền tay nhau, mỗi người một ít, vừa ăn vừa kể chuyện. Pâté chaud phủ xốt kem nấm, chiếc bánh Pháp đã thành một phần ký ức Sài Gòn, hợp với không khí cuối năm hơn bất cứ món nào. Bên cạnh là vài đĩa cánh gà chiên giòn rắc muối xí muội nhà làm, chua chua mặn mặn, rất dễ để mọi người cùng nhón tay.
 
-Khi cần một món no bụng hơn, mì Ý tôm sú với tỏi, cà chua confit, dầu olive và chút ớt cánh là lựa chọn ít khi sai. Ai thích vị đậm có thể gọi mì xốt gạch cua Cà Mau, còn những người muốn ăn nhẹ thì có súp bí đỏ nấu kem hay đĩa nấm nướng trộn rau xanh với xốt trái cây theo mùa. Vài chai vang chuyền quanh bàn, vang đỏ [Gossips Shiraz](/vi/bai-viet/vang-do-shiraz-gossips-quan-3-riverina) hay vang trắng [Cielo](/vi/bai-viet/vang-trang-sauvignon-blanc-quan-3-cielo) tuỳ ý, sẽ khiến những lời chúc cuối năm dễ nói ra hơn.
+Khi cần một món no bụng hơn, mì Ý tôm sú với tỏi, cà chua confit, dầu olive và chút ớt cánh là lựa chọn ít khi sai. Ai thích vị đậm có thể gọi mì xốt gạch cua Cà Mau, còn những người muốn ăn nhẹ thì có súp bí đỏ nấu kem hay đĩa nấm nướng trộn rau xanh với xốt trái cây theo mùa. Vài chai vang chuyền quanh bàn, đỏ hay trắng tuỳ ý, sẽ khiến những lời chúc cuối năm dễ nói ra hơn.
 
 Khi bữa tiệc đã ngả về khuya, mousse sô-cô-la và mousse khoai môn béo thơm nước cốt dừa là cách nhẹ nhàng để khép lại. Nếu trong nhóm có ai sinh nhật vào những ngày này, bạn có thể mang theo bánh kem của riêng mình.
 
