@@ -133,6 +133,14 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
 - **Spread the dishes (owner 2026-12-16)**: a dish may appear again, but not the same dishes article after article
   (the first articles all suggested the same few, and the owner noticed). Before writing, list the dishes named in the
   last 3 articles; the new article names at most one of them and is built on other dishes from the menu.
+- **Suggest a wine, naturally (owner 2026-12-17)**: where the occasion and the dishes allow (dinners, dates, birthdays,
+  parties, meat, seafood, spicy food), add one or two sentences that pair a named wine with a dish in the article and link
+  that wine's article. Use only wines that have an article on the site (Cielo Sauvignon Blanc, Château Clou du Pin Blanc,
+  Grant Burge Shiraz, Gossips Shiraz, or a newer one), with the facts in that article. One suggestion per article,
+  woven into the meal, never a sales line, a price push or "order more"; skip it where wine does not fit (breakfast-like
+  topics, a pure bakery piece). Vary the wine and the wording from article to article.
+- **Group size (owner 2026-12-17)**: a group of about 20 to 25 people fills the whole restaurant (that is a full
+  buyout). Never write about separate areas or groups of thirty or more.
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
   at `/vi/bai-viet/<vi slug>` and an English one at `/journal/<en slug>`, the same day. Write each one natively for its
   reader (Vietnamese search phrases in the Vietnamese one, English ones in the English one), never a word-for-word
