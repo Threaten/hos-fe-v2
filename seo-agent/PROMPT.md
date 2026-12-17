@@ -138,6 +138,16 @@ articles (CMS collection `articles`, backend `src/collections/Articles/index.ts`
   list in facts.md (for example the Gossips Shiraz with grilled pork, the Clou du Pin with fish), and you may link its
   article if one exists; otherwise just write "vang đỏ" / "vang trắng" / "a glass of red". Never write a wine price
   (bottle or glass). No sales lines, no "order more".
+  The pairing must make sense to someone who knows wine (owner 2026-12-17). Match weight to weight and give the reason
+  in a few words (why they suit each other), never a pairing just to fit a bottle in:
+  - Full reds (Grant Burge Shiraz, Luccarelli Negroamaro): steak, grilled pork, slow-cooked or rich meat, black pepper
+    sauces, the beef pasta in garlic fish sauce cream.
+  - Medium, soft reds (Gossips Shiraz, Tavernello Sangiovese Merlot, Tini Sangiovese Cabernet, Bát Mã Quần Phi):
+    tomato-based pasta, sous vide chicken, pâté chaud, smoked goose, chicken wings, sharing plates for a group.
+  - Crisp whites (Cielo Sauvignon Blanc, Château Clou du Pin Blanc, Luccarelli Bianco): fish (salmon, basa in canh
+    chua), prawns, clams, salads, mushrooms, cold pizza, mildly spicy dishes.
+  - Not with wine: desserts, fruit teas, very spicy food (suggest a white only if the heat is gentle). Never a big red
+    with delicate fish or a light white with steak.
 - **No guest numbers for groups (owner 2026-12-17)**: never state how many people a group, separate area or buyout
   takes (no "thirty or more", no "20 to 25"). Say only that groups are welcome and the whole restaurant can be booked.
 - **Every article in both languages (owner decision 2026-12-08)**: each topic is published twice, a Vietnamese article
