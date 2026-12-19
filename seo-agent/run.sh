@@ -33,9 +33,10 @@ if [ -n "${META_PAGE_TOKEN:-}" ]; then
   mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
   flock -w 300 "$HOME_DIR/social.lock" node "$KIT/tools/meta-fetch.mjs" >>"$HOME_DIR/logs/meta-fetch.log" 2>&1 || true
 fi
-# The shop downstairs (The Butter Club): its bakes and prices are typed in the CMS; from the shop's
-# Threads post of the day, only "On today" is ticked on the bakes it names (Claude reads the post, and
-# only when today's posts changed). Nothing is copied from Threads (owner 2026-12-15).
+# The shop downstairs (The Butter Club): its bakes are typed in the CMS; from the shop's Threads post
+# of the day, "On today" is ticked on the bakes it names and, while "Prices from Threads" is ticked in
+# the CMS (default, owner 2026-12-19), a price the post gives replaces the typed one (Claude reads the
+# post, and only when today's posts changed). New bakes are never added from Threads.
 if [ -n "${THREADS_TOKEN:-}" ]; then
   mkdir -p "$HOME_DIR/state" "$HOME_DIR/logs"
   flock -w 300 "$HOME_DIR/threads.lock" node "$KIT/tools/threads-fetch.mjs" >>"$HOME_DIR/logs/threads-fetch.log" 2>&1 || true

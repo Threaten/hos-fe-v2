@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Which of The Butter Club's bakes are on today, from the shop's own Threads post of the day,
 // read through the official Threads API with the account's token (set up once with threads-token.mjs).
-// Read-only on Threads; nothing is copied from it (owner 2026-12-15). The shop's bakes and prices
-// live in the CMS (Branches > Shop downstairs > Our bakes); this only ticks "On today" on the ones
-// today's posts name, and never changes a name or a price.
+// Read-only on Threads. The shop's bakes live in the CMS (Branches > Shop downstairs > Our bakes);
+// this ticks "On today" on the ones today's posts name and, while "Prices from Threads" is ticked
+// there (the default, owner 2026-12-19), copies a price a post gives for a bake already in the list.
+// It never adds a bake or changes a name.
 //
 //   node threads-fetch.mjs           tick today's bakes when today's posts are new or changed
 //   node threads-fetch.mjs --bakes   read today's posts again even when nothing changed
@@ -128,12 +129,13 @@ function readTodaysBakes(texts, bakes) {
     "Say which bakes of the list the posts say are available today, as they stand after the last post: leave out anything a later post says is sold out.",
     "Match loosely (\"tart\" is \"Tart trứng\", \"su kem\" can be either cream puff size if the post does not say), but only to items of the list.",
     "Answer with JSON only, no other text, in this shape:",
-    '{"menu": true, "today": [1, 4], "notInList": ["Bánh bông lan"]}',
+    '{"menu": true, "today": [1, 4], "prices": {"1": 25000}, "notInList": ["Bánh bông lan"]}',
     "today: the numbers of the list's items on today. notInList: bakes the posts name that are not in the list.",
-    'If the posts do not say what is baked today (a closing notice, a thank-you, news only), answer {"menu": false, "today": [], "notInList": []}. Never guess.',
+    "prices: for a list item whose price per piece the posts state outright, its number and that price in đồng as a whole number (\"25k\" and \"25.000\" are 25000). Leave an item out when no price is written for it, when the price is for a box or a combo, or when it is unclear which item a price belongs to.",
+    'If the posts do not say what is baked today (a closing notice, a thank-you, news only), answer {"menu": false, "today": [], "prices": {}, "notInList": []}. Never guess.',
     "",
     "The list:",
-    ...bakes.map((b, i) => `${i + 1}. ${b.nameVi}${b.name ? ` (${b.name})` : ""}`),
+    ...bakes.map((b, i) => `${i + 1}. ${b.nameVi}${b.name ? ` (${b.name})` : ""}${b.price ? `, now ${b.price}` : ""}`),
     "",
     ...texts.map((t, i) => `Post ${i + 1}, ${t.time}:\n${t.text}\n`),
   ].join("\n");
@@ -204,15 +206,38 @@ try {
     fs.appendFileSync(path.join(DIR, "not-in-list.txt"), `${day} ${notInList.join(", ")}\n`);
     log(`today's posts name bakes not in the list (noted, not added): ${notInList.join(", ")}`);
   }
+  // Prices the posts give, written the way the shop types them ("25.000 ₫"); off when the owner unticks "Prices from Threads"
+  const prices = new Map();
+  if (tenant.shop?.pricesFromThreads !== false) {
+    for (const [k, v] of Object.entries(answer.prices ?? {})) {
+      const i = Number(k);
+      const amount = Math.round(Number(v));
+      // a bake costs between 1.000 and 2.000.000 đồng; anything else is a misreading
+      if (!(i >= 1 && i <= bakes.length) || !(amount >= 1_000 && amount <= 2_000_000)) continue;
+      // a bake sold in sizes ("50.000 ₫ (S) · 80.000 ₫ (L)") keeps its typed prices: one number from a post would erase a size
+      if (/·|\(S\)|\(L\)|\(M\)/i.test(bakes[i - 1].price ?? "")) continue;
+      const price = `${amount.toLocaleString("de-DE")} ₫`;
+      if (price !== bakes[i - 1].price) prices.set(i, price);
+    }
+  }
   const on = new Set((answer.today ?? []).map(Number).filter((n) => n >= 1 && n <= bakes.length));
-  if (!answer.menu || !on.size) {
+  const tick = Boolean(answer.menu) && on.size > 0;
+  if (!tick && !prices.size) {
     log("today's posts name none of the bakes; the ticks were left as they are");
     process.exit(0);
   }
-  // The whole group goes back as it was, with only the ticks changed (the CMS dates them itself)
-  const shop = { ...tenant.shop, bakes: bakes.map((b, i) => ({ ...b, today: on.has(i + 1) })) };
+  // The whole group goes back as it was, with only the ticks and prices changed (the CMS dates the ticks itself)
+  const shop = {
+    ...tenant.shop,
+    bakes: bakes.map((b, i) => ({ ...b, ...(tick ? { today: on.has(i + 1) } : {}), ...(prices.has(i + 1) ? { price: prices.get(i + 1) } : {}) })),
+  };
   cms("PATCH", `/api/tenants/${branch.id}`, { shop });
-  log(`on today: ${bakes.filter((_, i) => on.has(i + 1)).map((b) => b.nameVi).join(", ")}`);
+  log(tick ? `on today: ${bakes.filter((_, i) => on.has(i + 1)).map((b) => b.nameVi).join(", ")}` : "today's posts name none of the bakes; the ticks were left as they are");
+  for (const [i, price] of prices) {
+    const b = bakes[i - 1];
+    log(`price of ${b.nameVi}: ${b.price || "none"} -> ${price}`);
+    fs.appendFileSync(path.join(DIR, "price-changes.txt"), `${day} ${b.nameVi}: ${b.price || "none"} -> ${price}\n`);
+  }
 } catch (e) {
   fs.writeFileSync(ERROR_FILE, `${new Date().toISOString()} ${e.message}\n`);
   log(`FAILED: ${e.message}`);
