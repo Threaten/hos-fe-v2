@@ -12,6 +12,39 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
 
 
+/** Récolte de Saison, the House of Senses jam, sauce and syrup shop: a site of its own, not a branch */
+export const RECOLTE_NAME = "récolte de saison";
+export const RECOLTE_COLOR = "#8b2c27";
+/** Its site on this host (recolte.localhost:3001 in development); English under /en */
+export const recolteUrl = (lang: string) => `${getTenantUrl("recolte")}${lang === "en" ? "/en" : "/"}`;
+
+/** Récolte in a list of branches, laid out like a BranchEntry (same subgrid rows) */
+export function RecolteEntry() {
+  const t = useT();
+  const lang = useLang();
+  const url = recolteUrl(lang);
+  return (
+    <div className="grid grid-rows-subgrid row-span-6 content-start">
+      <span className="mb-2">
+        <a href={url} className="hs-title whitespace-nowrap hover:opacity-70 transition-opacity duration-300" style={{ color: RECOLTE_COLOR }}>
+          {RECOLTE_NAME}
+        </a>
+      </span>
+      <a href={url} className="grid grid-rows-subgrid row-span-3 content-start hover:opacity-70 transition-opacity duration-300">
+        <span className="hs-ui block mb-1.5" style={{ color: "var(--ink-soft)" }}>
+          {t("Seasonal jams, sauces and syrups")}
+        </span>
+        <span className="block text-[1rem] leading-snug" style={{ color: "var(--ink)" }}>
+          {t("Online shop, delivered across Vietnam; pick up at Red Bistro")}
+        </span>
+        <span className="hs-ui block mt-2" style={{ color: RECOLTE_COLOR }}>
+          {t("Visit the shop")} →
+        </span>
+      </a>
+    </div>
+  );
+}
+
 /** Shared list of branches, fetched once per page */
 export function useBranches() {
   const [tenants, setTenants] = useState<Tenant[]>([]);
@@ -121,7 +154,7 @@ export default function BranchSwitcher() {
         aria-controls="branch-switcher"
       >
         {t("Homes")}
-        {tenants.length > 0 && <span className="hs-count">{tenants.length}</span>}
+        {tenants.length > 0 && <span className="hs-count">{tenants.length + 1}</span>}
         <svg width="10" height="6" viewBox="0 0 20 12" aria-hidden="true" className="transition-transform duration-500" style={{ transform: open ? "rotate(180deg)" : "none" }}>
           <path d="M3 3l7 6 7-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
@@ -142,6 +175,11 @@ export default function BranchSwitcher() {
                 <BranchEntry tenant={t} isCurrent={current?.id === t.id} socials />
               </li>
             ))}
+            {tenants.length > 0 && (
+              <li className="grid grid-rows-subgrid row-span-6 pb-9 last:pb-0 sm:pb-9">
+                <RecolteEntry />
+              </li>
+            )}
           </ul>
         </div>
       </div>

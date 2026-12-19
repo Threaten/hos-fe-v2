@@ -8,7 +8,7 @@ import { hoursSchedule } from "@/app/utils/openingStatus";
 import { useTenant } from "@/app/contexts/TenantContext";
 import { mapsEmbedUrl, mapsUrl } from "@/app/utils/maps";
 import SocialIcons from "./SocialIcons";
-import { BranchEntry, useBranches } from "./BranchSwitcher";
+import { BranchEntry, RECOLTE_COLOR, RECOLTE_NAME, RecolteEntry, useBranches } from "./BranchSwitcher";
 import { ArrowRight } from "./Icons";
 import ReservationLink from "./ReservationLink";
 import { useLang, useT } from "@/app/i18n/useT";
@@ -185,13 +185,14 @@ const Footer: React.FC = () => {
               style={{ borderColor: "var(--line)" }}
             >
               <span className="hs-label">
-                {t("Our homes")}<span className="hs-count">{tenants.length}</span>
+                {t("Our homes")}<span className="hs-count">{tenants.length + 1}</span>
               </span>
               <span className="flex flex-wrap items-baseline justify-center lg:justify-between gap-x-6 gap-y-2">
                 <span className="text-[1.5rem] md:text-[1.75rem] leading-tight tracking-[-0.03em]">
                   {/* Lines break only between names (and around the "x"), never inside one */}
                   {tenants.map((t, i) => {
-                    const comma = i < tenants.length - 1 ? <span style={{ color: "var(--ink-faint)" }}>,</span> : null;
+                    // Récolte follows the branches, so every branch name takes a comma
+                    const comma = <span style={{ color: "var(--ink-faint)" }}>,</span>;
                     const shop = shopOf(t);
                     return (
                       <React.Fragment key={t.id}>
@@ -213,7 +214,8 @@ const Footer: React.FC = () => {
                         </span>
                       </React.Fragment>
                     );
-                  })}
+                  })}{" "}
+                  <span className="whitespace-nowrap" style={{ color: RECOLTE_COLOR }}>{RECOLTE_NAME}</span>
                 </span>
                 <span className="hs-ui inline-flex items-center gap-2 group-hover:opacity-60 transition-opacity duration-300" style={{ color: "var(--pen)" }}>
                   {expanded ? t("Fold away") : t("Show all")}
@@ -248,6 +250,9 @@ const Footer: React.FC = () => {
                         <BranchEntry tenant={t} isCurrent={tenant?.id === t.id} socials />
                       </li>
                     ))}
+                    <li className="grid grid-rows-subgrid row-span-6 content-start pb-10 last:pb-0 sm:pb-10">
+                      <RecolteEntry />
+                    </li>
                   </ul>
                 </div>
               </div>

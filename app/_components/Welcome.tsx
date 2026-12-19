@@ -15,6 +15,7 @@ import {
 } from "@/api/queries";
 import { getTenantUrl } from "@/app/utils/domain";
 import { tenantSiteUrl } from "@/app/utils/tenantServer";
+import { RECOLTE_COLOR, RECOLTE_NAME, recolteUrl } from "@/app/(main)/components/BranchSwitcher";
 
 interface WelcomeProps {
   /** Branches and home copy fetched on the server, so the first HTML is complete */
@@ -291,6 +292,14 @@ export default function Welcome({
                         </div>
                       );
                     })}
+                    {/* Récolte de Saison, the jam, sauce and syrup shop (a site of its own, not a branch) */}
+                    <div className="px-6 py-4 text-left text-black border-t border-gray-300">
+                      <a href={recolteUrl("en")} className="block hover:opacity-70 transition-opacity">
+                        <span className="block italic text-[1rem] whitespace-nowrap" style={{ color: RECOLTE_COLOR }}>{RECOLTE_NAME}</span>
+                        <span className="block text-[0.8rem] text-gray-600 mt-0.5">Seasonal jams, sauces and syrups</span>
+                        <span className="block text-[0.78rem] text-gray-500">Online shop, delivered across Vietnam</span>
+                      </a>
+                    </div>
                 </nav>
               </div>
             </div>
