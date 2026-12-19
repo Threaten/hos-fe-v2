@@ -62,7 +62,7 @@ export default function Footer({ site, lang }: { site: RecolteSite; lang: Lang }
             <li><Link className="rs-link--quiet" href={href("/cau-chuyen")}>{t.nav.story}</Link></li>
             <li><Link className="rs-link--quiet" href={href("/cau-chuyen#mua-vu")}>{t.nav.calendar}</Link></li>
             <li><Link className="rs-link--quiet" href={href("/hoi-dap")}>{t.nav.faq}</Link></li>
-            <li><a className="rs-link--quiet" href={lang === "en" ? "https://houseofsenses.vn" : "https://houseofsenses.vn/vi"}>House of Senses</a></li>
+            <li><a className="rs-link--quiet" href="https://houseofsenses.vn">House of Senses</a></li>
           </ul>
         </div>
         <div>
