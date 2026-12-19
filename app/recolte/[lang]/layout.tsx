@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "../recolte.css";
+import { CartProvider } from "../_components/Cart";
+import Header from "../_components/Header";
+import Footer from "../_components/Footer";
+import { LangProvider } from "../_components/Lang";
+import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
+import { dict } from "../_lib/dict";
+import { LANGS, isLang } from "../_lib/i18n";
+import { alternatesFor } from "../_lib/seo";
+import { notFound } from "next/navigation";
+import { resolveBackendMediaUrl } from "@/app/utils/media";
+
+/**
+ * Récolte de Saison: recolte.houseofsenses.vn (middleware rewrites the subdomain to /recolte/vi,
+ * and recolte.houseofsenses.vn/en/… to /recolte/en/…).
+ * A shop of its own, not a branch: its own type, colours, header, basket and footer.
+ */
+/* One family for everything, as on the jar label: heavy italic for names, tracked caps for small print */
+const inter = Inter({
+  subsets: ["latin", "latin-ext", "vietnamese"],
+  style: ["normal", "italic"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+type Props = { params: Promise<{ lang: string }> };
+
+export function generateStaticParams() {
+  return LANGS.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLang(lang)) return {};
+  const site = await fetchSite(lang);
+  const t = dict(lang);
+  const title = site.metaTitle || (lang === "en" ? "Récolte de Saison · Seasonal jams, sauces and syrups" : "Récolte de Saison · Mứt, xốt và siro theo mùa");
+  const description = site.metaDescription || t.footer.about;
+  const image = isMedia(site.shareImage) ? resolveBackendMediaUrl(site.shareImage) : "";
+  return {
+    metadataBase: new URL(RECOLTE_URL),
+    title: { absolute: title, template: "%s · Récolte de Saison" },
+    description,
+    applicationName: "Récolte de Saison",
+    alternates: alternatesFor(lang, "/"),
+    openGraph: { siteName: "Récolte de Saison", locale: t.locale, type: "website", title, description, ...(image ? { images: [image] } : {}) },
+    icons: { icon: "/recolte-icon.svg" },
+  };
+}
+
+export default async function RecolteLayout({ children, params }: { children: React.ReactNode } & Props) {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  const site = await fetchSite(lang);
+  const t = dict(lang);
+  const announcement = site.announcement?.enabled !== false ? site.announcement?.message : null;
+  return (
+    <div className={`rs ${inter.variable}`} lang={lang}>
+      <LangProvider lang={lang}>
+        <CartProvider>
+          <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--rs-cream)] focus:px-4 focus:py-2">
+            {t.skip}
+          </a>
+          <Header announcement={announcement} />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer site={site} lang={lang} />
+        </CartProvider>
+      </LangProvider>
+    </div>
+  );
+}

@@ -1,0 +1,443 @@
+/*
+ * Récolte de Saison: an "atelier de confitures" from House of Senses.
+ *
+ * Set like a jar label: one brick red on one warm cream, nothing else. Every word is Inter; the
+ * name and the headlines in a heavy italic, the small print in tracked capitals. Solid red blocks
+ * carry the big moments (the gift box, the footer); everything else is cream. A product without a
+ * photo shows its own label. No second colour, no glows, no shadows.
+ */
+/* In the components layer, so Tailwind utilities on an element always win over these */
+@layer components {
+.rs {
+  --rs-red: #8b2c27;
+  --rs-red-deep: #6f221e;
+  --rs-paper: #f2eee3;
+  --rs-paper-2: #e9e2d2;
+  --rs-cream: #f8f5ed;
+  --rs-on-red: #f2eee3;
+
+  /* Text is the red too, softened by mixing toward the cream */
+  --rs-ink: var(--rs-red);
+  --rs-ink-soft: color-mix(in oklab, var(--rs-red) 84%, var(--rs-paper));
+  --rs-ink-faint: color-mix(in oklab, var(--rs-red) 68%, var(--rs-paper));
+  --rs-line: color-mix(in oklab, var(--rs-red) 22%, var(--rs-paper));
+  --rs-jam: var(--rs-red-deep);
+  --rs-jam-deep: var(--rs-red-deep);
+  /* Only for state, never decoration: "done" in the order timeline, the sandbox notice */
+  --rs-leaf: #4f6b3a;
+  --rs-apricot: #b8742a;
+
+  --rs-display: var(--font-inter), system-ui, sans-serif;
+  --rs-body: var(--font-inter), system-ui, sans-serif;
+
+  --rs-gutter: clamp(20px, 4vw, 56px);
+  --rs-max: 1320px;
+  --rs-section: clamp(64px, 8vw, 120px);
+  --rs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font-family: var(--rs-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.rs ::selection {
+  background: var(--rs-red);
+  color: var(--rs-on-red);
+}
+
+:where(.rs) a {
+  color: inherit;
+}
+
+.rs :focus-visible {
+  outline: 2px solid var(--rs-red);
+  outline-offset: 3px;
+}
+
+.rs-wrap {
+  width: 100%;
+  max-width: var(--rs-max);
+  margin-inline: auto;
+  padding-inline: var(--rs-gutter);
+}
+
+/* The label's voice: heavy italic, tight */
+.rs-display {
+  font-family: var(--rs-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+/* French names: the same italic, lighter */
+.rs-italic {
+  font-family: var(--rs-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* The label's small print: tracked capitals, in the red */
+.rs-eyebrow {
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--rs-ink);
+}
+
+.rs-h1 {
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: 0.98;
+}
+
+.rs-h2 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+.rs-h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.rs-lead {
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  color: var(--rs-ink-soft);
+  max-width: 38em;
+  text-wrap: pretty;
+}
+
+.rs-rule {
+  border: 0;
+  border-top: 1px solid var(--rs-line);
+}
+
+/* Buttons: solid red, pill-shaped like the label's corners; an outlined twin */
+.rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.95em 1.7em;
+  border-radius: 999px;
+  background: var(--rs-red);
+  color: var(--rs-on-red);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--rs-red);
+  transition: background 0.3s var(--rs-ease), color 0.3s var(--rs-ease), transform 0.3s var(--rs-ease);
+  cursor: pointer;
+}
+
+.rs-btn:hover {
+  background: var(--rs-red-deep);
+  border-color: var(--rs-red-deep);
+}
+
+.rs-btn:active {
+  transform: translateY(1px);
+}
+
+.rs-btn[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rs-btn--ghost {
+  background: transparent;
+  color: var(--rs-red);
+  border-color: var(--rs-red);
+}
+
+.rs-btn--ghost:hover {
+  background: var(--rs-red);
+  border-color: var(--rs-red);
+  color: var(--rs-on-red);
+}
+
+/* A block of solid red: cream type, cream buttons */
+.rs-solid {
+  background: var(--rs-red);
+  color: var(--rs-on-red);
+  --rs-ink: var(--rs-on-red);
+  --rs-ink-soft: color-mix(in oklab, var(--rs-on-red) 84%, var(--rs-red));
+  --rs-ink-faint: color-mix(in oklab, var(--rs-on-red) 66%, var(--rs-red));
+  --rs-line: color-mix(in oklab, var(--rs-on-red) 24%, var(--rs-red));
+}
+
+.rs-solid .rs-btn {
+  background: var(--rs-on-red);
+  border-color: var(--rs-on-red);
+  color: var(--rs-red);
+}
+
+.rs-solid .rs-btn:hover {
+  background: transparent;
+  color: var(--rs-on-red);
+}
+
+.rs-solid .rs-btn--ghost {
+  background: transparent;
+  border-color: var(--rs-on-red);
+  color: var(--rs-on-red);
+}
+
+.rs-solid .rs-link:hover,
+.rs-solid .rs-link--quiet:hover {
+  color: inherit;
+}
+
+.rs-solid ::selection {
+  background: var(--rs-on-red);
+  color: var(--rs-red);
+}
+
+/* A plain cream panel with a hairline: the gift box */
+.rs-label {
+  background: var(--rs-cream);
+  color: var(--rs-red);
+  border: 1px solid var(--rs-line);
+  border-radius: 16px;
+}
+
+.rs-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  text-underline-offset: 0.3em;
+  transition: color 0.2s;
+}
+
+.rs-link:hover {
+  color: var(--rs-jam);
+}
+
+/* Lists of links (the footer): no underline until the pointer is on one */
+.rs-link--quiet {
+  text-decoration: underline transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.rs-link--quiet:hover {
+  color: var(--rs-jam);
+  text-decoration-color: currentColor;
+}
+
+/* Small set-in-caps notes: badges, "in season", stock. Text, not stickers. */
+.rs-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--rs-ink-soft);
+}
+
+.rs-tag--fill {
+  color: var(--rs-red);
+  font-weight: 600;
+}
+
+.rs-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Product photos sit on a soft paper tile */
+.rs-tile {
+  background: var(--rs-paper-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.rs-tile img {
+  transition: transform 1.2s var(--rs-ease);
+}
+
+.rs-card:hover .rs-tile img {
+  transform: scale(1.02);
+}
+
+.rs-logo {
+  height: auto;
+}
+
+/* A product without a photo sits on a flat wash of its own colour */
+.rs-tint {
+  background: var(--rs-paper-2);
+}
+
+/* The colour of a fruit, as a small round swatch next to its name */
+.rs-swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--swatch, var(--rs-jam));
+  flex-shrink: 0;
+}
+
+/* Until there is a photo: the wordmark on one line, faint, across the middle of the tile */
+.rs-mark {
+  font-family: var(--rs-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 7cqw;
+  color: var(--rs-red);
+  opacity: 0.25;
+  user-select: none;
+}
+
+/* Forms */
+.rs-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.rs-field label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--rs-ink-soft);
+}
+
+.rs-input {
+  width: 100%;
+  background: var(--rs-cream);
+  border: 1px solid var(--rs-line);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  font: inherit;
+  color: var(--rs-ink);
+  transition: border-color 0.2s;
+}
+
+.rs-input:focus {
+  outline: none;
+  border-color: var(--rs-jam);
+}
+
+.rs-choice {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  border: 1px solid var(--rs-line);
+  border-radius: 10px;
+  padding: 0.95rem 1.1rem;
+  cursor: pointer;
+  background: var(--rs-cream);
+  transition: border-color 0.2s;
+}
+
+.rs-choice:has(input:checked) {
+  border-color: var(--rs-jam);
+  box-shadow: inset 0 0 0 1px var(--rs-jam);
+}
+
+.rs-choice input {
+  accent-color: var(--rs-jam);
+  margin-top: 0.3em;
+}
+
+.rs-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rs-line);
+  border-radius: 999px;
+  background: var(--rs-cream);
+}
+
+.rs-qty button {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--rs-ink);
+}
+
+.rs-qty button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.rs-qty span {
+  min-width: 2ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich text from the CMS */
+.rs-prose p + p {
+  margin-top: 1em;
+}
+
+/* The harvest calendar */
+.rs-cal {
+  display: grid;
+  grid-template-columns: minmax(9rem, 17rem) repeat(12, minmax(1.6rem, 1fr));
+  align-items: center;
+}
+
+.rs-cal > * {
+  display: contents;
+}
+
+.rs-cal > * > * {
+  border-bottom: 1px solid var(--rs-line);
+  min-height: 3.1rem;
+  display: flex;
+  align-items: center;
+}
+
+.rs-cal__now {
+  background: color-mix(in oklab, var(--rs-jam) 6%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-tile img {
+    transition: none;
+  }
+}
+
+.rs-drawer-enter {
+  animation: rs-slide 0.45s var(--rs-ease);
+}
+
+@keyframes rs-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.rs-fade-enter {
+  animation: rs-fade 0.3s ease;
+}
+
+@keyframes rs-fade {
+  from {
+    opacity: 0;
+  }
+}
+}
