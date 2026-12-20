@@ -191,7 +191,7 @@ const Footer: React.FC = () => {
                 <span className="text-[1.5rem] md:text-[1.75rem] leading-tight tracking-[-0.03em]">
                   {/* Lines break only between names (and around the "x"), never inside one */}
                   {tenants.map((t, i) => {
-                    // Récolte follows the branches, so every branch name takes a comma
+                    // Bonne Saison follows the branches, so every branch name takes a comma
                     const comma = <span style={{ color: "var(--ink-faint)" }}>,</span>;
                     const shop = shopOf(t);
                     return (

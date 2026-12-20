@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 
 /**
- * Every piece of text the Récolte site writes itself, in Vietnamese and English. What editors
+ * Every piece of text the Bonne Saison site writes itself, in Vietnamese and English. What editors
  * write (products, the home page, the story…) comes from the CMS instead, in its English twin
  * fields (data.ts). No server code here: client components use it too.
  */
@@ -12,7 +12,7 @@ const vi = {
   brandBy: "par House of Senses",
   /* The jar label: small print above and below the name */
   label: { kicker: "Épicerie de saison", range: "Mứt · Xốt · Siro" },
-  home: "Récolte de Saison, trang chủ",
+  home: "Bonne Saison, trang chủ",
 
   nav: {
     shop: "Kệ hàng",
@@ -135,7 +135,7 @@ const vi = {
 
   shop: {
     metaTitle: "Kệ hàng: mứt, xốt, siro và hộp quà",
-    metaDescription: "Tất cả các hũ của Récolte de Saison: mứt trái cây ít đường, xốt, siro thảo mộc và hộp quà theo mùa. Đặt online, giao toàn quốc.",
+    metaDescription: "Tất cả các hũ của Bonne Saison: mứt trái cây ít đường, xốt, siro thảo mộc và hộp quà theo mùa. Đặt online, giao toàn quốc.",
     eyebrow: "Kệ hàng",
     all: "Tất cả",
     allTitle: ["Cả ", "kệ hàng"] as [string, string],
@@ -150,7 +150,7 @@ const vi = {
 
   story: {
     metaTitle: "Câu chuyện & lịch mùa",
-    metaDescription: "Récolte de Saison bắt đầu từ căn bếp House of Senses: mứt, xốt và siro nấu từng mẻ nhỏ theo nhịp mùa của nông sản Việt. Xem lịch mùa từng loại trái.",
+    metaDescription: "Bonne Saison bắt đầu từ căn bếp House of Senses: mứt, xốt và siro nấu từng mẻ nhỏ theo nhịp mùa của nông sản Việt. Xem lịch mùa từng loại trái.",
     eyebrow: "Câu chuyện",
     noun: "[ʁe.kɔlt] · danh từ",
     definition: "Mùa thu hoạch; những gì người ta hái được trong một mùa.",
@@ -165,7 +165,7 @@ const vi = {
 
   faq: {
     metaTitle: "Hỏi đáp: giao hàng, bảo quản, quà tặng",
-    metaDescription: "Mứt, xốt, siro Récolte de Saison giữ được bao lâu, giao hàng thế nào, đặt quà công ty ra sao: những câu hỏi thường gặp.",
+    metaDescription: "Mứt, xốt, siro Bonne Saison giữ được bao lâu, giao hàng thế nào, đặt quà công ty ra sao: những câu hỏi thường gặp.",
     eyebrow: "Hỏi đáp",
     title: ["Giao hàng, ", "bảo quản", " và quà tặng"] as [string, string, string],
     fee: "Phí giao hàng",
@@ -194,7 +194,7 @@ const vi = {
   policies: {
     eyebrow: "Chính sách cửa hàng",
     faq: "Câu hỏi khác? Xem Hỏi đáp",
-    agree: ["Khi đặt hàng, bạn đồng ý với ", "điều khoản mua hàng", " và ", "chính sách bảo mật", " của Récolte."] as [string, string, string, string, string],
+    agree: ["Khi đặt hàng, bạn đồng ý với ", "điều khoản mua hàng", " và ", "chính sách bảo mật", " của Bonne Saison."] as [string, string, string, string, string],
   },
 
   service: {
@@ -283,7 +283,7 @@ const vi = {
     received: "chúng tôi đã nhận đơn.",
     paidTitle: "đơn đã được thanh toán.",
     text: (code: string) =>
-      `Bếp Récolte sẽ gọi hoặc nhắn Zalo để xác nhận trong giờ làm việc, rồi gói hũ cẩn thận và gửi đi. Giữ lại mã đơn ${code} để tra cứu khi cần.`,
+      `Bếp Bonne Saison sẽ gọi hoặc nhắn Zalo để xác nhận trong giờ làm việc, rồi gói hũ cẩn thận và gửi đi. Giữ lại mã đơn ${code} để tra cứu khi cần.`,
     continue: "Tiếp tục xem kệ hàng",
     zalo: "Nhắn Zalo",
     track: "Theo dõi đơn",
@@ -311,7 +311,7 @@ const vi = {
     sandboxText: "Chưa nối cổng thật: không có tiền nào bị trừ. Chọn kết quả để thử cả hai trường hợp.",
     order: (code: string) => `Đơn ${code}`,
     amount: "Số tiền",
-    merchant: "Récolte de Saison · House of Senses",
+    merchant: "Bonne Saison · House of Senses",
     scan: (app: string) => `Mở ${app} và quét mã`,
     demoQr: "Mã minh họa, không quét được",
     expires: "Mã hết hạn sau 15:00",
@@ -332,7 +332,7 @@ const vi = {
 
   track: {
     metaTitle: "Tra cứu đơn hàng",
-    metaDescription: "Xem tình trạng đơn Récolte de Saison bằng mã đơn và số điện thoại.",
+    metaDescription: "Xem tình trạng đơn Bonne Saison bằng mã đơn và số điện thoại.",
     eyebrow: "Tra cứu đơn",
     title: ["Đơn của bạn ", "đang ở đâu?"] as [string, string],
     text: "Nhập mã đơn (bắt đầu bằng RS-) và số điện thoại đã dùng khi đặt.",
@@ -359,7 +359,7 @@ const en: Dict = {
   skip: "Skip to content",
   brandBy: "par House of Senses",
   label: { kicker: "Épicerie de saison", range: "Jams · Sauces · Syrups" },
-  home: "Récolte de Saison, home",
+  home: "Bonne Saison, home",
 
   nav: {
     shop: "Shop",
@@ -482,7 +482,7 @@ const en: Dict = {
 
   shop: {
     metaTitle: "Shop: jams, sauces, syrups and gift boxes",
-    metaDescription: "Every jar from Récolte de Saison: low-sugar fruit jams, sauces, herb syrups and seasonal gift boxes. Order online, delivered across Vietnam.",
+    metaDescription: "Every jar from Bonne Saison: low-sugar fruit jams, sauces, herb syrups and seasonal gift boxes. Order online, delivered across Vietnam.",
     eyebrow: "Shop",
     all: "All",
     allTitle: ["All ", "the jars"],
@@ -497,7 +497,7 @@ const en: Dict = {
 
   story: {
     metaTitle: "Our story & harvest calendar",
-    metaDescription: "Récolte de Saison began in the House of Senses kitchen: jams, sauces and syrups cooked in small batches to the rhythm of Vietnamese produce. See when each fruit is in season.",
+    metaDescription: "Bonne Saison began in the House of Senses kitchen: jams, sauces and syrups cooked in small batches to the rhythm of Vietnamese produce. See when each fruit is in season.",
     eyebrow: "Our story",
     noun: "[ʁe.kɔlt] · noun",
     definition: "The harvest; what is gathered in one season.",
@@ -512,7 +512,7 @@ const en: Dict = {
 
   faq: {
     metaTitle: "FAQ: delivery, keeping, gifts",
-    metaDescription: "How long Récolte de Saison jams, sauces and syrups keep, how it is delivered, how to order company gifts: common questions.",
+    metaDescription: "How long Bonne Saison jams, sauces and syrups keep, how it is delivered, how to order company gifts: common questions.",
     eyebrow: "FAQ",
     title: ["Delivery, ", "keeping", " and gifts"],
     fee: "Delivery fee",
@@ -630,7 +630,7 @@ const en: Dict = {
     received: "we have your order.",
     paidTitle: "your order is paid.",
     text: (code: string) =>
-      `The Récolte kitchen will call or message you on Zalo during working hours to confirm, then pack the jars with care and send them off. Keep order number ${code} to track it.`,
+      `The Bonne Saison kitchen will call or message you on Zalo during working hours to confirm, then pack the jars with care and send them off. Keep order number ${code} to track it.`,
     continue: "Keep browsing",
     zalo: "Message us on Zalo",
     track: "Track the order",
@@ -658,7 +658,7 @@ const en: Dict = {
     sandboxText: "No real gateway is connected: nothing is charged. Choose an outcome to try both cases.",
     order: (code: string) => `Order ${code}`,
     amount: "Amount",
-    merchant: "Récolte de Saison · House of Senses",
+    merchant: "Bonne Saison · House of Senses",
     scan: (app: string) => `Open ${app} and scan the code`,
     demoQr: "Illustration only, not scannable",
     expires: "Code expires in 15:00",
@@ -679,7 +679,7 @@ const en: Dict = {
 
   track: {
     metaTitle: "Track an order",
-    metaDescription: "See where your Récolte de Saison order is with its number and your phone number.",
+    metaDescription: "See where your Bonne Saison order is with its number and your phone number.",
     eyebrow: "Track an order",
     title: ["Where is ", "your order?"],
     text: "Enter the order number (it starts with RS-) and the phone number you ordered with.",

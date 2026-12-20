@@ -119,7 +119,7 @@ export function LineThumb({ line, className }: { line: Pick<CartLine, "image" | 
         <img src={line.image} alt="" className="h-full w-full object-cover" />
       ) : (
         <span className="rs-mark" role="img" aria-label={line.name}>
-          Récolte de Saison
+          Bonne Saison
         </span>
       )}
     </div>

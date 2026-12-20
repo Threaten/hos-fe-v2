@@ -1,12 +1,12 @@
 /**
- * The Récolte de Saison mark: a heavy italic "R" in cream on a brick-red disc, the same as the
+ * The Bonne Saison mark: a heavy italic "B" in cream on a brick-red disc, the same as the
  * favicon (public/recolte-icon.svg). Used where the full name does not fit: the basket, the 404.
  * No hooks: works on the server and in the basket drawer alike.
  */
 export default function Logo({
   color = "#8b2c27",
   className,
-  title = "Récolte de Saison",
+  title = "Bonne Saison",
 }: {
   /** The disc's colour. Brick red unless a muted one is wanted, as in the empty basket. */
   color?: string;
@@ -33,7 +33,7 @@ export default function Logo({
         fontSize="34"
         fill="#f2eee3"
       >
-        R
+        B
       </text>
     </svg>
   );

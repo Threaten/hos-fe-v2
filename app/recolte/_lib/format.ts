@@ -1,4 +1,4 @@
-/** Shared by server and client components of the Récolte site: no server code here */
+/** Shared by server and client components of the Bonne Saison site: no server code here */
 import type { Dict } from "./dict";
 import type { Lang } from "./i18n";
 
@@ -39,5 +39,5 @@ export function onColor(hex: string | null | undefined): string {
   return l > 0.55 ? "#2a1a14" : "#fbf7f0";
 }
 
-/** A signature as the CMS keeps it ("— Bếp Récolte, …"), without the leading dash */
+/** A signature as the CMS keeps it ("— Bếp Bonne Saison, …"), without the leading dash */
 export const signed = (s: string) => s.replace(/^[\s—–-]+/, "");

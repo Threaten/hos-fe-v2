@@ -13,8 +13,8 @@ import { notFound } from "next/navigation";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 
 /**
- * Récolte de Saison: recolte.houseofsenses.vn (middleware rewrites the subdomain to /recolte/vi,
- * and recolte.houseofsenses.vn/en/… to /recolte/en/…).
+ * Bonne Saison: bonnesaison.houseofsenses.vn (middleware rewrites the subdomain to /recolte/vi,
+ * and bonnesaison.houseofsenses.vn/en/… to /recolte/en/…).
  * A shop of its own, not a branch: its own type, colours, header, basket and footer.
  */
 /* One family for everything, as on the jar label: heavy italic for names, tracked caps for small print */
@@ -36,16 +36,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLang(lang)) return {};
   const site = await fetchSite(lang);
   const t = dict(lang);
-  const title = site.metaTitle || (lang === "en" ? "Récolte de Saison · Seasonal jams, sauces and syrups" : "Récolte de Saison · Mứt, xốt và siro theo mùa");
+  const title = site.metaTitle || (lang === "en" ? "Bonne Saison · Seasonal jams, sauces and syrups" : "Bonne Saison · Mứt, xốt và siro theo mùa");
   const description = site.metaDescription || t.footer.about;
   const image = isMedia(site.shareImage) ? resolveBackendMediaUrl(site.shareImage) : "";
   return {
     metadataBase: new URL(RECOLTE_URL),
-    title: { absolute: title, template: "%s · Récolte de Saison" },
+    title: { absolute: title, template: "%s · Bonne Saison" },
     description,
-    applicationName: "Récolte de Saison",
+    applicationName: "Bonne Saison",
     alternates: alternatesFor(lang, "/"),
-    openGraph: { siteName: "Récolte de Saison", locale: t.locale, type: "website", title, description, ...(image ? { images: [image] } : {}) },
+    openGraph: { siteName: "Bonne Saison", locale: t.locale, type: "website", title, description, ...(image ? { images: [image] } : {}) },
     icons: { icon: "/recolte-icon.svg" },
   };
 }

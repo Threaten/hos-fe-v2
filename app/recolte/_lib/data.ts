@@ -4,8 +4,8 @@ import type { CmsRichText } from "@/app/components/CmsText";
 import type { Lang } from "./i18n";
 
 /**
- * Récolte de Saison (recolte.houseofsenses.vn): the House of Senses brand of jams, sauces and
- * syrups. Everything comes from the CMS group "Récolte de Saison": products, categories and the
+ * Bonne Saison (bonnesaison.houseofsenses.vn): the House of Senses brand of jams, sauces and
+ * syrups. Everything comes from the CMS group "Bonne Saison": products, categories and the
  * global "Site & checkout". Server-side only.
  *
  * Every text an editor writes has an English twin in the CMS (<name>En). For the English site the
@@ -13,7 +13,7 @@ import type { Lang } from "./i18n";
  * read `name`, `title`, `story`… in the page's language.
  */
 
-export const RECOLTE_URL = "https://recolte.houseofsenses.vn";
+export const RECOLTE_URL = "https://bonnesaison.houseofsenses.vn";
 
 export type Stock = "in" | "low" | "out" | "preorder";
 export type Badge = "new" | "limited" | "best" | "gift" | "no-sugar";

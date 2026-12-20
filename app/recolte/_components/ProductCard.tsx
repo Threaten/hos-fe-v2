@@ -8,7 +8,7 @@ import { cartItem, coverOf } from "../_lib/product";
 import { QuickAdd } from "./AddToCart";
 
 /**
- * The product's picture: its first photo from the CMS, or until there is one, the Récolte de
+ * The product's picture: its first photo from the CMS, or until there is one, the Bonne Saison de
  * Saison wordmark, faint, on a plain tile a shade darker than the page. Sized to the frame.
  */
 export function ProductVisual({ product, className = "", priority }: { product: RecolteProduct; className?: string; priority?: boolean }) {
@@ -25,7 +25,7 @@ export function ProductVisual({ product, className = "", priority }: { product: 
         <img src={cover} alt={product.name} className="absolute inset-0 h-full w-full object-cover" loading={priority ? "eager" : "lazy"} />
       ) : (
         <span aria-hidden className="rs-mark">
-          Récolte de Saison
+          Bonne Saison
         </span>
       )}
     </div>

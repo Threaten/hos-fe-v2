@@ -4,7 +4,7 @@ import Link from "next/link";
 import Logo from "../_components/Logo";
 import { useLang } from "../_components/Lang";
 
-/** Any address that leads nowhere on Récolte, in the site's own clothes and language */
+/** Any address that leads nowhere on Bonne Saison, in the site's own clothes and language */
 export default function RecolteNotFound() {
   const { t, href } = useLang();
   const k = t.lost;

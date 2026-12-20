@@ -1,6 +1,6 @@
 /**
- * The two languages of Récolte de Saison and their addresses. Vietnamese is the site as it was
- * (recolte.houseofsenses.vn/san-pham/…); English lives under /en with English words
+ * The two languages of Bonne Saison and their addresses. Vietnamese is the site as it was
+ * (bonnesaison.houseofsenses.vn/san-pham/…); English lives under /en with English words
  * (/en/shop/…). The pages themselves are the same files (app/recolte/[lang]/…), in Vietnamese
  * folders: the middleware turns an address into the folder, href() turns a folder into an address.
  * No server code here: the middleware and client components use it too.

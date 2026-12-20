@@ -19,9 +19,9 @@ export default function LabelArt({
     <div className={`rs-tile @container flex flex-col items-center justify-center p-8 text-center ${className}`}>
       <p className="rs-eyebrow text-[max(0.6875rem,2.6cqw)]">{kicker}</p>
       <p className="rs-display mt-[4cqw] text-[max(2.25rem,12cqw)] leading-[0.95]">
-        Récolte
+        Bonne
         <br />
-        de Saison
+        Saison
       </p>
       <p className="rs-eyebrow mt-[4cqw] text-[max(0.6875rem,2.6cqw)]">{range}</p>
       <div className="mt-[10cqw] max-w-[30ch]">

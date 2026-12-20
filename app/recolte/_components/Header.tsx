@@ -22,7 +22,7 @@ export function Wordmark({
   return (
     <span className={`inline-flex flex-col leading-none ${center ? "items-center text-center" : ""} ${className}`}>
       <span className={`rs-display whitespace-nowrap ${size === "lg" ? "text-[2rem] sm:text-[2.5rem]" : "text-[1.3125rem] sm:text-[1.625rem]"}`}>
-        Récolte de Saison
+        Bonne Saison
       </span>
       <span className="mt-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.16em] sm:text-[0.625rem]">{by}</span>
     </span>

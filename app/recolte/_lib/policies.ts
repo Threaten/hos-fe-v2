@@ -87,7 +87,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
       case "dieu-khoan":
         return {
           title,
-          intro: "The short version of how buying from Récolte de Saison works.",
+          intro: "The short version of how buying from Bonne Saison works.",
           sections: [
             { heading: "Orders", body: ["An order is confirmed once we have called or messaged you. Prices are in Vietnamese dong and are those shown when you place the order."] },
             { heading: "Seasonal stock", body: ["We cook in small batches while the fruit is in season. If a jar runs out after you order, we tell you and refund or swap it, as you prefer."] },
@@ -133,7 +133,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
         sections: [
           { heading: "Thông tin chúng tôi lưu", body: ["Họ tên, số điện thoại, địa chỉ giao hàng, email nếu bạn để lại, và ghi chú kèm đơn."] },
           { heading: "Dùng để làm gì", body: ["Xác nhận đơn, giao hàng và liên hệ với bạn về đơn đó. Chúng tôi không gửi tin quảng cáo nếu bạn không yêu cầu."] },
-          { heading: "Ai được xem", body: ["Nhân viên bếp Récolte, đơn vị giao hàng mang kiện đến bạn, và cổng thanh toán nếu bạn trả trực tuyến. Chúng tôi không bán hay cho thuê thông tin của bạn."] },
+          { heading: "Ai được xem", body: ["Nhân viên bếp Bonne Saison, đơn vị giao hàng mang kiện đến bạn, và cổng thanh toán nếu bạn trả trực tuyến. Chúng tôi không bán hay cho thuê thông tin của bạn."] },
           { heading: "Trên thiết bị của bạn", body: ["Giỏ hàng và mã các đơn gần đây được lưu ngay trong trình duyệt của bạn để lần sau vẫn còn. Xoá dữ liệu trình duyệt sẽ xoá chúng."] },
           { heading: "Quyền của bạn", body: [`Để xem, sửa hoặc xoá thông tin chúng tôi đang lưu, hãy liên hệ qua ${contact}.`] },
         ],
@@ -141,7 +141,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
     case "dieu-khoan":
       return {
         title,
-        intro: "Tóm tắt cách mua hàng tại Récolte de Saison.",
+        intro: "Tóm tắt cách mua hàng tại Bonne Saison.",
         sections: [
           { heading: "Đặt hàng", body: ["Đơn được xác nhận sau khi chúng tôi gọi hoặc nhắn tin cho bạn. Giá tính bằng đồng Việt Nam, theo giá hiển thị lúc bạn đặt."] },
           { heading: "Hàng theo mùa", body: ["Chúng tôi nấu từng mẻ nhỏ khi trái cây vào mùa. Nếu một hũ hết sau khi bạn đặt, chúng tôi sẽ báo và hoàn tiền hoặc đổi hũ khác, tuỳ bạn chọn."] },

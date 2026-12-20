@@ -67,7 +67,7 @@ export default async function ProductPage({ params }: Props) {
           name: product.name,
           description: product.tagline || plainText(product.description).slice(0, 300),
           image: photos.map((p) => resolveBackendMediaUrl(p)),
-          brand: { "@type": "Brand", name: "Récolte de Saison" },
+          brand: { "@type": "Brand", name: "Bonne Saison" },
           url: `${RECOLTE_URL}${href(`/san-pham/${product.slug}`)}`,
           offers: {
             "@type": "Offer",

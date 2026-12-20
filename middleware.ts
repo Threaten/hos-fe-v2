@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { parsePath as parseRecoltePath } from "./app/recolte/_lib/i18n";
 
-export const RECOLTE_SUBDOMAINS = ["recolte", "recoltedesaison"];
+export const RECOLTE_SUBDOMAINS = ["bonnesaison"];
+/** The brand's earlier names: these move, address and all, to bonnesaison.<host> */
+const RECOLTE_OLD_SUBDOMAINS = ["recolte", "recoltedesaison", "bonne-saison"];
 
 export function middleware(request: NextRequest) {
   const hostname = request.headers.get("host") || "";
@@ -34,9 +36,13 @@ export function middleware(request: NextRequest) {
     subdomain = parts[0];
   }
 
-  // Récolte de Saison, the House of Senses jam & sauce brand, is a site of its own (app/recolte),
-  // not a branch: recolte.houseofsenses.vn (and recoltedesaison.…) → /recolte/vi/…, and its
-  // English pages recolte.houseofsenses.vn/en/shop/… → /recolte/en/san-pham/… (recolte/_lib/i18n.ts)
+  // Bonne Saison, the House of Senses jam & sauce brand, is a site of its own (app/recolte),
+  // not a branch: bonnesaison.houseofsenses.vn → /recolte/vi/…, and its
+  // English pages bonnesaison.houseofsenses.vn/en/shop/… → /recolte/en/san-pham/… (recolte/_lib/i18n.ts)
+  if (subdomain && RECOLTE_OLD_SUBDOMAINS.includes(subdomain)) {
+    const host = `${RECOLTE_SUBDOMAINS[0]}.${hostname.split(".").slice(1).join(".")}`;
+    return NextResponse.redirect(publicUrl(request, host, request.nextUrl.pathname), 301);
+  }
   if (subdomain && RECOLTE_SUBDOMAINS.includes(subdomain)) {
     const url = request.nextUrl.clone();
     if (url.pathname === "/sitemap.xml" || url.pathname === "/robots.txt") {
@@ -51,10 +57,8 @@ export function middleware(request: NextRequest) {
 
   // /recolte on the main domain: the brand lives on its own subdomain
   if ((!subdomain || subdomain === "www") && (requestPath === "/recolte" || requestPath.startsWith("/recolte/"))) {
-    const url = request.nextUrl.clone();
-    url.host = `${RECOLTE_SUBDOMAINS[0]}.${hostname.replace(/^www\./, "")}`;
-    url.pathname = requestPath.slice("/recolte".length) || "/";
-    return NextResponse.redirect(url);
+    const host = `${RECOLTE_SUBDOMAINS[0]}.${hostname.replace(/^www\./, "")}`;
+    return NextResponse.redirect(publicUrl(request, host, requestPath.slice("/recolte".length) || "/"), 301);
   }
 
   // If we found a subdomain and it's not www, rewrite to tenant path
@@ -71,6 +75,15 @@ export function middleware(request: NextRequest) {
   return NextResponse.next({ request: { headers } });
 }
 
+/**
+ * An address as visitors see it. Behind nginx, request.nextUrl carries the app's own port
+ * (:3001), so a redirect built from it would send people to https://…:3001.
+ */
+function publicUrl(request: NextRequest, host: string, pathname: string) {
+  const proto = request.headers.get("x-forwarded-proto") ?? request.nextUrl.protocol.replace(":", "");
+  return new URL(`${proto}://${host}${pathname}${request.nextUrl.search}`);
+}
+
 export const config = {
   matcher: [
     /*
@@ -81,7 +94,7 @@ export const config = {
      * - favicon.ico, apple-touch-icon*.png (the site icon, from the CMS logo)
      * - public assets (media/, menu-images/, the pdf.js worker), which must
      *   resolve on tenant subdomains instead of being rewritten to /tenant/…
-     * - recolte-icon.svg and recolte-payments/ (the Récolte favicon and payment logos)
+     * - recolte-icon.svg and recolte-payments/ (the Bonne Saison favicon and payment logos)
      */
     "/((?!api|_next/static|_next/image|favicon.ico|apple-touch-icon|media/|menu-images/|pdf\\.worker\\.min\\.js|recolte-icon\\.svg|recolte-payments/).*)",
   ],

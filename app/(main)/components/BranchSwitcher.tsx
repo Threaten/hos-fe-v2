@@ -12,13 +12,13 @@ import { useLang, useT } from "@/app/i18n/useT";
 import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/utils/shopPaths";
 
 
-/** Récolte de Saison, the House of Senses jam, sauce and syrup shop: a site of its own, not a branch */
-export const RECOLTE_NAME = "récolte de saison";
+/** Bonne Saison, the House of Senses jam, sauce and syrup shop: a site of its own, not a branch */
+export const RECOLTE_NAME = "bonne saison";
 export const RECOLTE_COLOR = "#8b2c27";
-/** Its site on this host (recolte.localhost:3001 in development); English under /en */
-export const recolteUrl = (lang: string) => `${getTenantUrl("recolte")}${lang === "en" ? "/en" : "/"}`;
+/** Its site on this host (bonnesaison.localhost:3001 in development); English under /en */
+export const recolteUrl = (lang: string) => `${getTenantUrl("bonnesaison")}${lang === "en" ? "/en" : "/"}`;
 
-/** Récolte in a list of branches, laid out like a BranchEntry (same subgrid rows) */
+/** Bonne Saison in a list of branches, laid out like a BranchEntry (same subgrid rows) */
 export function RecolteEntry() {
   const t = useT();
   const lang = useLang();

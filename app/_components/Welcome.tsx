@@ -292,7 +292,7 @@ export default function Welcome({
                         </div>
                       );
                     })}
-                    {/* Récolte de Saison, the jam, sauce and syrup shop (a site of its own, not a branch) */}
+                    {/* Bonne Saison, the jam, sauce and syrup shop (a site of its own, not a branch) */}
                     <div className="px-6 py-4 text-left text-black border-t border-gray-300">
                       <a href={recolteUrl("en")} className="block hover:opacity-70 transition-opacity">
                         <span className="block italic text-[1rem] whitespace-nowrap" style={{ color: RECOLTE_COLOR }}>{RECOLTE_NAME}</span>

@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { API_URL } from "@/app/utils/constants";
 
 /**
- * Places a Récolte de Saison order in the CMS. Only the fields a buyer may set are passed on;
+ * Places a Bonne Saison order in the CMS. Only the fields a buyer may set are passed on;
  * the CMS works out prices, delivery and the total itself (collections/Recolte/Orders.ts).
  */
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
