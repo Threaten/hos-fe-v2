@@ -52,7 +52,7 @@ export default function Track({ initialCode }: { initialCode: string }) {
         <form onSubmit={submit} className="mt-10 grid gap-4">
           <div className="rs-field">
             <label htmlFor="track-code">{k.code}</label>
-            <input id="track-code" className="rs-input uppercase" value={code} onChange={(e) => setCode(e.target.value)} placeholder="RS-XXXXXX" required maxLength={12} autoComplete="off" />
+            <input id="track-code" className="rs-input uppercase" value={code} onChange={(e) => setCode(e.target.value)} placeholder="BS-XXXXXX" required maxLength={12} autoComplete="off" />
           </div>
           <div className="rs-field">
             <label htmlFor="track-phone">{k.phone}</label>

@@ -6,7 +6,7 @@ export async function GET(request: Request) {
   const from = new URL(request.url).searchParams;
   const q = new URLSearchParams();
   const code = (from.get("code") ?? "").trim().toUpperCase().slice(0, 12);
-  if (!/^RS-[A-Z0-9]{6}$/.test(code)) return NextResponse.json({ error: "not-found" }, { status: 404 });
+  if (!/^(BS|RS)-[A-Z0-9]{6}$/.test(code)) return NextResponse.json({ error: "not-found" }, { status: 404 });
   q.set("code", code);
   const token = (from.get("token") ?? "").slice(0, 64);
   const phone = (from.get("phone") ?? "").replace(/[^\d+]/g, "").slice(0, 16);

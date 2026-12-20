@@ -67,7 +67,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
           intro: "Preserves are food, so we cannot take back an opened jar because of taste. Anything that arrives wrong is ours to put right.",
           sections: [
             { heading: "What we replace", body: ["A jar that arrives broken, cracked or leaking.", "A product that is not the one you ordered.", "A jar past its best-before date on arrival."] },
-            { heading: "How", body: [`Within 48 hours of delivery, send a photo of the jar and your order code (RS-…) to ${contact}. We send a new jar at no cost, or refund you if that product is out of season.`] },
+            { heading: "How", body: [`Within 48 hours of delivery, send a photo of the jar and your order code (BS-…) to ${contact}. We send a new jar at no cost, or refund you if that product is out of season.`] },
             { heading: "Refunds", body: ["Refunds go back by bank transfer, or to the wallet or card you paid with, within 7 working days of our confirmation."] },
             { heading: "What we cannot take back", body: ["Opened jars, unless the product itself was faulty.", "Jars kept in a way that differs from the storage advice on the label."] },
           ],
@@ -121,7 +121,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
         intro: "Mứt là thực phẩm nên chúng tôi không nhận lại hũ đã mở vì không hợp khẩu vị. Còn mọi thứ đến tay bạn không đúng, chúng tôi chịu trách nhiệm.",
         sections: [
           { heading: "Trường hợp được đổi", body: ["Hũ bị vỡ, nứt hoặc rò khi nhận.", "Giao sai sản phẩm so với đơn.", "Hũ đã quá hạn sử dụng khi đến tay bạn."] },
-          { heading: "Cách đổi", body: [`Trong 48 giờ sau khi nhận hàng, gửi ảnh hũ và mã đơn (RS-…) qua ${contact}. Chúng tôi gửi hũ mới miễn phí, hoặc hoàn tiền nếu sản phẩm đã hết mùa.`] },
+          { heading: "Cách đổi", body: [`Trong 48 giờ sau khi nhận hàng, gửi ảnh hũ và mã đơn (BS-…) qua ${contact}. Chúng tôi gửi hũ mới miễn phí, hoặc hoàn tiền nếu sản phẩm đã hết mùa.`] },
           { heading: "Hoàn tiền", body: ["Tiền được hoàn bằng chuyển khoản, hoặc về ví hay thẻ bạn đã dùng, trong 7 ngày làm việc kể từ khi chúng tôi xác nhận."] },
           { heading: "Không áp dụng", body: ["Hũ đã mở, trừ khi sản phẩm bị lỗi.", "Hũ bảo quản khác với hướng dẫn trên nhãn."] },
         ],
