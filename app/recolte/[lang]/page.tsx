@@ -11,7 +11,8 @@ import Logo from "../_components/Logo";
 import Prose from "../_components/Prose";
 import { dict } from "../_lib/dict";
 import { href as hrefFor, isLang, shelfHref, type Lang } from "../_lib/i18n";
-import { alternatesFor } from "../_lib/seo";
+import { alternatesFor, organizationLd } from "../_lib/seo";
+import { JsonLd } from "@/app/components/JsonLd";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -63,6 +64,7 @@ export default async function RecolteHome({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={organizationLd(site, lang)} />
       {/* ── Opening: the jar label, then three jars ──────────*/}
       <section className="rs-wrap pb-[var(--rs-section)] pt-16 text-center md:pt-28">
         <div>
@@ -280,6 +282,9 @@ export default async function RecolteHome({ params }: Props) {
                   {gift.name}
                 </Link>
               )}
+              <Link href={href("/qua-tet")} className="rs-link text-[0.9375rem]">
+                {t.nav.tet}
+              </Link>
               {(site.zalo || site.phone) && (
                 <a href={site.zalo ? `https://zalo.me/${site.zalo.replace(/\D/g, "")}` : `tel:${site.phone}`} className="rs-link text-[0.9375rem]">
                   {h.giftsCompany}

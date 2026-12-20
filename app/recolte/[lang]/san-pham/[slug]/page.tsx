@@ -8,7 +8,7 @@ import { RECOLTE_URL, categoryOf, fetchProduct, fetchProducts, fetchSite } from 
 import { inSeason, seasonLabel, vnd } from "../../../_lib/format";
 import { dict } from "../../../_lib/dict";
 import { href as hrefFor, isLang, shelfHref } from "../../../_lib/i18n";
-import { alternatesFor } from "../../../_lib/seo";
+import { alternatesFor, breadcrumbLd, defaultShareImage, offerTerms } from "../../../_lib/seo";
 import { cartItem, photosOf } from "../../../_lib/product";
 import { ProductGrid, ProductVisual } from "../../../_components/ProductCard";
 import { AddToCart } from "../../../_components/AddToCart";
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: product.meta?.title || `${product.name}${product.size ? ` (${product.size.split("·")[0].trim()})` : ""}`,
     description,
     alternates: alternatesFor(lang, `/san-pham/${product.slug}`),
-    openGraph: { title: product.name, description, ...(image ? { images: [resolveBackendMediaUrl(image)] } : {}) },
+    openGraph: { title: product.name, description, images: [image ? resolveBackendMediaUrl(image) : defaultShareImage(lang)] },
   };
 }
 
@@ -74,8 +74,17 @@ export default async function ProductPage({ params }: Props) {
             priceCurrency: "VND",
             price: product.price,
             availability: soldOut ? "https://schema.org/OutOfStock" : product.stock === "preorder" ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+            url: `${RECOLTE_URL}${href(`/san-pham/${product.slug}`)}`,
+            ...offerTerms(site, lang, product.price),
           },
         }}
+      />
+      <JsonLd
+        data={breadcrumbLd(lang, [
+          [t.nav.shop, "/san-pham"],
+          ...(category ? [[category.name, `/san-pham?${lang === "en" ? "type" : "loai"}=${category.slug}`] as [string, string]] : []),
+          [product.name, `/san-pham/${product.slug}`],
+        ])}
       />
       <div className="rs-wrap pt-8">
         <nav aria-label={t.product.breadcrumb} className="text-sm text-[var(--rs-ink-faint)]">

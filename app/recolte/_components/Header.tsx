@@ -43,7 +43,7 @@ export default function Header({ announcement }: { announcement?: string | null 
     { href: "/san-pham", label: t.nav.shop },
     { href: "/cau-chuyen#mua-vu", label: t.nav.calendar },
     { href: "/cau-chuyen", label: t.nav.story },
-    { href: "/#qua-tang", label: t.nav.gifts },
+    { href: "/qua-tet", label: t.nav.tet },
     { href: "/hoi-dap", label: t.nav.faq },
   ];
   const other = lang === "vi" ? "en" : "vi";

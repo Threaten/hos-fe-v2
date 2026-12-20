@@ -8,7 +8,7 @@ import { LangProvider } from "../_components/Lang";
 import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
 import { dict } from "../_lib/dict";
 import { LANGS, isLang } from "../_lib/i18n";
-import { alternatesFor } from "../_lib/seo";
+import { alternatesFor, defaultShareImage } from "../_lib/seo";
 import { notFound } from "next/navigation";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 
@@ -45,7 +45,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     applicationName: "Bonne Saison",
     alternates: alternatesFor(lang, "/"),
-    openGraph: { siteName: "Bonne Saison", locale: t.locale, type: "website", title, description, ...(image ? { images: [image] } : {}) },
+    openGraph: { siteName: "Bonne Saison", locale: t.locale, type: "website", title, description, images: [image || defaultShareImage(lang)] },
+    twitter: { card: "summary_large_image" },
     icons: { icon: "/recolte-icon.svg" },
   };
 }

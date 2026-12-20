@@ -19,6 +19,7 @@ const EN: Record<string, string> = {
   "thanh-toan": "pay",
   "tra-cuu": "track",
   "chinh-sach": "policies",
+  "qua-tet": "tet-gifts",
 };
 const VI: Record<string, string> = Object.fromEntries(Object.entries(EN).map(([vi, en]) => [en, vi]));
 

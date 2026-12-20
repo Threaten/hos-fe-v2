@@ -94,8 +94,8 @@ export const config = {
      * - favicon.ico, apple-touch-icon*.png (the site icon, from the CMS logo)
      * - public assets (media/, menu-images/, the pdf.js worker), which must
      *   resolve on tenant subdomains instead of being rewritten to /tenant/…
-     * - recolte-icon.svg and recolte-payments/ (the Bonne Saison favicon and payment logos)
+     * - recolte-icon.svg, recolte-payments/ and bonne-saison/ (the favicon, payment logos, share images)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|apple-touch-icon|media/|menu-images/|pdf\\.worker\\.min\\.js|recolte-icon\\.svg|recolte-payments/).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|apple-touch-icon|media/|menu-images/|pdf\\.worker\\.min\\.js|recolte-icon\\.svg|recolte-payments/|bonne-saison/).*)",
   ],
 };

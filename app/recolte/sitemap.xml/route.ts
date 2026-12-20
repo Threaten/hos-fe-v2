@@ -7,7 +7,7 @@ export const revalidate = 3600;
 /** Every public page in Vietnamese, each with its English twin as an alternate */
 export async function GET() {
   const products = await fetchProducts();
-  const paths = ["/", "/san-pham", "/cau-chuyen", "/hoi-dap", ...POLICY_SLUGS.map((s) => `/chinh-sach/${s}`), ...products.map((p) => `/san-pham/${p.slug}`)];
+  const paths = ["/", "/san-pham", "/cau-chuyen", "/hoi-dap", "/qua-tet", ...POLICY_SLUGS.map((s) => `/chinh-sach/${s}`), ...products.map((p) => `/san-pham/${p.slug}`)];
   const url = (lang: "vi" | "en", p: string) => `${RECOLTE_URL}${href(lang, p)}`;
   const entry = (lang: "vi" | "en", p: string) =>
     `  <url><loc>${url(lang, p)}</loc><xhtml:link rel="alternate" hreflang="vi" href="${url("vi", p)}"/><xhtml:link rel="alternate" hreflang="en" href="${url("en", p)}"/></url>`;

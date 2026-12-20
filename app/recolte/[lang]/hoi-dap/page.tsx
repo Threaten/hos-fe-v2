@@ -4,7 +4,8 @@ import { vnd } from "../../_lib/format";
 import Faq from "../../_components/Faq";
 import { dict } from "../../_lib/dict";
 import { isLang } from "../../_lib/i18n";
-import { alternatesFor } from "../../_lib/seo";
+import { alternatesFor, faqLd } from "../../_lib/seo";
+import { JsonLd } from "@/app/components/JsonLd";
 import { paymentMethods } from "../../_lib/data";
 import { notFound } from "next/navigation";
 
@@ -33,6 +34,8 @@ export default async function Questions({ params }: Props) {
   ].filter(([, v]) => v) as [string, string][];
 
   return (
+    <>
+    {faq.length > 0 && <JsonLd data={faqLd(faq)} />}
     <div className="rs-wrap grid gap-14 pb-[var(--rs-section)] pt-14 md:pt-20 lg:grid-cols-[1fr_2fr] lg:gap-20">
       <div>
         <p className="rs-eyebrow mb-6">{t.faq.eyebrow}</p>
@@ -53,5 +56,6 @@ export default async function Questions({ params }: Props) {
       </div>
       <div>{faq.length ? <Faq items={faq} /> : <p className="text-[var(--rs-ink-soft)]">{t.faq.none}</p>}</div>
     </div>
+    </>
   );
 }
