@@ -455,19 +455,25 @@ const ReservationForm = ({
   const upcomingClosed = closed.filter((r) => r.to >= todayKey).slice(0, 4);
   const todaySlots = windowFor("");
 
-  // Times with no free table for this many guests. Asked again when the page comes back into view:
-  // someone else may have booked meanwhile.
+  // Times with no free table for this many guests. Asked again every few seconds while the page is in
+  // view, and as soon as it comes back into view: someone else may have booked meanwhile.
   const [fullTimes, setFullTimes] = useState<FullTimes>({});
   const [fullCheck, setFullCheck] = useState(0);
   useEffect(() => {
     const again = () => document.visibilityState === "visible" && setFullCheck((n) => n + 1);
     document.addEventListener("visibilitychange", again);
-    return () => document.removeEventListener("visibilitychange", again);
+    const timer = setInterval(again, 5000);
+    return () => {
+      document.removeEventListener("visibilitychange", again);
+      clearInterval(timer);
+    };
   }, []);
   useEffect(() => {
     if (!activeTenant?.id) return;
     let live = true;
-    fetchFullTimes(activeTenant.id, formData.quantity, todayKey).then((days) => live && days && setFullTimes(days));
+    fetchFullTimes(activeTenant.id, formData.quantity, todayKey).then((days) => {
+      if (live && days) setFullTimes((prev) => (JSON.stringify(prev) === JSON.stringify(days) ? prev : days));
+    });
     return () => {
       live = false;
     };
