@@ -880,7 +880,7 @@ const ReservationForm = ({
                     </option>
                     {hours.map((h) => (
                       <option key={h} value={String(h).padStart(2, "0")} disabled={isHourPast(h) || isHourFull(h)}>
-                        {String(h).padStart(2, "0")}{isHourFull(h) ? ` (${t("full")})` : ""}
+                        {String(h).padStart(2, "0")}{isHourFull(h) ? ` (${t("Fully booked")})` : ""}
                       </option>
                     ))}
                   </select>
