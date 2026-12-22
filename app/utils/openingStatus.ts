@@ -191,7 +191,13 @@ export function isReservationClosed(branch?: { status?: string } | null): boolea
  * Reservations). Each record is one day, or a run of days to `to`. The CMS stores them as moments; they are read as
  * calendar days in Vietnam time and compared as "YYYY-MM-DD".
  */
-export type ClosedDate = { from: string; to?: string | null; reason?: string | null };
+export type ClosedDate = {
+  from: string;
+  to?: string | null;
+  reason?: string | null;
+  startTime?: string | null;
+  endTime?: string | null;
+};
 export type ClosedRange = { from: string; to: string; reason?: string };
 
 /** "YYYY-MM-DD" of a moment, in Vietnam time */
@@ -204,10 +210,11 @@ export function restaurantDateKey(value: string | Date): string {
   }).format(new Date(value));
 }
 
-/** The closed days as day ranges, sorted, without unreadable rows */
+/** The closed days as day ranges, sorted, without unreadable rows and without records that lock only some hours */
 export function closedRanges(rows?: ClosedDate[] | null): ClosedRange[] {
   const out: ClosedRange[] = [];
   for (const row of rows ?? []) {
+    if (row?.startTime || row?.endTime) continue;
     if (!row?.from || Number.isNaN(new Date(row.from).getTime())) continue;
     const from = restaurantDateKey(row.from);
     const to = row.to && !Number.isNaN(new Date(row.to).getTime()) ? restaurantDateKey(row.to) : from;

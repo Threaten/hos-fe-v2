@@ -695,7 +695,14 @@ export const getMenuSource = (tenant?: Pick<Tenant, "menu" | "menuPages"> | null
  * Days a branch takes no bookings from the website (CMS: Days without bookings, under
  * Reservations). Dates are ISO strings; the form reads them as days in Vietnam time.
  */
-export type ClosedDay = { from: string; to?: string | null; reason?: string | null };
+export type ClosedDay = {
+  from: string;
+  to?: string | null;
+  reason?: string | null;
+  /** Only these hours of the day are locked; see fetchFullTimes */
+  startTime?: string | null;
+  endTime?: string | null;
+};
 
 const GET_CLOSED_DAYS = `
   query getClosedDays($branch: JSON) {
@@ -704,6 +711,8 @@ const GET_CLOSED_DAYS = `
         from
         to
         reason
+        startTime
+        endTime
       }
     }
   }
@@ -716,6 +725,21 @@ export const fetchClosedDays = async (branchId: string): Promise<ClosedDay[]> =>
     `/api/closed-days?where[branch][equals]=${encodeURIComponent(branchId)}&limit=200&depth=0&sort=from`,
   );
   return rest?.docs ?? [];
+};
+
+/** Arrival times with no free table, per day ("YYYY-MM-DD"), as ranges in minutes of the day, both ends included */
+export type FullTimes = Record<string, [number, number][]>;
+
+/** Always asked fresh: a table may have gone a moment ago. Null when it can't be read; the CMS still checks on sending. */
+export const fetchFullTimes = async (branchId: string, guests: number, from: string): Promise<FullTimes | null> => {
+  try {
+    const query = new URLSearchParams({ branch: branchId, guests: String(guests), from, days: "92" });
+    const res = await fetch(`${REST_PROXY_PREFIX}/reservations/availability?${query}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return ((await res.json()) as { days?: FullTimes }).days ?? null;
+  } catch {
+    return null;
+  }
 };
 
 /* END OF QUERIES */

@@ -97,6 +97,7 @@ function CalendarPicker({
   hasError,
   lastSlot,
   closed,
+  isFull,
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -105,6 +106,8 @@ function CalendarPicker({
   lastSlot: number;
   /** Days the branch takes no bookings (a private event…) */
   closed: ClosedRange[];
+  /** No free table at any time of that day ("YYYY-MM-DD") */
+  isFull: (date: string) => boolean;
 }) {
   const lang = usePageLang();
   const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
@@ -156,11 +159,12 @@ function CalendarPicker({
   };
 
   const closedOn = (day: number) => closedRangeOn(closed, dateKeyOf(viewYear, viewMonth, day));
+  const fullOn = (day: number) => !closedOn(day) && isFull(dateKeyOf(viewYear, viewMonth, day));
   const isDisabled = (day: number) => {
     const d = new Date(viewYear, viewMonth, day);
     d.setHours(0, 0, 0, 0);
     if (d < today) return true;
-    if (closedOn(day)) return true;
+    if (closedOn(day) || fullOn(day)) return true;
     // Today is closed once the last bookable slot is no longer in the future
     const now = new Date();
     return isSameLocalDay(d, now) && minutesSinceMidnight(now) >= lastSlot;
@@ -242,6 +246,7 @@ function CalendarPicker({
             {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => {
               const disabled = isDisabled(day);
               const closedRange = closedOn(day);
+              const full = fullOn(day);
               const sel = isSelected(day);
               const tod = isToday(day);
               return (
@@ -251,8 +256,8 @@ function CalendarPicker({
                   disabled={disabled}
                   onClick={() => select(day)}
                   aria-pressed={sel}
-                  aria-label={`${lang === "vi" ? `${day}/${viewMonth + 1}` : `${day} ${monthName(viewMonth, lang)}`}${closedRange ? `, ${t("no bookings")}${closedRange.reason ? ` (${reasonIn(closedRange.reason, lang)})` : ""}` : ""}`}
-                  title={closedRange ? `${t("No bookings")}${closedRange.reason ? `: ${reasonIn(closedRange.reason, lang)}` : ""}` : undefined}
+                  aria-label={`${lang === "vi" ? `${day}/${viewMonth + 1}` : `${day} ${monthName(viewMonth, lang)}`}${closedRange ? `, ${t("no bookings")}${closedRange.reason ? ` (${reasonIn(closedRange.reason, lang)})` : ""}` : full ? `, ${t("fully booked")}` : ""}`}
+                  title={closedRange ? `${t("No bookings")}${closedRange.reason ? `: ${reasonIn(closedRange.reason, lang)}` : ""}` : full ? t("Fully booked") : undefined}
                   className="w-9 h-9 mx-auto flex items-center justify-center text-[0.9375rem] tabular-nums transition-colors"
                   style={{
                     color: sel ? "var(--on-pen)" : "var(--ink)",
@@ -283,7 +288,9 @@ import {
   createCustomer,
   createReservation,
   fetchClosedDays,
+  fetchFullTimes,
   type ClosedDay,
+  type FullTimes,
   type Tenant,
 } from "@/api/queries";
 import VisitNotes from "../../components/VisitNotes";
@@ -439,6 +446,47 @@ const ReservationForm = ({
   const upcomingClosed = closed.filter((r) => r.to >= todayKey).slice(0, 4);
   const todaySlots = windowFor("");
 
+  // Times with no free table for this many guests. Asked again when the page comes back into view:
+  // someone else may have booked meanwhile.
+  const [fullTimes, setFullTimes] = useState<FullTimes>({});
+  const [fullCheck, setFullCheck] = useState(0);
+  useEffect(() => {
+    const again = () => document.visibilityState === "visible" && setFullCheck((n) => n + 1);
+    document.addEventListener("visibilitychange", again);
+    return () => document.removeEventListener("visibilitychange", again);
+  }, []);
+  useEffect(() => {
+    if (!activeTenant?.id) return;
+    let live = true;
+    fetchFullTimes(activeTenant.id, formData.quantity, todayKey).then((days) => live && days && setFullTimes(days));
+    return () => {
+      live = false;
+    };
+  }, [activeTenant?.id, formData.quantity, todayKey, fullCheck]);
+  const isFullAt = (date: string, minute: number) =>
+    (fullTimes[date] ?? []).some(([first, last]) => minute >= first && minute <= last);
+  /** The bookable times of a day: within the opening hours, still ahead, with a free table */
+  const freeTimes = (date: string): number[] => {
+    const { first, last } = windowFor(date);
+    const from = date === todayKey ? minutesSinceMidnight(new Date()) + 1 : 0;
+    const out: number[] = [];
+    for (let m = first; m <= last; m += 5) if (m >= from && !isFullAt(date, m)) out.push(m);
+    return out;
+  };
+  const isDayFull = (date: string) => !!fullTimes[date]?.length && freeTimes(date).length === 0;
+  /** "19:00 is fully booked. The nearest free times are 17:55 and 21:05." */
+  const fullMessage = (date: string, time: string): string | null => {
+    if (!date || !time) return null;
+    const [h, m] = time.split(":").map(Number);
+    const at = h * 60 + m;
+    if (!isFullAt(date, at)) return null;
+    const free = freeTimes(date);
+    const near = [free.filter((x) => x < at).pop(), free.find((x) => x > at)].filter((x): x is number => x !== undefined).map(hhmm);
+    if (near.length === 2) return t("{time} is fully booked. The nearest free times are {before} and {after}.", { time, before: near[0], after: near[1] });
+    if (near.length === 1) return t("{time} is fully booked. The nearest free time is {free}.", { time, free: near[0] });
+    return t("This day is fully booked. Please choose another day.");
+  };
+
   const [errors, setErrors] = useState<FormErrors>({});
   // The consent line above the send button: when shown, sending the form records the guest's consent
   const consentShown = useConsentShown();
@@ -468,6 +516,7 @@ const ReservationForm = ({
 
     const closedRange = closedRangeOn(closed, date);
     if (closedRange) return closedMessage(closedRange, lang);
+    if (isDayFull(date)) return t("This day is fully booked. Please choose another day.");
 
     if (
       isSameLocalDay(selectedDate, today) &&
@@ -528,7 +577,7 @@ const ReservationForm = ({
     // Validate time, then that date + time is still in the future
     const timeError =
       validateTime(formData.time) ??
-      (newErrors.date ? null : validateNotInPast(formData.date, formData.time));
+      (newErrors.date ? null : validateNotInPast(formData.date, formData.time) ?? fullMessage(formData.date, formData.time));
     if (timeError) {
       newErrors.time = timeError;
     }
@@ -611,10 +660,15 @@ const ReservationForm = ({
       setErrors({});
     } catch (error) {
       const message = error instanceof Error ? error.message : "";
+      // Someone took the last table while this guest was filling the form in
+      const full = /fully booked/i.test(message);
+      if (full) setFullCheck((n) => n + 1);
       setToast({
         message: /not taking bookings/i.test(message)
           ? message
-          : t("We could not submit the reservation. Please check the details and try again."),
+          : full
+            ? t("This time has just been fully booked. Please choose another time.")
+            : t("We could not submit the reservation. Please check the details and try again."),
         type: "error",
       });
     } finally {
@@ -655,11 +709,15 @@ const ReservationForm = ({
   const selectedHour = formData.time ? formData.time.split(":")[0] : "";
   const lastMinuteOfHour = (h: number) => Math.min(h * 60 + 55, slots.last);
   const isHourPast = (h: number) => isTodaySelected && lastMinuteOfHour(h) <= nowMinutes;
+  // Before a day is chosen every hour stays open; after that an hour needs one free 5-minute step
+  const freeToday = formData.date && fullTimes[formData.date]?.length ? freeTimes(formData.date) : null;
+  const isHourFull = (h: number) => !!freeToday && !isHourPast(h) && !freeToday.some((m) => Math.floor(m / 60) === h);
+  const timeFull = fullMessage(formData.date, formData.time);
   // A minute is unavailable when it falls outside the opening hours or is already past
   const isMinuteUnavailable = (m: string) => {
     if (!selectedHour) return false;
     const at = Number(selectedHour) * 60 + Number(m);
-    return at < slots.first || at > slots.last || (isTodaySelected && at <= nowMinutes);
+    return at < slots.first || at > slots.last || (isTodaySelected && at <= nowMinutes) || isFullAt(formData.date, at);
   };
   const hours = Array.from(
     { length: Math.floor(slots.last / 60) - Math.floor(slots.first / 60) + 1 },
@@ -772,6 +830,7 @@ const ReservationForm = ({
                 <CalendarPicker
                   lastSlot={todaySlots.last}
                   closed={closed}
+                  isFull={isDayFull}
                   value={formData.date}
                   hasError={!!errors.date}
                   onChange={(value) => {
@@ -813,15 +872,15 @@ const ReservationForm = ({
                       }));
                     }}
                     className="hs-input tabular-nums"
-                    aria-invalid={!!errors.time}
+                    aria-invalid={!!(timeFull ?? errors.time)}
                     style={{ color: hourValue ? "var(--ink)" : "var(--ink-faint)" }}
                   >
                     <option value="" disabled>
                       {t("hour")}
                     </option>
                     {hours.map((h) => (
-                      <option key={h} value={String(h).padStart(2, "0")} disabled={isHourPast(h)}>
-                        {String(h).padStart(2, "0")}
+                      <option key={h} value={String(h).padStart(2, "0")} disabled={isHourPast(h) || isHourFull(h)}>
+                        {String(h).padStart(2, "0")}{isHourFull(h) ? ` (${t("full")})` : ""}
                       </option>
                     ))}
                   </select>
@@ -840,7 +899,7 @@ const ReservationForm = ({
                       }));
                     }}
                     className="hs-input tabular-nums"
-                    aria-invalid={!!errors.time}
+                    aria-invalid={!!(timeFull ?? errors.time)}
                     style={{ color: minuteValue ? "var(--ink)" : "var(--ink-faint)" }}
                   >
                     <option value="" disabled>
@@ -853,7 +912,7 @@ const ReservationForm = ({
                     ))}
                   </select>
                 </div>
-                {errors.time && <p className="hs-error">{errors.time}</p>}
+                {(timeFull ?? errors.time) && <p className="hs-error" role="status">{timeFull ?? errors.time}</p>}
                 <p className="hs-meta mt-1">{t("Last booking 1 hour before closing.")}</p>
               </div>
             </div>
