@@ -69,7 +69,7 @@ export default async function RecolteHome({ params }: Props) {
       <section className="rs-wrap pb-[var(--rs-section)] pt-16 text-center md:pt-28">
         <div>
         <p className="rs-eyebrow">{site.hero?.eyebrow || t.label.kicker}</p>
-        <h1 className="rs-display rs-h1 mx-auto mt-6 max-w-[14ch]">
+        <h1 className="rs-display rs-h1 mx-auto mt-6 max-w-[20ch]">
           {heroTitle.map((line, i) => (
             <span key={i} className="block">
               {line}

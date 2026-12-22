@@ -2,7 +2,7 @@
  * Bonne Saison: an "atelier de confitures" from House of Senses.
  *
  * Set like a jar label: one deep red on one warm cream, nothing else. The name is the logo; every
- * other word is Inter, the headlines in a heavy italic, the small print in tracked capitals. Solid
+ * headline is Roboto Flex drawn wide with thin crossbars, like the logo's letters; the rest is Inter. Solid
  * red blocks carry the big moments (the gift box, the footer); everything else is cream. A product
  * without a photo shows the logo. No second colour, no glows, no shadows.
  */
@@ -28,7 +28,7 @@
   --rs-leaf: #4f6b3a;
   --rs-apricot: #b8742a;
 
-  --rs-display: var(--font-inter), system-ui, sans-serif;
+  --rs-display: var(--font-display), var(--font-inter), system-ui, sans-serif;
   --rs-body: var(--font-inter), system-ui, sans-serif;
 
   --rs-gutter: clamp(20px, 4vw, 56px);
@@ -68,19 +68,20 @@
   padding-inline: var(--rs-gutter);
 }
 
-/* The label's voice: heavy italic, tight */
+/* The logo's voice: wide, upright, full stems and fine crossbars (XOPQ and YOPQ are those two).
+   Names and prices need sturdier crossbars than the big headlines below. */
 .rs-display {
   font-family: var(--rs-display);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-weight: 400;
+  font-variation-settings: "wdth" 118, "XOPQ" 118, "YOPQ" 62;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
   text-wrap: balance;
 }
 
-/* French names: the same italic, lighter */
+/* French names and signatures: the text face, slanted */
 .rs-italic {
-  font-family: var(--rs-display);
+  font-family: var(--rs-body);
   font-style: italic;
   font-weight: 400;
 }
@@ -95,12 +96,16 @@
 }
 
 .rs-h1 {
-  font-size: clamp(2.75rem, 7vw, 6rem);
-  line-height: 0.98;
+  font-size: clamp(2.25rem, 5.6vw, 5rem);
+  font-variation-settings: "wdth" 138, "XOPQ" 104, "YOPQ" 46;
+  letter-spacing: -0.03em;
+  /* Room for a mark below one line and above the next (ộ over ù) */
+  line-height: 1.2;
 }
 
 .rs-h2 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(1.75rem, 3.4vw, 2.875rem);
+  font-variation-settings: "wdth" 134, "XOPQ" 108, "YOPQ" 50;
 }
 
 .rs-h3 {
@@ -306,6 +311,23 @@
   -webkit-mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
   mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
   opacity: 0.25;
+}
+
+/* The "opening soon" popup */
+.rs-soon {
+  margin: auto;
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--rs-cream);
+  color: var(--rs-ink);
+}
+
+.rs-soon::backdrop {
+  background: color-mix(in oklab, #30130f 62%, transparent);
 }
 
 /* Forms */

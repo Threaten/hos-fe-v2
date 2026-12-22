@@ -14,6 +14,12 @@ const vi = {
   label: { kicker: "Épicerie de saison", range: "Mứt · Xốt · Siro" },
   home: "Bonne Saison, trang chủ",
 
+  comingSoon: {
+    title: "Sắp ra mắt",
+    text: "Mứt, xốt và siro theo mùa, nấu từng mẻ nhỏ trong bếp House of Senses. Mời bạn dạo xem kệ hàng trước.",
+    cta: "Xem trước",
+    close: "Đóng thông báo",
+  },
   nav: {
     shop: "Kệ hàng",
     calendar: "Lịch mùa",
@@ -361,6 +367,12 @@ const en: Dict = {
   label: { kicker: "Épicerie de saison", range: "Jams · Sauces · Syrups" },
   home: "Bonne Saison, home",
 
+  comingSoon: {
+    title: "Opening soon",
+    text: "Seasonal jams, sauces and syrups, cooked in small batches in the House of Senses kitchen. Have a look around the shelves.",
+    cta: "Take a look",
+    close: "Close this message",
+  },
   nav: {
     shop: "Shop",
     calendar: "Harvest calendar",

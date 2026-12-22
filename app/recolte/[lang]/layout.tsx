@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Roboto_Flex } from "next/font/google";
 import "../recolte.css";
 import { CartProvider } from "../_components/Cart";
 import Header from "../_components/Header";
 import Footer from "../_components/Footer";
+import ComingSoon from "../_components/ComingSoon";
 import { LangProvider } from "../_components/Lang";
 import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
 import { dict } from "../_lib/dict";
@@ -17,13 +18,24 @@ import { resolveBackendMediaUrl } from "@/app/utils/media";
  * and bonnesaison.houseofsenses.vn/en/… to /recolte/en/…).
  * A shop of its own, not a branch: its own type, colours, header, basket and footer.
  */
-/* One family for everything, as on the jar label: heavy italic for names, tracked caps for small print */
+/* Text and small print */
 const inter = Inter({
   subsets: ["latin", "latin-ext", "vietnamese"],
   style: ["normal", "italic"],
   variable: "--font-inter",
   display: "swap",
 });
+
+/* Headlines: its width and stroke axes let it take the logo's proportions, Vietnamese marks included (.rs-display) */
+const display = Roboto_Flex({
+  subsets: ["latin", "vietnamese"],
+  axes: ["wdth", "XOPQ", "YOPQ"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+/** Temporary: the "opening soon" popup. Set to false (or delete ComingSoon.tsx) once the shop is open. */
+const SHOW_COMING_SOON = true;
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -58,7 +70,7 @@ export default async function RecolteLayout({ children, params }: { children: Re
   const t = dict(lang);
   const announcement = site.announcement?.enabled !== false ? site.announcement?.message : null;
   return (
-    <div className={`rs ${inter.variable}`} lang={lang}>
+    <div className={`rs ${inter.variable} ${display.variable}`} lang={lang}>
       <LangProvider lang={lang}>
         <CartProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--rs-cream)] focus:px-4 focus:py-2">
@@ -69,6 +81,7 @@ export default async function RecolteLayout({ children, params }: { children: Re
             {children}
           </main>
           <Footer site={site} lang={lang} />
+          {SHOW_COMING_SOON && <ComingSoon />}
         </CartProvider>
       </LangProvider>
     </div>

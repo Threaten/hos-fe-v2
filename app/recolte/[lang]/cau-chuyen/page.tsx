@@ -56,7 +56,7 @@ export default async function Story({ params }: Props) {
           <div>
             <Prose
               value={site.story}
-              className="text-[1.1875rem] leading-[1.8] [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-3 [&>p:first-child]:first-letter:font-[family-name:var(--rs-display)] [&>p:first-child]:first-letter:text-[4.6rem] [&>p:first-child]:first-letter:leading-[0.85] [&>p:first-child]:first-letter:text-[var(--rs-ink)]"
+              className="text-[1.1875rem] leading-[1.8] [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-3 [&>p:first-child]:first-letter:font-[family-name:var(--rs-display)] [&>p:first-child]:first-letter:[font-variation-settings:'wdth'_138,'XOPQ'_104,'YOPQ'_46] [&>p:first-child]:first-letter:text-[4.6rem] [&>p:first-child]:first-letter:leading-[0.85] [&>p:first-child]:first-letter:text-[var(--rs-ink)]"
             />
             {site.signature && <p className="rs-italic mt-8 text-xl text-[var(--rs-ink-soft)]">{signed(site.signature)}</p>}
             {promises.length > 0 && (
