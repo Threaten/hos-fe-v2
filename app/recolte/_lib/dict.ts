@@ -16,7 +16,9 @@ const vi = {
 
   comingSoon: {
     title: "Sắp ra mắt",
-    text: "Mứt, xốt và siro theo mùa, nấu từng mẻ nhỏ trong bếp House of Senses. Mời bạn dạo xem kệ hàng trước.",
+    text: "Website đang được hoàn thiện, sản phẩm và giá chưa phải bản chính thức.",
+    locked: "Chưa mở đặt hàng",
+    lockedText: "Website đang được hoàn thiện, sản phẩm và giá chưa phải bản chính thức. Bạn quay lại khi cửa hàng mở nhé, giỏ hàng vẫn được giữ trên máy này.",
     cta: "Xem trước",
     close: "Đóng thông báo",
   },
@@ -369,7 +371,9 @@ const en: Dict = {
 
   comingSoon: {
     title: "Opening soon",
-    text: "Seasonal jams, sauces and syrups, cooked in small batches in the House of Senses kitchen. Have a look around the shelves.",
+    text: "We are still finishing the website. Products and prices are not final yet.",
+    locked: "Not taking orders yet",
+    lockedText: "We are still finishing the website. Products and prices are not final yet. Please come back when the shop opens; your basket stays saved on this device.",
     cta: "Take a look",
     close: "Close this message",
   },

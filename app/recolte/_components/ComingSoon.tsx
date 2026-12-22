@@ -9,7 +9,7 @@ const SEEN = "bonne-saison-coming-soon";
 
 /**
  * "Opening soon", shown once per visit (per browser tab) over whichever page the visitor lands on.
- * Temporary: SHOW_COMING_SOON in the layout turns it off. A native dialog, so the focus trap, Esc
+ * Temporary: gone once SHOP_OPEN (_lib/launch.ts) is true. A native dialog, so the focus trap, Esc
  * and the return of focus are the browser's. It is opened from an effect, so search engines read
  * the page without it.
  */

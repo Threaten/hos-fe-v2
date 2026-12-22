@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { API_URL } from "@/app/utils/constants";
+import { SHOP_OPEN } from "@/app/recolte/_lib/launch";
 
 /**
  * Places a Bonne Saison order in the CMS. Only the fields a buyer may set are passed on;
@@ -17,6 +18,7 @@ export async function POST(request: Request) {
   }
   const en = body.lang === "en";
   const say = (vi: string, english: string) => (en ? english : vi);
+  if (!SHOP_OPEN) return NextResponse.json({ error: say("Cửa hàng chưa mở đặt hàng.", "The shop is not taking orders yet.") }, { status: 403 });
   // A field people never see: filled in only by bots
   if (str(body.website, 100)) return NextResponse.json({ error: say("Không gửi được đơn.", "The order could not be sent.") }, { status: 400 });
 

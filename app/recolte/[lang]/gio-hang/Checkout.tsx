@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart, LineThumb, QtyControl, type CartLine } from "../../_components/Cart";
 import { vnd } from "../../_lib/format";
+import { SHOP_OPEN } from "../../_lib/launch";
 import { rememberOrder } from "../../_lib/orders";
 import type { PaymentMethod } from "../../_lib/data";
 import { useLang } from "../../_components/Lang";
@@ -125,6 +126,16 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
       </h1>
 
       <form onSubmit={submit} className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        {/* Closed: nobody should type their address into a form that goes nowhere */}
+        {!SHOP_OPEN ? (
+          <div className="self-start rounded-[12px] border border-[var(--rs-line)] p-6 sm:p-10">
+            <h2 className="rs-display rs-h2">{t.comingSoon.locked}</h2>
+            <p className="rs-lead mt-4 max-w-[46ch]">{t.comingSoon.lockedText}</p>
+            <Link href={href("/san-pham")} className="rs-btn rs-btn--ghost mt-8">
+              {c.emptyCta}
+            </Link>
+          </div>
+        ) : (
         <div className="space-y-12">
           <Fieldset title={c.recipient} n={1}>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -196,6 +207,7 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           </Fieldset>
         </div>
+        )}
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-[12px] bg-[var(--rs-cream)] p-6 sm:p-8">
@@ -210,7 +222,7 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
                   <div className="flex flex-1 flex-col gap-2">
                     <div className="flex justify-between gap-3">
                       <span className="rs-display leading-tight">{l.name}</span>
-                      <span className="tabular-nums">{money(l.price * l.qty)}</span>
+                      <span className="whitespace-nowrap tabular-nums">{money(l.price * l.qty)}</span>
                     </div>
                     <div className="flex items-center justify-between">
                       <QtyControl value={l.qty} onChange={(n) => cart.setQty(l.id, n)} label={l.name} />
@@ -236,10 +248,10 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
                 {error}
               </p>
             )}
-            <button type="submit" className="rs-btn mt-6 w-full" disabled={sending}>
-              {sending ? c.sending : online ? c.placePay(money(total)) : c.place(money(total))}
+            <button type="submit" className="rs-btn mt-6 w-full" disabled={sending || !SHOP_OPEN}>
+              {!SHOP_OPEN ? t.comingSoon.locked : sending ? c.sending : online ? c.placePay(money(total)) : c.place(money(total))}
             </button>
-            <p className="mt-3 text-center text-xs text-[var(--rs-ink-faint)]">{c.confirmNote}</p>
+            {SHOP_OPEN && <p className="mt-3 text-center text-xs text-[var(--rs-ink-faint)]">{c.confirmNote}</p>}
             <ServiceNotes lang={lang} cod={checkout.methods.includes("cod")} className="mt-6" />
             <p className="mt-4 text-xs leading-relaxed text-[var(--rs-ink-faint)]">
               {t.policies.agree[0]}

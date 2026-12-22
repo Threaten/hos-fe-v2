@@ -8,6 +8,7 @@ import { X, Minus, Plus } from "lucide-react";
 import Logo from "./Logo";
 import { vnd } from "../_lib/format";
 import { useLang } from "./Lang";
+import { SHOP_OPEN } from "../_lib/launch";
 
 /**
  * The basket, kept in the browser (localStorage) so it survives a reload. Prices here are only
@@ -194,9 +195,15 @@ function CartDrawer() {
                 <span className="tabular-nums">{vnd(cart.subtotal, lang)}</span>
               </div>
               <p className="text-sm text-[var(--rs-ink-faint)]">{t.cart.shippingLater}</p>
-              <Link href={href("/gio-hang")} className="rs-btn w-full" onClick={() => cart.setOpen(false)}>
-                {t.cart.checkout}
-              </Link>
+              {SHOP_OPEN ? (
+                <Link href={href("/gio-hang")} className="rs-btn w-full" onClick={() => cart.setOpen(false)}>
+                  {t.cart.checkout}
+                </Link>
+              ) : (
+                <button type="button" className="rs-btn w-full" disabled>
+                  {t.comingSoon.locked}
+                </button>
+              )}
             </div>
           </>
         )}

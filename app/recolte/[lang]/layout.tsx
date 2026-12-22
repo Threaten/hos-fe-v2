@@ -8,6 +8,7 @@ import ComingSoon from "../_components/ComingSoon";
 import { LangProvider } from "../_components/Lang";
 import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
 import { dict } from "../_lib/dict";
+import { SHOP_OPEN } from "../_lib/launch";
 import { LANGS, isLang } from "../_lib/i18n";
 import { alternatesFor, defaultShareImage } from "../_lib/seo";
 import { notFound } from "next/navigation";
@@ -33,9 +34,6 @@ const display = Roboto_Flex({
   variable: "--font-display",
   display: "swap",
 });
-
-/** Temporary: the "opening soon" popup. Set to false (or delete ComingSoon.tsx) once the shop is open. */
-const SHOW_COMING_SOON = true;
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -81,7 +79,7 @@ export default async function RecolteLayout({ children, params }: { children: Re
             {children}
           </main>
           <Footer site={site} lang={lang} />
-          {SHOW_COMING_SOON && <ComingSoon />}
+          {!SHOP_OPEN && <ComingSoon />}
         </CartProvider>
       </LangProvider>
     </div>
