@@ -6,31 +6,11 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { useCart } from "./Cart";
 import { useLang } from "./Lang";
+import { Wordmark } from "./Logo";
 import { parsePath, switchLang } from "../_lib/i18n";
 
-export function Wordmark({
-  className = "",
-  by = "par House of Senses",
-  size = "md",
-  center,
-}: {
-  className?: string;
-  by?: string;
-  size?: "md" | "lg";
-  center?: boolean;
-}) {
-  return (
-    <span className={`inline-flex flex-col leading-none ${center ? "items-center text-center" : ""} ${className}`}>
-      <span className={`rs-display whitespace-nowrap ${size === "lg" ? "text-[2rem] sm:text-[2.5rem]" : "text-[1.3125rem] sm:text-[1.625rem]"}`}>
-        Bonne Saison
-      </span>
-      <span className="mt-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.16em] sm:text-[0.625rem]">{by}</span>
-    </span>
-  );
-}
-
 /**
- * Set like the jar label: the name dead centre in heavy italic, the links to its left and the
+ * Set like the jar label: the logo dead centre, the links to its left and the
  * language and basket to its right, all in the one red on cream. A hairline appears under the bar
  * once the page scrolls. Below xl the links fold into a menu opened from the left.
  */
@@ -111,8 +91,9 @@ export default function Header({ announcement }: { announcement?: string | null 
             </nav>
           </div>
 
-          <Link href={href("/")} aria-label={t.home}>
-            <Wordmark by={t.brandBy} center />
+          <Link href={href("/")} aria-label={t.home} className="flex flex-col items-center">
+            <Wordmark className="h-9 w-auto sm:h-10" />
+            <span className="mt-1.5 text-[0.5625rem] font-medium uppercase leading-none tracking-[0.16em]">{t.brandBy}</span>
           </Link>
 
           <div className="-mr-2 flex items-center justify-self-end text-[0.8125rem] font-medium uppercase tracking-[0.06em]">
@@ -144,7 +125,7 @@ export default function Header({ announcement }: { announcement?: string | null 
         </div>
 
         {menu && (
-          <nav id="rs-menu" aria-label={t.nav.menu} className="rs-fade-enter border-t border-[var(--rs-line)] bg-[var(--rs-paper)] lg:hidden">
+          <nav id="rs-menu" aria-label={t.nav.menu} className="rs-fade-enter border-t border-[var(--rs-line)] bg-[var(--rs-paper)] xl:hidden">
             <ul className="rs-wrap divide-y divide-[var(--rs-line)] pb-6 pt-2">
               {[...NAV, { href: "/tra-cuu", label: t.nav.track }, { href: switchLang(pathname, other), label: t.nav.otherLang, raw: true }].map((n) => (
                 <li key={n.href}>

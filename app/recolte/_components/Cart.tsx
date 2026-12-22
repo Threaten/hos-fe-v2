@@ -118,9 +118,7 @@ export function LineThumb({ line, className }: { line: Pick<CartLine, "image" | 
         // eslint-disable-next-line @next/next/no-img-element
         <img src={line.image} alt="" className="h-full w-full object-cover" />
       ) : (
-        <span className="rs-mark" role="img" aria-label={line.name}>
-          Bonne Saison
-        </span>
+        <span className="rs-mark" role="img" aria-label={line.name} />
       )}
     </div>
   );

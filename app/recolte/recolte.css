@@ -1,16 +1,17 @@
 /*
  * Bonne Saison: an "atelier de confitures" from House of Senses.
  *
- * Set like a jar label: one brick red on one warm cream, nothing else. Every word is Inter; the
- * name and the headlines in a heavy italic, the small print in tracked capitals. Solid red blocks
- * carry the big moments (the gift box, the footer); everything else is cream. A product without a
- * photo shows its own label. No second colour, no glows, no shadows.
+ * Set like a jar label: one deep red on one warm cream, nothing else. The name is the logo; every
+ * other word is Inter, the headlines in a heavy italic, the small print in tracked capitals. Solid
+ * red blocks carry the big moments (the gift box, the footer); everything else is cream. A product
+ * without a photo shows the logo. No second colour, no glows, no shadows.
  */
 /* In the components layer, so Tailwind utilities on an element always win over these */
 @layer components {
 .rs {
-  --rs-red: #8b2c27;
-  --rs-red-deep: #6f221e;
+  /* Both from the logo files: the red one, and the dark ground of the cream one */
+  --rs-red: #6e090d;
+  --rs-red-deep: #30130f;
   --rs-paper: #f2eee3;
   --rs-paper-2: #e9e2d2;
   --rs-cream: #f8f5ed;
@@ -296,18 +297,15 @@
   flex-shrink: 0;
 }
 
-/* Until there is a photo: the wordmark on one line, faint, across the middle of the tile */
+/* Until there is a photo: the logo, faint, across the middle of the tile */
 .rs-mark {
-  font-family: var(--rs-display);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -0.025em;
-  white-space: nowrap;
-  line-height: 1;
-  font-size: 7cqw;
-  color: var(--rs-red);
+  display: block;
+  width: 48%;
+  aspect-ratio: 1356 / 468;
+  background: var(--rs-red);
+  -webkit-mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
+  mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
   opacity: 0.25;
-  user-select: none;
 }
 
 /* Forms */

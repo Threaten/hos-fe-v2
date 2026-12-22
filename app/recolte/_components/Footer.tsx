@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "./Logo";
 import { paymentMethods, type RecolteSite } from "../_lib/data";
 import { POLICY_SLUGS, policyTitle } from "../_lib/policies";
 import { PaymentBadge } from "./MethodMark";
@@ -25,8 +26,8 @@ export default function Footer({ site, lang }: { site: RecolteSite; lang: Lang }
       {/* The label, writ large: the same three lines as on every jar */}
       <div className="rs-wrap border-b border-[var(--rs-line)] py-16 text-center md:py-24">
         <p className="rs-eyebrow">{t.label.kicker}</p>
-        <p className="rs-display mt-4 text-[clamp(2.75rem,9vw,7.5rem)] leading-[0.95]">Bonne Saison</p>
-        <p className="rs-eyebrow mt-5">{t.label.range}</p>
+        <Wordmark title="Bonne Saison" className="mx-auto mt-7 h-auto w-[clamp(15rem,46vw,36rem)]" />
+        <p className="rs-eyebrow mt-8">{t.label.range}</p>
       </div>
       <div className={`rs-wrap grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:py-20 ${hasContact ? "sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr]" : "sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]"}`}>
         <div className="col-span-2 lg:col-span-1">

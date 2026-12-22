@@ -24,9 +24,7 @@ export function ProductVisual({ product, className = "", priority }: { product: 
         // eslint-disable-next-line @next/next/no-img-element
         <img src={cover} alt={product.name} className="absolute inset-0 h-full w-full object-cover" loading={priority ? "eager" : "lazy"} />
       ) : (
-        <span aria-hidden className="rs-mark">
-          Bonne Saison
-        </span>
+        <span aria-hidden className="rs-mark" />
       )}
     </div>
   );

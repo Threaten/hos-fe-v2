@@ -14,7 +14,7 @@ import { SHOP_COLOR, endSentence, shopHours, shopOf, shopPath } from "@/app/util
 
 /** Bonne Saison, the House of Senses jam, sauce and syrup shop: a site of its own, not a branch */
 export const RECOLTE_NAME = "bonne saison";
-export const RECOLTE_COLOR = "#8b2c27";
+export const RECOLTE_COLOR = "#6e090d";
 /** Its site on this host (bonnesaison.localhost:3001 in development); English under /en */
 export const recolteUrl = (lang: string) => `${getTenantUrl("bonnesaison")}${lang === "en" ? "/en" : "/"}`;
 
