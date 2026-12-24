@@ -22,7 +22,7 @@ export default function VisitNotes({
       {intro}
       {tenant && (
         <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-x-10 gap-y-7 text-[1.125rem] leading-snug border-t pt-8" style={{ borderColor: "var(--line)" }}>
-          <div className="sm:col-span-2">
+          <div className="sm:col-span-2 xl:col-span-1">
             <dt className="hs-label mb-2">{t("Find us")}</dt>
             <dd>
               <span className="hs-title block mb-1.5" style={{ color: "var(--pen)" }}>

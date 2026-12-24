@@ -121,7 +121,7 @@ function Hours({ branch, separator, tr }: { branch: BranchHours; separator: bool
     <span className="basis-full grid grid-cols-[auto_auto] justify-start gap-x-3 mt-0.5">
       {schedule.map((part) => (
         <span key={part.days} className="contents">
-          <span>{tr(part.days ?? "")}</span>
+          <span className="whitespace-nowrap">{tr(part.days ?? "")}</span>
           <span className="tabular-nums whitespace-nowrap">{part.hours}</span>
         </span>
       ))}
@@ -138,7 +138,7 @@ export function OpeningHoursLines({ branch, className = "" }: { branch: BranchHo
     <span className={`grid grid-cols-[auto_auto] gap-x-3 ${className}`}>
       {schedule.map((part, i) => (
         <span key={part.days ?? i} className="contents">
-          <span>{translate(part.days ?? "", lang)}</span>
+          <span className="whitespace-nowrap">{translate(part.days ?? "", lang)}</span>
           <span className="tabular-nums whitespace-nowrap">{part.hours}</span>
         </span>
       ))}
