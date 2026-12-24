@@ -10,7 +10,7 @@ import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
 import { dict } from "../_lib/dict";
 import { SHOP_OPEN } from "../_lib/launch";
 import { LANGS, isLang } from "../_lib/i18n";
-import { alternatesFor, defaultShareImage } from "../_lib/seo";
+import { alternatesFor, defaultShareImage, describe } from "../_lib/seo";
 import { notFound } from "next/navigation";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await fetchSite(lang);
   const t = dict(lang);
   const title = site.metaTitle || (lang === "en" ? "Bonne Saison · Seasonal jams, sauces and syrups" : "Bonne Saison · Mứt, xốt và siro theo mùa");
-  const description = site.metaDescription || t.footer.about;
+  const description = describe(lang, site.metaDescription || t.footer.about);
   const image = isMedia(site.shareImage) ? resolveBackendMediaUrl(site.shareImage) : "";
   return {
     metadataBase: new URL(RECOLTE_URL),

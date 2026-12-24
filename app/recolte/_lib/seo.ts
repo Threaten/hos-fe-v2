@@ -1,5 +1,7 @@
 import { RECOLTE_URL, type RecolteSite } from "./data";
-import { href, type Lang } from "./i18n";
+import { dict } from "./dict";
+import { href, shelfHref, type Lang } from "./i18n";
+import { SHOP_OPEN } from "./launch";
 
 /** canonical + hreflang for a page, from its folder path ("/san-pham/x") */
 export function alternatesFor(lang: Lang, path: string) {
@@ -8,6 +10,35 @@ export function alternatesFor(lang: Lang, path: string) {
     languages: { vi: `${RECOLTE_URL}${href("vi", path)}`, en: `${RECOLTE_URL}${href("en", path)}`, "x-default": `${RECOLTE_URL}${href("vi", path)}` },
   };
 }
+
+/** The same for one shelf, whose address carries a query (?loai=mut, ?type=mut in English) */
+export function shelfAlternates(lang: Lang, slug: string) {
+  const url = (l: Lang) => `${RECOLTE_URL}${shelfHref(l, slug)}`;
+  return { canonical: url(lang), languages: { vi: url("vi"), en: url("en"), "x-default": url("vi") } };
+}
+
+/**
+ * A search description from real copy: sentences are added while they fit in what Google shows
+ * (about 160 characters). Until the shop opens it starts by saying so.
+ */
+export function describe(lang: Lang, ...texts: (string | null | undefined)[]) {
+  const MAX = 160;
+  let out = SHOP_OPEN ? "" : dict(lang).comingSoon.metaNote;
+  const sentences = texts.flatMap((t) => (t ?? "").replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+|$)/g) ?? []).map((s) => s.trim());
+  let added = false;
+  for (const s of sentences) {
+    const next = `${out} ${/[.!?]$/.test(s) ? s : `${s}.`}`.trim();
+    if (next.length <= MAX) out = next;
+    else if (!added) return `${next.slice(0, MAX - 1).replace(/[\s,;:]+\S*$/, "")}…`;
+    else break;
+    added = true;
+  }
+  return out;
+}
+
+/** What Google is told about buying a product: nothing can be bought before the shop opens */
+export const availability = (stock?: string | null) =>
+  `https://schema.org/${!SHOP_OPEN || stock === "out" ? "OutOfStock" : stock === "preorder" ? "PreOrder" : "InStock"}`;
 
 /**
  * The picture a link shows on Zalo, Facebook or Messenger when the CMS has none

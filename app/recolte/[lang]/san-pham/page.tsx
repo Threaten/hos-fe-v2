@@ -5,19 +5,33 @@ import { mixByCategory } from "../../_lib/product";
 import { inSeason, saigonMonth } from "../../_lib/format";
 import { ProductGrid } from "../../_components/ProductCard";
 import { dict } from "../../_lib/dict";
-import { isLang, shelfHref } from "../../_lib/i18n";
-import { alternatesFor } from "../../_lib/seo";
+import { isLang, shelfHref, shelfParam } from "../../_lib/i18n";
+import { alternatesFor, breadcrumbLd, defaultShareImage, describe, shelfAlternates } from "../../_lib/seo";
+import { JsonLd } from "@/app/components/JsonLd";
 import { notFound } from "next/navigation";
 
 export const revalidate = 60;
 
 type Props = { params: Promise<{ lang: string }>; searchParams: Promise<{ loai?: string; type?: string }> };
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const t = dict(lang);
-  return { title: t.shop.metaTitle, description: t.shop.metaDescription, alternates: alternatesFor(lang, "/san-pham") };
+  const q = await searchParams;
+  const [products, categories] = await Promise.all([fetchProducts(lang), fetchCategories(lang)]);
+  const shelf = categories.find((c) => c.slug === (q.loai ?? q.type));
+  const names = shelf ? products.filter((p) => categoryOf(p)?.id === shelf.id).map((p) => p.name) : [];
+  // A stocked shelf is a page of its own for search; "in season", and an empty shelf, belong to the shop page
+  const own = shelf && names.length > 0;
+  const title = own ? (t.shop.shelfMeta[shelf.slug] ?? shelf.name) : t.shop.metaTitle;
+  const description = own ? describe(lang, shelf.intro, `${names.slice(0, 4).join(", ")}.`) : describe(lang, t.shop.metaDescription);
+  return {
+    title,
+    description,
+    alternates: own ? shelfAlternates(lang, shelf.slug) : alternatesFor(lang, "/san-pham"),
+    openGraph: { title, description, images: [defaultShareImage(lang)] },
+  };
 }
 
 export default async function Shop({ params, searchParams }: Props) {
@@ -46,6 +60,7 @@ export default async function Shop({ params, searchParams }: Props) {
 
   return (
     <div className="rs-wrap pb-[var(--rs-section)] pt-12 md:pt-16">
+      {current && <JsonLd data={breadcrumbLd(lang, [[t.nav.shop, "/san-pham"], [current.name, `/san-pham?${shelfParam(lang)}=${current.slug}`]])} />}
       <header className="grid gap-6 pb-4 lg:grid-cols-[1fr_1fr] lg:items-end">
         <div>
           <p className="rs-eyebrow mb-4">{t.shop.eyebrow}</p>

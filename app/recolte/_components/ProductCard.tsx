@@ -6,6 +6,7 @@ import { dict } from "../_lib/dict";
 import { href, type Lang } from "../_lib/i18n";
 import { cartItem, coverOf } from "../_lib/product";
 import { QuickAdd } from "./AddToCart";
+import { SHOP_OPEN } from "../_lib/launch";
 
 /**
  * The product's picture: its first photo from the CMS, or until there is one, the Bonne Saison de
@@ -39,7 +40,9 @@ export default function ProductCard({ product, lang, priority }: { product: Reco
   const url = href(lang, `/san-pham/${product.slug}`);
   const soldOut = product.stock === "out";
   const badge = (product.badges ?? [])[0];
-  const note = soldOut
+  const note = !SHOP_OPEN
+    ? t.comingSoon.tag
+    : soldOut
     ? t.stock.out
     : product.stock && product.stock !== "in" && t.stock[product.stock]
       ? t.stock[product.stock]

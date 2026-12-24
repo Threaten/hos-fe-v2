@@ -7,8 +7,9 @@ import { JsonLd } from "@/app/components/JsonLd";
 import { RECOLTE_URL, categoryOf, fetchProduct, fetchProducts, fetchSite } from "../../../_lib/data";
 import { inSeason, seasonLabel, vnd } from "../../../_lib/format";
 import { dict } from "../../../_lib/dict";
+import { SHOP_OPEN } from "../../../_lib/launch";
 import { href as hrefFor, isLang, shelfHref } from "../../../_lib/i18n";
-import { alternatesFor, breadcrumbLd, defaultShareImage, offerTerms } from "../../../_lib/seo";
+import { alternatesFor, availability, breadcrumbLd, describe, defaultShareImage, offerTerms } from "../../../_lib/seo";
 import { cartItem, photosOf } from "../../../_lib/product";
 import { ProductGrid, ProductVisual } from "../../../_components/ProductCard";
 import { AddToCart } from "../../../_components/AddToCart";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLang(lang)) return {};
   const product = await fetchProduct(slug, lang);
   if (!product) return {};
-  const description = (product.meta?.description || product.tagline || plainText(product.description)).slice(0, 160);
+  const description = product.meta?.description ? describe(lang, product.meta.description) : describe(lang, product.tagline, plainText(product.description), product.origin && `${dict(lang).product.origin}: ${product.origin}`);
   const image = photosOf(product)[0];
   return {
     title: product.meta?.title || `${product.name}${product.size ? ` (${product.size.split("·")[0].trim()})` : ""}`,
@@ -73,7 +74,7 @@ export default async function ProductPage({ params }: Props) {
             "@type": "Offer",
             priceCurrency: "VND",
             price: product.price,
-            availability: soldOut ? "https://schema.org/OutOfStock" : product.stock === "preorder" ? "https://schema.org/PreOrder" : "https://schema.org/InStock",
+            availability: availability(product.stock),
             url: `${RECOLTE_URL}${href(`/san-pham/${product.slug}`)}`,
             ...offerTerms(site, lang, product.price),
           },
@@ -119,10 +120,11 @@ export default async function ProductPage({ params }: Props) {
             {season && !soldOut && (
               <span className="rs-tag text-[var(--rs-jam)]">{t.product.inSeason}</span>
             )}
-            {(product.badges ?? []).map((b) => (
+            {(product.badges ?? []).filter((b) => SHOP_OPEN || b !== "best").map((b) => (
               <span key={b} className="rs-tag">{t.badge[b]}</span>
             ))}
-            {product.stock && t.stock[product.stock] && <span className="rs-tag rs-tag--fill">{t.stock[product.stock]}</span>}
+            {!SHOP_OPEN && <span className="rs-tag rs-tag--fill">{t.comingSoon.tag}</span>}
+            {SHOP_OPEN && product.stock && t.stock[product.stock] && <span className="rs-tag rs-tag--fill">{t.stock[product.stock]}</span>}
           </div>
           {product.nameFr && <p className="rs-italic text-xl text-[var(--rs-ink-faint)]">{product.nameFr}</p>}
           <h1 className="rs-display mt-1 text-[clamp(2.25rem,4vw,3.5rem)]">{product.name}</h1>

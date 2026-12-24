@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/app/components/JsonLd";
 import { RECOLTE_URL, categoryOf, fetchProducts, fetchSite } from "../../_lib/data";
 import { vnd } from "../../_lib/format";
+import { dict } from "../../_lib/dict";
+import { SHOP_OPEN } from "../../_lib/launch";
 import { href as hrefFor, isLang, type Lang } from "../../_lib/i18n";
-import { alternatesFor, breadcrumbLd, defaultShareImage } from "../../_lib/seo";
+import { alternatesFor, breadcrumbLd, defaultShareImage, describe } from "../../_lib/seo";
 import ProductCard, { ProductGrid } from "../../_components/ProductCard";
 
 export const revalidate = 60;
@@ -91,11 +93,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const c = TET[lang];
+  const description = describe(lang, c.metaDescription);
   return {
     title: { absolute: `${c.metaTitle} · Bonne Saison` },
-    description: c.metaDescription,
+    description,
     alternates: alternatesFor(lang, "/qua-tet"),
-    openGraph: { title: c.metaTitle, description: c.metaDescription, images: [defaultShareImage(lang)] },
+    openGraph: { title: c.metaTitle, description, images: [defaultShareImage(lang)] },
   };
 }
 
@@ -138,6 +141,11 @@ export default async function TetGifts({ params }: Props) {
             <span className="block">{c.title[1]}</span>
           </h1>
           <p className="rs-lead mx-auto mt-7 max-w-[56ch]">{c.lead}</p>
+          {!SHOP_OPEN && (
+            <p className="mt-6">
+              <strong className="font-semibold">{dict(lang).comingSoon.tag}.</strong> {dict(lang).comingSoon.text}
+            </p>
+          )}
           <div className="mt-10 flex flex-wrap justify-center gap-3">
             <a href="#hop-qua" className="rs-btn">{c.toBoxes}</a>
             <a href="#cong-ty" className="rs-btn rs-btn--ghost">{c.toCompany}</a>
@@ -204,6 +212,8 @@ export default async function TetGifts({ params }: Props) {
         </div>
       </section>
 
+      {/* Order-by dates are a promise the shop cannot make before it opens */}
+      {SHOP_OPEN && (
       <section className="border-t border-[var(--rs-line)] bg-[var(--rs-cream)] py-[var(--rs-section)]">
         <div className="rs-wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div>
@@ -226,6 +236,7 @@ export default async function TetGifts({ params }: Props) {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
