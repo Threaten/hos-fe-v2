@@ -59,6 +59,15 @@ function toLocalDateTime(date: string, time = "00:00"): Date {
   return new Date(y, m - 1, d, hh || 0, mm || 0, 0, 0);
 }
 
+/**
+ * The time on the clock in Vietnam right now, as a local Date like the ones above. The form speaks the
+ * restaurant's time only: a guest's phone may be set to another country.
+ */
+function nowInVietnam(): Date {
+  const d = new Date(Date.now() + 7 * 3600_000);
+  return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
+}
+
 function isSameLocalDay(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
@@ -111,7 +120,7 @@ function CalendarPicker({
 }) {
   const lang = usePageLang();
   const t = (key: string, values?: Record<string, string>) => format(key, values, lang);
-  const today = new Date();
+  const today = nowInVietnam();
   today.setHours(0, 0, 0, 0);
 
   const selected = value ? new Date(value + "T00:00:00") : null;
@@ -166,7 +175,7 @@ function CalendarPicker({
     if (d < today) return true;
     if (closedOn(day) || fullOn(day)) return true;
     // Today is closed once the last bookable slot is no longer in the future
-    const now = new Date();
+    const now = nowInVietnam();
     return isSameLocalDay(d, now) && minutesSinceMidnight(now) >= lastSlot;
   };
   const isSelected = (day: number) =>
@@ -425,7 +434,7 @@ const ReservationForm = ({
   const windowFor = (date: string) =>
     slotWindow(
       activeTenant
-        ? hoursTextForDay(activeTenant, (date ? toLocalDateTime(date) : new Date()).getDay())
+        ? hoursTextForDay(activeTenant, (date ? toLocalDateTime(date) : nowInVietnam()).getDay())
         : undefined,
     );
   const slots = windowFor(formData.date);
@@ -468,7 +477,7 @@ const ReservationForm = ({
   /** The bookable times of a day: within the opening hours, still ahead, with a free table */
   const freeTimes = (date: string): number[] => {
     const { first, last } = windowFor(date);
-    const from = date === todayKey ? minutesSinceMidnight(new Date()) + 1 : 0;
+    const from = date === todayKey ? minutesSinceMidnight(nowInVietnam()) + 1 : 0;
     const out: number[] = [];
     for (let m = first; m <= last; m += 5) if (m >= from && !isFullAt(date, m)) out.push(m);
     return out;
@@ -507,7 +516,7 @@ const ReservationForm = ({
     if (!date) return t("Date is required");
 
     const selectedDate = toLocalDateTime(date);
-    const today = new Date();
+    const today = nowInVietnam();
     today.setHours(0, 0, 0, 0);
 
     if (selectedDate < today) {
@@ -520,7 +529,7 @@ const ReservationForm = ({
 
     if (
       isSameLocalDay(selectedDate, today) &&
-      minutesSinceMidnight(new Date()) >= todaySlots.last
+      minutesSinceMidnight(nowInVietnam()) >= todaySlots.last
     ) {
       return t("Today's last booking time has passed. Please choose another day");
     }
@@ -531,7 +540,7 @@ const ReservationForm = ({
   /** The chosen date + time must be strictly later than now. */
   const validateNotInPast = (date: string, time: string): string | null => {
     if (!date || !time) return null;
-    if (toLocalDateTime(date, time) <= new Date()) {
+    if (toLocalDateTime(date, time) <= nowInVietnam()) {
       return t("Please choose a time later than now");
     }
     return null;
@@ -617,9 +626,9 @@ const ReservationForm = ({
         throw new Error("Branch not found");
       }
 
-      // Combine date and time into ISO datetime string
+      // The chosen day and time are Vietnam's, whatever the guest's phone is set to
       const reservationDateTime = new Date(
-        `${formData.date}T${formData.time}`,
+        `${formData.date}T${formData.time}:00+07:00`,
       ).toISOString();
 
       // Now create the reservation with the customer ID
@@ -702,7 +711,7 @@ const ReservationForm = ({
   };
 
   // When today is selected, slots at or before the current minute can't be booked
-  const now = new Date();
+  const now = nowInVietnam();
   const nowMinutes = minutesSinceMidnight(now);
   const isTodaySelected =
     !!formData.date && isSameLocalDay(toLocalDateTime(formData.date), now);
