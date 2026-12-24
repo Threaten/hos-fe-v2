@@ -99,45 +99,44 @@ export default async function ProductPage({ params }: Props) {
         </nav>
       </div>
 
-      <section className="rs-wrap grid gap-10 pb-[var(--rs-section)] pt-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <section className="rs-wrap grid gap-7 pb-[var(--rs-section)] pt-5 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="grid gap-4 lg:sticky lg:top-24 lg:self-start">
           {photos.length > 1 ? (
             <div className="grid grid-cols-2 gap-4">
               {photos.map((ph, i) => (
-                <div key={i} className={`rs-tile rounded-[8px] ${i === 0 ? "col-span-2 aspect-[5/4]" : "aspect-square"}`}>
+                <div key={i} className={`rs-tile ${i === 0 ? "col-span-2 aspect-[5/4]" : "aspect-square"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={resolveBackendMediaUrl(ph)} alt={ph.alt || product.name} className="absolute inset-0 h-full w-full object-cover" loading={i ? "lazy" : "eager"} />
                 </div>
               ))}
             </div>
           ) : (
-            <ProductVisual product={product} className="aspect-[4/5] sm:aspect-square" priority />
+            <ProductVisual product={product} className="aspect-square" priority />
           )}
         </div>
 
         <div className="lg:pt-6">
-          <div className="mb-6 flex flex-wrap gap-2">
+          <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2 empty:hidden">
             {season && !soldOut && (
               <span className="rs-tag text-[var(--rs-jam)]">{t.product.inSeason}</span>
             )}
             {(product.badges ?? []).filter((b) => shopOpen || b !== "best").map((b) => (
               <span key={b} className="rs-tag">{t.badge[b]}</span>
             ))}
-            {!shopOpen && <span className="rs-tag rs-tag--fill">{t.comingSoon.tag}</span>}
             {shopOpen && product.stock && t.stock[product.stock] && <span className="rs-tag rs-tag--fill">{t.stock[product.stock]}</span>}
           </div>
           <h1 className="rs-display mt-1 text-[clamp(2.25rem,4vw,3.5rem)]">{product.name}</h1>
           {product.tagline && <p className="rs-lead mt-4">{product.tagline}</p>}
 
-          <p className="mt-8 flex items-baseline gap-3 text-2xl tabular-nums">
+          <p className="mt-6 flex flex-wrap items-baseline gap-x-3 text-2xl font-medium tabular-nums md:mt-8">
             {vnd(product.price, lang)}
             {product.comparePrice && product.comparePrice > product.price && (
               <s className="text-base text-[var(--rs-ink-faint)]">{vnd(product.comparePrice, lang)}</s>
             )}
-            {product.size && <span className="text-base text-[var(--rs-ink-faint)]">· {product.size}</span>}
+            {product.size && <span className="text-base font-normal text-[var(--rs-ink-faint)]">{product.size}</span>}
           </p>
 
-          <div className="mt-8">
+          <div className="mt-6 md:mt-8">
             <AddToCart item={cartItem(product)} soldOut={soldOut} preorder={product.stock === "preorder"} />
           </div>
           <ServiceNotes lang={lang} freeFrom={site.freeShippingFrom} cod={site.cod} className="mt-8" />
@@ -147,7 +146,7 @@ export default async function ProductPage({ params }: Props) {
           {details.length > 0 && (
             <dl className="mt-10 border-t border-[var(--rs-line)]">
               {details.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-[var(--rs-line)] py-4 text-[0.9375rem]">
+                <div key={k} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[9rem_1fr] gap-4 border-b border-[var(--rs-line)] py-4 text-[0.9375rem]">
                   <dt className="text-[var(--rs-ink-faint)]">{k}</dt>
                   <dd>{v}</dd>
                 </div>

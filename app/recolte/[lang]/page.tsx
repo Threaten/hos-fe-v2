@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
@@ -66,7 +65,7 @@ export default async function RecolteHome({ params }: Props) {
     <>
       <JsonLd data={organizationLd(site, lang)} />
       {/* ── Opening: the jar label, then three jars ──────────*/}
-      <section className="rs-wrap pb-[var(--rs-section)] pt-16 text-center md:pt-28">
+      <section className="rs-wrap pb-[var(--rs-section)] pt-12 text-center md:pt-20">
         <div>
         <p className="rs-eyebrow">{site.hero?.eyebrow || t.label.kicker}</p>
         <h1 className="rs-display rs-h1 mx-auto mt-6 max-w-[20ch]">
@@ -94,9 +93,9 @@ export default async function RecolteHome({ params }: Props) {
           </div>
         ) : (
           shelf.length > 0 && (
-            <ul className="-mx-[var(--rs-gutter)] mt-16 flex snap-x snap-mandatory scroll-px-[var(--rs-gutter)] gap-4 overflow-x-auto [scrollbar-width:none] px-[var(--rs-gutter)] pb-2 text-left sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
+            <ul className="-mx-[var(--rs-gutter)] mt-12 flex snap-x snap-mandatory scroll-px-[var(--rs-gutter)] gap-4 overflow-x-auto [scrollbar-width:none] px-[var(--rs-gutter)] pb-2 text-left sm:mx-0 sm:grid sm:grid-cols-3 md:mt-16 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0">
               {shelf.map((p) => (
-                <li key={p.id} className="w-[72%] shrink-0 snap-start sm:w-auto">
+                <li key={p.id} className="w-[62%] shrink-0 snap-start sm:w-auto">
                   <Link href={href(`/san-pham/${p.slug}`)} className="group block">
                     <ProductVisual product={p} className="aspect-[4/5]" priority />
                     <span className="mt-4 flex items-baseline justify-between gap-3">
@@ -114,12 +113,13 @@ export default async function RecolteHome({ params }: Props) {
       {/* ── This month's jars ─────────────────────────────── */}
       {menu.length > 0 && (
         <section className="rs-wrap">
-          <div className="mb-12 text-center">
+          <div className="mb-8 text-center md:mb-12">
             <p className="rs-eyebrow">{allSeasonal ? h.seasonEyebrow(month) : h.loved}</p>
             <h2 className="rs-display rs-h2 mt-3">{allSeasonal ? h.seasonTitle : h.lovedTitle}</h2>
           </div>
-          <ProductGrid products={menu} lang={lang} shopOpen={isShopOpen(site)} />
-          <div className="mt-14 text-center">
+          {/* two rows of three on a tablet, three of two on a phone, two of four on a desktop */}
+          <ProductGrid products={menu} lang={lang} shopOpen={isShopOpen(site)} className="max-lg:[&>*:nth-child(n+7)]:hidden" />
+          <div className="mt-10 text-center md:mt-14">
             <Link href={href("/san-pham")} className="rs-btn rs-btn--ghost">
               {h.seeAll(products.length)} <ArrowRight size={15} />
             </Link>
@@ -129,7 +129,7 @@ export default async function RecolteHome({ params }: Props) {
 
       {/* ── What we promise ───────────────────────────────── */}
       <section className="rs-wrap py-[var(--rs-section)]">
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:gap-x-10 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-10 sm:gap-y-10 lg:grid-cols-4">
           {promises.map((p, i) => (
             <li key={i} className="border-t border-[var(--rs-line)] pt-5">
               <p className="rs-display text-[1.25rem]">{p.title}</p>
@@ -138,7 +138,7 @@ export default async function RecolteHome({ params }: Props) {
           ))}
         </ul>
         {origins.length > 2 && (
-          <p className="mt-14 max-w-[52rem] text-[0.9375rem] text-[var(--rs-ink-soft)]">
+          <p className="mt-10 max-w-[52rem] text-pretty md:mt-14 text-[0.9375rem] text-[var(--rs-ink-soft)]">
             {h.originsLead} <span className="text-[var(--rs-ink)]">{listOf(origins, lang)}</span>.
           </p>
         )}
@@ -151,20 +151,22 @@ export default async function RecolteHome({ params }: Props) {
             <h2 className="rs-display rs-h2">{h.processTitle}</h2>
             <p className="mt-6 text-[var(--rs-ink-soft)]">{h.processText}</p>
           </div>
-          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+          <ol className="grid gap-6 md:grid-cols-3 md:gap-8">
             {process.map((s, i) => {
               const src = img(s.image);
               return (
-                <li key={i} className="border-t-[1.5px] border-[var(--rs-ink)] pt-5">
-                  <p className="rs-display mb-6 text-[3.5rem] leading-none tabular-nums">{String(i + 1).padStart(2, "0")}</p>
-                  {src && (
-                    <div className="rs-tile mb-5 aspect-[4/3] rounded-[8px]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-                    </div>
-                  )}
-                  <h3 className="rs-display rs-h3">{s.title}</h3>
-                  {s.text && <p className="mt-2 text-[0.9375rem] text-[var(--rs-ink-soft)]">{s.text}</p>}
+                <li key={i} className="grid grid-cols-[3.5rem_1fr] border-t border-[var(--rs-ink)] pt-5 md:block">
+                  <p className="rs-display text-[2rem] leading-none tabular-nums md:mb-6 md:text-[3.5rem]">{String(i + 1).padStart(2, "0")}</p>
+                  <div>
+                    {src && (
+                      <div className="rs-tile mb-5 aspect-[4/3]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+                      </div>
+                    )}
+                    <h3 className="rs-display rs-h3">{s.title}</h3>
+                    {s.text && <p className="mt-2 text-[0.9375rem] text-[var(--rs-ink-soft)]">{s.text}</p>}
+                  </div>
                 </li>
               );
             })}
@@ -175,25 +177,22 @@ export default async function RecolteHome({ params }: Props) {
       {/* ── The shelves ───────────────────────────────────── */}
       {categories.length > 0 && (
         <section className="rs-wrap py-[var(--rs-section)]">
-          <h2 className="rs-display rs-h2 mb-12 text-center">{h.shelves}</h2>
+          <h2 className="rs-display rs-h2 mb-8 text-center md:mb-12">{h.shelves}</h2>
           <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {categories.map((c) => {
               const inShelf = products.filter((p) => categoryOf(p)?.id === c.id);
-              const lead = inShelf.find((p) => p.color) ?? inShelf[0];
               return (
                 <li key={c.id}>
                   <Link
                     href={shelfHref(lang, c.slug)}
-                    className="rs-tint group flex h-full min-h-[13rem] flex-col p-5 sm:min-h-[16rem] sm:p-6"
-                    style={{ "--tint": lead?.color || undefined } as CSSProperties}
+                    data-kind={c.slug}
+                    className="rs-tint group flex h-full min-h-[10rem] flex-col p-4 sm:min-h-[15rem] sm:p-6"
                   >
-                    <span className="flex items-start justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.1em]">
+                    <span className="rs-display block whitespace-nowrap text-[1.625rem] leading-none sm:text-[2.25rem]">{c.name}</span>
+                    {c.intro && <span className="mt-4 hidden text-[0.9375rem] leading-relaxed text-[var(--rs-ink-soft)] sm:block">{c.intro}</span>}
+                    <span className="mt-auto flex items-center justify-between gap-3 pt-8 text-[0.8125rem]">
                       <span className="whitespace-nowrap tabular-nums">{h.jars(inShelf.length)}</span>
-                    </span>
-                    <span className="mt-auto pt-8">
-                      <span className="rs-display block whitespace-nowrap text-[1.625rem] leading-none sm:text-[2.75rem]">{c.name}</span>
-                      {c.intro && <span className="mt-3 hidden text-[0.875rem] leading-relaxed text-[var(--rs-ink-soft)] sm:block">{c.intro}</span>}
-                      <ArrowRight size={18} className="mt-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
                   </Link>
                 </li>
@@ -206,8 +205,8 @@ export default async function RecolteHome({ params }: Props) {
       {/* ── What to eat it with ───────────────────────────── */}
       {(site.pairings?.length ?? 0) > 0 && (
         <section className="rs-wrap pb-[var(--rs-section)]">
-          <h2 className="rs-display rs-h2 mb-12 text-center">{h.pairingsTitle}</h2>
-          <div className="grid gap-10 md:grid-cols-3 md:gap-8">
+          <h2 className="rs-display rs-h2 mb-8 text-center md:mb-12">{h.pairingsTitle}</h2>
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-3">
             {site.pairings!.map((p, i) => {
               const src = img(p.image);
               const product =
@@ -217,12 +216,11 @@ export default async function RecolteHome({ params }: Props) {
               return (
                 <article
                   key={i}
-                  className={src ? "" : "rs-tint p-6 sm:p-7"}
-                  style={src ? undefined : ({ "--tint": product?.color || undefined } as CSSProperties)}
+                  className={`flex flex-col items-start ${src ? "" : "rs-tint p-5 sm:p-7"}`}
                 >
                   {/* Only a real photo earns a picture slot */}
                   {src && (
-                    <div className="rs-tile mb-5 aspect-[4/3] rounded-[8px]">
+                    <div className="rs-tile mb-5 aspect-[4/3] w-full">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
                     </div>
@@ -230,7 +228,7 @@ export default async function RecolteHome({ params }: Props) {
                   <h3 className="rs-display rs-h3">{p.title}</h3>
                   {p.text && <p className="mt-2 text-[0.9375rem] text-[var(--rs-ink-soft)]">{p.text}</p>}
                   {product && (
-                    <Link href={href(`/san-pham/${product.slug}`)} className="rs-link mt-3 inline-block text-sm">
+                    <Link href={href(`/san-pham/${product.slug}`)} className="rs-link mt-auto inline-block pt-4 text-sm">
                       {t.product.use(product.name)}
                     </Link>
                   )}
@@ -245,7 +243,7 @@ export default async function RecolteHome({ params }: Props) {
       <section className="mb-[var(--rs-section)] bg-[var(--rs-paper-2)] py-[var(--rs-section)]">
         <div className={`rs-wrap grid gap-12 lg:gap-20 ${storyImage ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]"}`}>
           {storyImage ? (
-            <div className="rs-tile aspect-[4/5] rounded-[8px] sm:aspect-[5/4] lg:aspect-[4/5]">
+            <div className="rs-tile aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={storyImage} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             </div>
@@ -268,7 +266,7 @@ export default async function RecolteHome({ params }: Props) {
 
       {/* ── Gifts ─────────────────────────────────────────── */}
       <section id="qua-tang" className="rs-wrap scroll-mt-24 pb-[var(--rs-section)]">
-        <div className={`rs-label grid gap-10 p-8 text-left sm:p-14 ${giftImage ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end"}`}>
+        <div className={`rs-solid grid gap-8 px-6 py-10 text-left sm:gap-10 sm:p-14 ${giftImage ? "lg:grid-cols-2 lg:items-center" : "lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end"}`}>
           <div className="max-w-2xl">
             <p className="rs-eyebrow mb-5">{t.nav.gifts}</p>
             <h2 className="rs-display rs-h2">{site.gifts?.title || h.giftsTitle}</h2>
@@ -290,7 +288,7 @@ export default async function RecolteHome({ params }: Props) {
               )}
           </div>
           {giftImage && (
-            <div className="rs-tile aspect-[5/4] rounded-[8px] lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div className="rs-tile aspect-[5/4] lg:col-start-2 lg:row-span-2 lg:row-start-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={giftImage} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
             </div>

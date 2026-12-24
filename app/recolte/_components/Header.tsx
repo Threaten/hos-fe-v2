@@ -75,7 +75,7 @@ export default function Header({ announcement, branches }: { announcement?: stri
         }`}
       >
         <div className="rs-wrap grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4">
-          <div className="-ml-2 flex items-center justify-self-start">
+          <div className="-ml-2 flex items-center justify-self-start xl:-ml-3">
             <button
               type="button"
               className="p-2 xl:hidden"
@@ -98,8 +98,8 @@ export default function Header({ announcement, branches }: { announcement?: stri
                       <Link
                         href={href(n.href)}
                         aria-current={on ? "page" : undefined}
-                        className={`whitespace-nowrap rounded-full px-3 py-1.5 transition-colors ${
-                          on ? "bg-[var(--rs-red)] text-[var(--rs-on-red)]" : "hover:bg-[color-mix(in_oklab,var(--rs-red)_9%,transparent)]"
+                        className={`whitespace-nowrap rounded-full px-3 py-1.5 decoration-[1.5px] underline-offset-[7px] transition-colors hover:bg-[color-mix(in_oklab,var(--rs-red)_9%,transparent)] ${
+                          on ? "underline" : ""
                         }`}
                       >
                         {n.label}
@@ -178,9 +178,9 @@ export default function Header({ announcement, branches }: { announcement?: stri
                   <Link
                     href={"raw" in n ? n.href : href(n.href)}
                     onClick={() => setMenu(false)}
-                    className={`rs-display flex items-center justify-between py-4 text-[1.75rem] ${active(n.href) ? "underline decoration-2 underline-offset-[6px]" : ""}`}
+                    className="rs-display flex items-center justify-between py-3.5 text-[1.5rem]"
                   >
-                    {n.label}
+                    <span className={active(n.href) ? "underline decoration-2 underline-offset-[6px]" : ""}>{n.label}</span>
                     <span className="text-base not-italic" aria-hidden>
                       →
                     </span>
@@ -190,7 +190,7 @@ export default function Header({ announcement, branches }: { announcement?: stri
               {branches.length > 0 && (
                 <li className="md:hidden">
                   <details className="group">
-                    <summary className="rs-display flex cursor-pointer list-none items-center justify-between py-4 text-[1.75rem] [&::-webkit-details-marker]:hidden">
+                    <summary className="rs-display flex cursor-pointer list-none items-center justify-between py-3.5 text-[1.5rem] [&::-webkit-details-marker]:hidden">
                       {t.branches.label}
                       <ChevronDown size={20} className="transition-transform duration-300 group-open:rotate-180" />
                     </summary>

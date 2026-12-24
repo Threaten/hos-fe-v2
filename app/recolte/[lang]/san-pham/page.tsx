@@ -61,9 +61,8 @@ export default async function Shop({ params, searchParams }: Props) {
   return (
     <div className="rs-wrap pb-[var(--rs-section)] pt-12 md:pt-16">
       {current && <JsonLd data={breadcrumbLd(lang, [[t.nav.shop, "/san-pham"], [current.name, `/san-pham?${shelfParam(lang)}=${current.slug}`]])} />}
-      <header className="grid gap-6 pb-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+      <header>
         <div>
-          <p className="rs-eyebrow mb-4">{t.shop.eyebrow}</p>
           <h1 className="rs-display rs-h1">
             {seasonOnly ? (
               <>
@@ -82,11 +81,12 @@ export default async function Shop({ params, searchParams }: Props) {
             )}
           </h1>
         </div>
-        <p className="rs-lead lg:justify-self-end lg:text-right">{current?.intro || t.shop.intro}</p>
+        <p className="rs-lead mt-4">{current?.intro || t.shop.intro}</p>
       </header>
 
-      <nav aria-label={t.shop.filter} className="-mx-[var(--rs-gutter)] overflow-x-auto px-[var(--rs-gutter)]">
-        <ul className="flex gap-7 py-8">
+      <nav aria-label={t.shop.filter} className="mt-8 border-b border-[var(--rs-line)] md:mt-10">
+        {/* wraps rather than scrolls, so every kind is in view on a phone */}
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 pb-4 md:gap-x-8">
           {chips.map((c) => {
             const on = (c.slug || undefined) === (loai || undefined);
             return (
@@ -94,7 +94,7 @@ export default async function Shop({ params, searchParams }: Props) {
                 <Link
                   href={shelfHref(lang, c.slug || undefined)}
                   aria-current={on ? "page" : undefined}
-                  className={`inline-flex items-center gap-2 whitespace-nowrap border-b py-1 text-[0.9375rem] transition-colors ${
+                  className={`inline-flex items-center gap-2 whitespace-nowrap border-b py-1.5 text-[0.9375rem] transition-colors ${
                     on ? "border-[var(--rs-ink)] text-[var(--rs-ink)]" : "border-transparent text-[var(--rs-ink-soft)] hover:text-[var(--rs-ink)]"
                   }`}
                 >
@@ -107,7 +107,7 @@ export default async function Shop({ params, searchParams }: Props) {
       </nav>
 
       {sorted.length ? (
-        <div className="pt-4">
+        <div className="pt-8 md:pt-10">
           <ProductGrid products={sorted} lang={lang} shopOpen={isShopOpen(site)} />
         </div>
       ) : (

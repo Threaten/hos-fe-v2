@@ -134,7 +134,7 @@ export default async function TetGifts({ params }: Props) {
       )}
 
       <section className="bg-[var(--rs-paper-2)]">
-        <div className="rs-wrap py-16 text-center md:py-24">
+        <div className="rs-wrap py-12 text-center md:py-20">
           <p className="rs-eyebrow mb-6">{c.eyebrow}</p>
           <h1 className="rs-display rs-h1 mx-auto max-w-[16ch]">
             <span className="block">{c.title[0]}</span>
@@ -156,7 +156,7 @@ export default async function TetGifts({ params }: Props) {
       {boxes.length > 0 && (
         <section id="hop-qua" className="rs-wrap scroll-mt-24 py-[var(--rs-section)]">
           <p className="rs-eyebrow mb-4">{c.boxesEyebrow}</p>
-          <h2 className="rs-display rs-h2 mb-12">{c.boxesTitle}</h2>
+          <h2 className="rs-display rs-h2 mb-8 md:mb-12">{c.boxesTitle}</h2>
           {/* Two or three boxes: larger tiles than the shelf's, so the row is not half empty */}
           <div className="grid max-w-4xl grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8">
             {boxes.map((p, i) => (
@@ -169,7 +169,7 @@ export default async function TetGifts({ params }: Props) {
       {jars.length > 0 && (
         <section className="border-t border-[var(--rs-line)] py-[var(--rs-section)]">
           <div className="rs-wrap">
-            <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
+            <div className="mb-8 grid gap-4 md:mb-12 lg:gap-6 lg:grid-cols-2 lg:items-end">
               <div>
                 <p className="rs-eyebrow mb-4">{c.jarsEyebrow}</p>
                 <h2 className="rs-display rs-h2">{c.jarsTitle}</h2>
@@ -182,7 +182,7 @@ export default async function TetGifts({ params }: Props) {
       )}
 
       <section id="cong-ty" className="rs-wrap scroll-mt-24 pb-[var(--rs-section)]">
-        <div className="rs-label grid gap-10 p-8 sm:p-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+        <div className="rs-solid grid gap-8 px-6 py-10 sm:gap-10 sm:p-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
           <div className="max-w-2xl">
             <p className="rs-eyebrow mb-5">{c.companyEyebrow}</p>
             <h2 className="rs-display rs-h2">{c.companyTitle}</h2>

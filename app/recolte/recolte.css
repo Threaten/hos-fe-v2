@@ -208,14 +208,6 @@
   color: var(--rs-red);
 }
 
-/* A plain cream panel with a hairline: the gift box */
-.rs-label {
-  background: var(--rs-cream);
-  color: var(--rs-red);
-  border: 1px solid var(--rs-line);
-  border-radius: 16px;
-}
-
 .rs-link {
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -287,9 +279,28 @@
   height: auto;
 }
 
-/* A product without a photo sits on a flat wash of its own colour */
+/* A product without a photo sits on its kind's ground: the logo's two versions, red on cream and
+   cream on dark, so a shelf reads as jams, sauces, syrups and boxes. The category blocks match. */
 .rs-tint {
   background: var(--rs-paper-2);
+  color: var(--rs-red);
+}
+
+.rs-tint[data-kind="mut"],
+.rs-tint[data-kind="xot"] {
+  background: var(--rs-red);
+  color: var(--rs-on-red);
+  --rs-ink: var(--rs-on-red);
+  --rs-ink-soft: color-mix(in oklab, var(--rs-on-red) 84%, var(--rs-red));
+}
+
+.rs-tint[data-kind="xot"] {
+  background: var(--rs-red-deep);
+}
+
+.rs-tint[data-kind="hop-qua"] {
+  background: var(--rs-cream);
+  box-shadow: inset 0 0 0 1px var(--rs-line);
 }
 
 /* The colour of a fruit, as a small round swatch next to its name */
@@ -302,15 +313,15 @@
   flex-shrink: 0;
 }
 
-/* Until there is a photo: the logo, faint, across the middle of the tile */
+/* Until there is a photo: the logo across the middle of the tile */
 .rs-mark {
   display: block;
   width: 48%;
   aspect-ratio: 1356 / 468;
-  background: var(--rs-red);
+  background: currentColor;
   -webkit-mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
   mask: url("/bonne-saison/wordmark.svg") center / contain no-repeat;
-  opacity: 0.25;
+  opacity: 0.9;
 }
 
 /* The "opening soon" popup */
@@ -413,11 +424,18 @@
   margin-top: 1em;
 }
 
-/* The harvest calendar */
+/* The harvest calendar. On a phone the name has a line to itself and the year runs under it, so
+   all twelve months fit without scrolling sideways. */
 .rs-cal {
   display: grid;
-  grid-template-columns: minmax(9rem, 17rem) repeat(12, minmax(1.6rem, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
+}
+
+@media (min-width: 768px) {
+  .rs-cal {
+    grid-template-columns: minmax(9rem, 17rem) repeat(12, minmax(0, 1fr));
+  }
 }
 
 .rs-cal > * {
@@ -429,6 +447,19 @@
   min-height: 3.1rem;
   display: flex;
   align-items: center;
+}
+
+@media (max-width: 767.98px) {
+  .rs-cal > * > :first-child {
+    grid-column: 1 / -1;
+    border-bottom: 0;
+    min-height: 0;
+    padding-top: 1rem;
+  }
+
+  .rs-cal > * > :not(:first-child) {
+    min-height: 2.25rem;
+  }
 }
 
 .rs-cal__now {

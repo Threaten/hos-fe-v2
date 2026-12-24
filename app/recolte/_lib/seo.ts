@@ -66,7 +66,7 @@ export function organizationLd(site: RecolteSite, lang: Lang) {
         name: "Bonne Saison",
         url: RECOLTE_URL,
         logo: LOGO_URL,
-        description: lang === "en" ? "Seasonal jams, sauces and syrups cooked in small batches by House of Senses." : "Mứt, xốt và siro theo mùa, nấu từng mẻ nhỏ trong bếp House of Senses.",
+        description: lang === "en" ? "Seasonal jams, sauces and syrups cooked in small batches by House of Senses." : "Mứt, xốt và siro theo mùa, nấu số lượng ít trong bếp House of Senses.",
         parentOrganization: { "@type": "Organization", name: "House of Senses", url: "https://houseofsenses.vn" },
         ...(site.pickupAddress ? { address: { "@type": "PostalAddress", streetAddress: site.pickupAddress, addressLocality: "Hồ Chí Minh", addressCountry: "VN" } } : {}),
         ...(site.phone || site.email

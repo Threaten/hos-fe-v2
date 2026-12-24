@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { categoryOf, type RecolteProduct } from "../_lib/data";
 import { inSeason, vnd } from "../_lib/format";
@@ -8,15 +7,15 @@ import { cartItem, coverOf } from "../_lib/product";
 import { QuickAdd } from "./AddToCart";
 
 /**
- * The product's picture: its first photo from the CMS, or until there is one, the Bonne Saison de
- * Saison wordmark, faint, on a plain tile a shade darker than the page. Sized to the frame.
+ * The product's picture: its first photo from the CMS, or until there is one, the Bonne Saison
+ * wordmark on the ground of its kind (recolte.css, .rs-tint). Sized to the frame.
  */
 export function ProductVisual({ product, className = "", priority }: { product: RecolteProduct; className?: string; priority?: boolean }) {
   const cover = coverOf(product);
   return (
     <div
       className={`rs-tile @container grid place-items-center ${cover ? "" : "rs-tint"} ${className}`}
-      style={cover ? undefined : ({ "--tint": product.color || undefined } as CSSProperties)}
+      data-kind={cover ? undefined : categoryOf(product)?.slug}
       role={cover ? undefined : "img"}
       aria-label={cover ? undefined : product.name}
     >
@@ -32,12 +31,15 @@ export function ProductVisual({ product, className = "", priority }: { product: 
 
 /**
  * A product on the shelf: its picture with one small note on it (sold out, few left, a badge or
- * in season), then the name, the French name, the size, the price and a small add button.
+ * in season), then the name, the size, the price and a small add button. The price sits on the
+ * card's last line, so prices line up across a row however long the names are.
  */
 export default function ProductCard({ product, lang, shopOpen, priority }: { product: RecolteProduct; lang: Lang; shopOpen: boolean; priority?: boolean }) {
   const t = dict(lang);
   const url = href(lang, `/san-pham/${product.slug}`);
   const soldOut = product.stock === "out";
+  // jams and sauces without a photo sit on a dark ground (recolte.css), so their note is cream
+  const onDark = !coverOf(product) && ["mut", "xot"].includes(categoryOf(product)?.slug ?? "");
   const badge = (product.badges ?? [])[0];
   const note = !shopOpen
     ? t.comingSoon.tag
@@ -56,8 +58,8 @@ export default function ProductCard({ product, lang, shopOpen, priority }: { pro
         <ProductVisual product={product} className={`aspect-[4/5] ${soldOut ? "opacity-60" : ""}`} priority={priority} />
         {note && (
           <span
-            className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.08em] ${
-              soldOut ? "bg-[var(--rs-paper)] text-[var(--rs-red)]" : "bg-[var(--rs-red)] text-[var(--rs-on-red)]"
+            className={`absolute left-2.5 top-2.5 rounded-full sm:left-3 sm:top-3 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-[0.08em] ${
+              !soldOut && !onDark ? "bg-[var(--rs-red)] text-[var(--rs-on-red)]" : "bg-[var(--rs-paper)] text-[var(--rs-red)]"
             }`}
           >
             {note}
@@ -71,13 +73,13 @@ export default function ProductCard({ product, lang, shopOpen, priority }: { pro
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto flex items-end justify-between gap-3 pt-4">
+        {product.size && <p className="mt-1.5 text-[0.8125rem] leading-snug text-[var(--rs-ink-faint)]">{product.size}</p>}
+        <div className="mt-auto flex items-end justify-between gap-3 pt-3">
           <p className="min-w-0 leading-tight tabular-nums">
             <span className="whitespace-nowrap text-[1rem] font-semibold">{vnd(product.price, lang)}</span>
             {product.comparePrice && product.comparePrice > product.price && (
               <s className="ml-2 inline-block whitespace-nowrap text-[0.8125rem] text-[var(--rs-ink-faint)]">{vnd(product.comparePrice, lang)}</s>
             )}
-            {product.size && <span className="mt-1 block text-[0.75rem] text-[var(--rs-ink-faint)]">{product.size}</span>}
           </p>
           <QuickAdd item={cartItem(product)} soldOut={soldOut} />
         </div>
@@ -87,9 +89,9 @@ export default function ProductCard({ product, lang, shopOpen, priority }: { pro
 }
 
 /** The grid every shelf uses: two across on phones, three or four on wider screens */
-export function ProductGrid({ products, lang, shopOpen, wide = true }: { products: RecolteProduct[]; lang: Lang; shopOpen: boolean; wide?: boolean }) {
+export function ProductGrid({ products, lang, shopOpen, className = "" }: { products: RecolteProduct[]; lang: Lang; shopOpen: boolean; className?: string }) {
   return (
-    <div className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 ${wide ? "lg:grid-cols-4" : ""}`}>
+    <div className={`grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 md:grid-cols-3 lg:grid-cols-4 ${className}`}>
       {products.map((p, i) => (
         <ProductCard key={p.id} product={p} lang={lang} shopOpen={shopOpen} priority={i < 4} />
       ))}

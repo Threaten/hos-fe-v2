@@ -11,7 +11,7 @@ const vi = {
   skip: "Tới nội dung",
   brandBy: "par House of Senses",
   /* The jar label: small print above and below the name */
-  label: { kicker: "Nấu từng mẻ nhỏ", range: "Mứt · Xốt · Siro" },
+  label: { kicker: "Mùa nào vị nấy", range: "Mứt · Xốt · Siro" },
   home: "Bonne Saison, trang chủ",
 
   comingSoon: {
@@ -116,7 +116,7 @@ const vi = {
   } as Record<string, string>,
 
   homePage: {
-    eyebrow: "Nấu từng mẻ nhỏ",
+    eyebrow: "Mùa nào vị nấy",
     title: "Mứt, xốt và siro\ntheo mùa",
     text: "Nấu từ trái cây và gia vị Việt Nam đúng mùa, ngay tại bếp của House of Senses. Ít đường, không chất bảo quản.",
     shop: "Xem sản phẩm",
@@ -125,12 +125,12 @@ const vi = {
     promises: [
       { title: "Nông sản đúng mùa", text: "Trái cây, gia vị và thảo mộc Việt Nam, chỉ nấu khi vào mùa." },
       { title: "Ít đường", text: "Mứt dùng 40–45% đường, giữ rõ vị trái cây." },
-      { title: "Nấu từng mẻ nhỏ", text: "Nấu chậm, đóng nóng vào hũ và chai thủy tinh." },
+      { title: "Nấu số lượng ít", text: "Nấu chậm, đóng nóng vào hũ và chai thủy tinh." },
       { title: "Không chất bảo quản", text: "Không phẩm màu, không hương liệu nhân tạo." },
     ],
     process: [
       { title: "Chọn nguyên liệu", text: "Chọn trái cây và gia vị đúng mùa, sơ chế ngay khi về bếp." },
-      { title: "Nấu", text: "Nấu lửa nhỏ từng mẻ, khuấy tay và nêm nếm trong lúc nấu." },
+      { title: "Nấu", text: "Nấu lửa nhỏ, khuấy tay và nêm nếm trong lúc nấu." },
       { title: "Đóng gói", text: "Đóng nóng vào hũ, chai thủy tinh, dán nhãn và ghi số mẻ." },
     ],
     seasonEyebrow: (m: number) => `Tháng ${m}`,
@@ -166,7 +166,7 @@ const vi = {
     allTitle: ["Tất cả ", "sản phẩm"] as [string, string],
     seasonChip: (m: number) => `Đang vào mùa (tháng ${m})`,
     seasonTitle: (m: number) => ["Đang vào mùa, ", `tháng ${m}`] as [string, string],
-    intro: "Mứt, xốt, siro và hộp quà, nấu từng mẻ nhỏ theo mùa nguyên liệu.",
+    intro: "Mứt, xốt, siro và hộp quà, nấu số lượng ít theo mùa nguyên liệu.",
     filter: "Lọc theo danh mục",
     /** Search titles of the shelves, by category slug; a shelf not listed here uses its own name */
     shelfMeta: { mut: "Mứt trái cây Việt theo mùa", xot: "Xốt chấm và xốt ướp", siro: "Siro thảo mộc", "hop-qua": "Hộp quà mứt và xốt" } as Record<string, string>,
@@ -177,8 +177,9 @@ const vi = {
 
   story: {
     metaTitle: "Giới thiệu và lịch mùa vụ",
-    metaDescription: "Bonne Saison là thương hiệu mứt, xốt và siro của House of Senses, nấu từng mẻ nhỏ theo mùa nguyên liệu Việt Nam. Xem lịch mùa vụ từng loại trái cây.",
+    metaDescription: "Bonne Saison là thương hiệu mứt, xốt và siro của House of Senses, nấu số lượng ít theo mùa nguyên liệu Việt Nam. Xem lịch mùa vụ từng loại trái cây.",
     eyebrow: "Giới thiệu",
+    ipa: "[bɔn sɛ.zɔ̃]",
     noun: "Tiếng Pháp",
     definition: "“Chúc một mùa tốt lành”",
     calEyebrow: "Lịch mùa vụ",
@@ -204,7 +205,7 @@ const vi = {
 
   footer: {
     address: "Địa chỉ",
-    about: "Mứt, xốt và siro nấu từng mẻ nhỏ từ nguyên liệu Việt Nam đúng mùa, tại bếp của House of Senses.",
+    about: "Mứt, xốt và siro nấu số lượng ít từ nguyên liệu Việt Nam đúng mùa, tại bếp của House of Senses.",
     shop: "Cửa hàng",
     allProducts: "Tất cả sản phẩm",
     giftBoxes: "Hộp quà",
@@ -384,7 +385,7 @@ const en: Dict = {
   locale: "en_GB",
   skip: "Skip to content",
   brandBy: "par House of Senses",
-  label: { kicker: "Made in small batches", range: "Jams · Sauces · Syrups" },
+  label: { kicker: "A taste of the season", range: "Jams · Sauces · Syrups" },
   home: "Bonne Saison, home",
 
   comingSoon: {
@@ -488,7 +489,7 @@ const en: Dict = {
   },
 
   homePage: {
-    eyebrow: "Made in small batches",
+    eyebrow: "A taste of the season",
     title: "Seasonal jams,\nsauces and syrups",
     text: "Made with Vietnamese fruit and spices in season, in the House of Senses kitchen. Less sugar, no preservatives.",
     shop: "Shop all",
@@ -550,6 +551,7 @@ const en: Dict = {
     metaTitle: "About us and seasonal calendar",
     metaDescription: "Bonne Saison is the jam, sauce and syrup brand of House of Senses, made in small batches with Vietnamese produce. See when each ingredient is in season.",
     eyebrow: "About us",
+    ipa: "[bɔn sɛ.zɔ̃]",
     noun: "French",
     definition: "“Have a good season”",
     calEyebrow: "Seasonal calendar",

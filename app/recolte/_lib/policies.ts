@@ -144,7 +144,7 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
         intro: "Điều khoản áp dụng khi bạn đặt hàng tại Bonne Saison.",
         sections: [
           { heading: "Đặt hàng", body: ["Đơn hàng được xác nhận sau khi chúng tôi gọi hoặc nhắn tin cho bạn. Giá tính bằng đồng Việt Nam, theo giá hiển thị lúc đặt hàng."] },
-          { heading: "Sản phẩm theo mùa", body: ["Chúng tôi nấu từng mẻ nhỏ khi nguyên liệu vào mùa. Nếu sản phẩm hết hàng sau khi bạn đặt, chúng tôi sẽ liên hệ để hoàn tiền hoặc đổi sang sản phẩm khác."] },
+          { heading: "Sản phẩm theo mùa", body: ["Chúng tôi nấu số lượng ít khi nguyên liệu vào mùa. Nếu sản phẩm hết hàng sau khi bạn đặt, chúng tôi sẽ liên hệ để hoàn tiền hoặc đổi sang sản phẩm khác."] },
           { heading: "Thanh toán", body: [pay.length ? `Chúng tôi chấp nhận: ${pay.join(", ")}.` : "Các phương thức thanh toán được hiển thị khi đặt hàng."] },
           { heading: "Bảo quản", body: ["Cách bảo quản và hạn sử dụng được ghi trên nhãn. Sau khi mở, bảo quản trong tủ lạnh và dùng muỗng sạch."] },
           { heading: "Hình ảnh", body: ["Sản phẩm thực tế có thể khác đôi chút so với hình, vì màu sắc thay đổi theo từng mẻ."] },

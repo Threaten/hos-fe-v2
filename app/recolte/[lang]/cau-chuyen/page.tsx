@@ -40,17 +40,18 @@ export default async function Story({ params }: Props) {
       <section className="rs-wrap pb-[var(--rs-section)] pt-12 md:pt-16">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
           {image ? (
-            <div className="rs-tile aspect-[4/5] rounded-[12px] lg:sticky lg:top-24 lg:self-start">
+            <div className="rs-tile aspect-[4/5] lg:sticky lg:top-24 lg:self-start">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
             </div>
           ) : (
             <LabelArt
+              ipa={t.story.ipa}
               noun={t.story.noun}
               definition={t.story.definition}
               kicker={t.label.kicker}
               range={t.label.range}
-              className="aspect-[4/5] lg:sticky lg:top-24 lg:self-start"
+              className="aspect-square lg:aspect-[4/5] lg:sticky lg:top-24 lg:self-start"
             />
           )}
           <div>
@@ -60,11 +61,11 @@ export default async function Story({ params }: Props) {
             />
             {site.signature && <p className="rs-italic mt-8 text-xl text-[var(--rs-ink-soft)]">{signed(site.signature)}</p>}
             {promises.length > 0 && (
-              <ul className="mt-14 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-10">
                 {promises.map((p, i) => (
-                  <li key={i} className="rounded-[12px] bg-[var(--rs-paper-2)] p-6">
+                  <li key={i} className="border-t border-[var(--rs-line)] pt-5">
                     <p className="rs-display text-xl">{p.title}</p>
-                    {p.text && <p className="mt-1 text-[var(--rs-ink-soft)]">{p.text}</p>}
+                    {p.text && <p className="mt-2 text-[0.9375rem] text-[var(--rs-ink-soft)]">{p.text}</p>}
                   </li>
                 ))}
               </ul>
@@ -75,7 +76,7 @@ export default async function Story({ params }: Props) {
 
       <section id="mua-vu" className="scroll-mt-24 border-t border-[var(--rs-line)] bg-[var(--rs-cream)] py-[var(--rs-section)]">
         <div className="rs-wrap">
-          <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div className="mb-8 grid gap-4 md:mb-12 lg:grid-cols-2 lg:items-end lg:gap-6">
             <div>
               <p className="rs-eyebrow mb-4">{t.story.calEyebrow}</p>
               <h2 className="rs-display rs-h2">
