@@ -1,5 +1,5 @@
 "use client";
-import { NAME_MAX, isName, isVietnamesePhone } from "@/app/utils/guestDetails";
+import { NAME_MAX, isName, isGuestPhone } from "@/app/utils/guestDetails";
 import React, { useState, useEffect } from "react";
 import {
   fetchTenants,
@@ -137,8 +137,8 @@ const ContactForm = ({
     // Validate phone
     if (!formData.phone.trim()) {
       newErrors.phone = t("Phone number is required");
-    } else if (!isVietnamesePhone(formData.phone)) {
-      newErrors.phone = t("Please enter a valid Vietnamese phone number");
+    } else if (!isGuestPhone(formData.phone)) {
+      newErrors.phone = t("Please check your phone number. If it is not a Vietnamese one, start with + and the country code.");
     }
 
     // Validate branch

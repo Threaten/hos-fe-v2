@@ -1,5 +1,5 @@
 "use client";
-import { NAME_MAX, isName, isVietnamesePhone } from "@/app/utils/guestDetails";
+import { NAME_MAX, isName, isGuestPhone } from "@/app/utils/guestDetails";
 import { tidyBreaks } from "@/app/utils/keepNames";
 import AddressText from "@/app/(main)/components/AddressText";
 import React, { useState, useEffect, useRef } from "react";
@@ -572,8 +572,8 @@ const ReservationForm = ({
     // Validate phone
     if (!formData.phone.trim()) {
       newErrors.phone = t("Phone number is required");
-    } else if (!isVietnamesePhone(formData.phone)) {
-      newErrors.phone = t("Please enter a valid Vietnamese phone number");
+    } else if (!isGuestPhone(formData.phone)) {
+      newErrors.phone = t("Please check your phone number. If it is not a Vietnamese one, start with + and the country code.");
     }
 
     // Validate date
@@ -602,7 +602,7 @@ const ReservationForm = ({
     if (/outside our booking hours/i.test(message)) return t("This time is outside our booking hours. Please choose another time.");
     if (/time has passed/i.test(message)) return t("Please choose a time later than now");
     if (/too far ahead/i.test(message)) return t("We take bookings up to a year ahead. Please choose an earlier day.");
-    if (/valid phone number/i.test(message)) return t("Please enter a valid Vietnamese phone number");
+    if (/valid phone number/i.test(message)) return t("Please check your phone number. If it is not a Vietnamese one, start with + and the country code.");
     return null;
   };
 
