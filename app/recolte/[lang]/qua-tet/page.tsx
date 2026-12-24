@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/app/components/JsonLd";
-import { RECOLTE_URL, categoryOf, fetchProducts, fetchSite } from "../../_lib/data";
+import { RECOLTE_URL, categoryOf, fetchProducts, fetchSite, isShopOpen } from "../../_lib/data";
 import { vnd } from "../../_lib/format";
 import { dict } from "../../_lib/dict";
-import { SHOP_OPEN } from "../../_lib/launch";
 import { href as hrefFor, isLang, type Lang } from "../../_lib/i18n";
 import { alternatesFor, breadcrumbLd, defaultShareImage, describe } from "../../_lib/seo";
 import ProductCard, { ProductGrid } from "../../_components/ProductCard";
@@ -93,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const c = TET[lang];
-  const description = describe(lang, c.metaDescription);
+  const description = describe(lang, await fetchSite(lang), c.metaDescription);
   return {
     title: { absolute: `${c.metaTitle} · Bonne Saison` },
     description,
@@ -108,6 +107,7 @@ export default async function TetGifts({ params }: Props) {
   const c = TET[lang];
   const href = (p: string) => hrefFor(lang, p);
   const [site, products] = await Promise.all([fetchSite(lang), fetchProducts(lang)]);
+  const shopOpen = isShopOpen(site);
   const available = products.filter((p) => p.stock !== "out");
   const boxes = available.filter((p) => categoryOf(p)?.slug === "hop-qua");
   const jars = available
@@ -141,7 +141,7 @@ export default async function TetGifts({ params }: Props) {
             <span className="block">{c.title[1]}</span>
           </h1>
           <p className="rs-lead mx-auto mt-7 max-w-[56ch]">{c.lead}</p>
-          {!SHOP_OPEN && (
+          {!shopOpen && (
             <p className="mt-6">
               <strong className="font-semibold">{dict(lang).comingSoon.tag}.</strong> {dict(lang).comingSoon.text}
             </p>
@@ -160,7 +160,7 @@ export default async function TetGifts({ params }: Props) {
           {/* Two or three boxes: larger tiles than the shelf's, so the row is not half empty */}
           <div className="grid max-w-4xl grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8">
             {boxes.map((p, i) => (
-              <ProductCard key={p.id} product={p} lang={lang} priority={i < 2} />
+              <ProductCard key={p.id} product={p} lang={lang} shopOpen={shopOpen} priority={i < 2} />
             ))}
           </div>
         </section>
@@ -176,7 +176,7 @@ export default async function TetGifts({ params }: Props) {
               </div>
               <p className="rs-lead">{c.jarsText}</p>
             </div>
-            <ProductGrid products={jars} lang={lang} />
+            <ProductGrid products={jars} lang={lang} shopOpen={shopOpen} />
           </div>
         </section>
       )}
@@ -213,7 +213,7 @@ export default async function TetGifts({ params }: Props) {
       </section>
 
       {/* Order-by dates are a promise the shop cannot make before it opens */}
-      {SHOP_OPEN && (
+      {shopOpen && (
       <section className="border-t border-[var(--rs-line)] bg-[var(--rs-cream)] py-[var(--rs-section)]">
         <div className="rs-wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
           <div>

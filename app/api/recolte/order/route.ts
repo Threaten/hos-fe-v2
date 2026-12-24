@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { API_URL } from "@/app/utils/constants";
-import { SHOP_OPEN } from "@/app/recolte/_lib/launch";
 
 /**
  * Places a Bonne Saison order in the CMS. Only the fields a buyer may set are passed on;
- * the CMS works out prices, delivery and the total itself (collections/Recolte/Orders.ts).
+ * the CMS works out prices, delivery and the total itself, and refuses the order (403, with the
+ * reason in the buyer's language) while the shop is closed (collections/Recolte/Orders.ts).
  */
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const METHODS = ["cod", "bank", "momo", "zalopay", "vnpay", "card"];
@@ -18,7 +18,6 @@ export async function POST(request: Request) {
   }
   const en = body.lang === "en";
   const say = (vi: string, english: string) => (en ? english : vi);
-  if (!SHOP_OPEN) return NextResponse.json({ error: say("Cửa hàng chưa mở đặt hàng.", "The shop is not taking orders yet.") }, { status: 403 });
   // A field people never see: filled in only by bots
   if (str(body.website, 100)) return NextResponse.json({ error: say("Không gửi được đơn.", "The order could not be sent.") }, { status: 400 });
 
@@ -56,7 +55,7 @@ export async function POST(request: Request) {
     const json = await res.json().catch(() => null);
     if (!res.ok || !json?.doc) {
       const message = json?.errors?.[0]?.data?.errors?.[0]?.message || json?.errors?.[0]?.message;
-      return NextResponse.json({ error: message && message !== "Something went wrong." ? message : tryAgain }, { status: 400 });
+      return NextResponse.json({ error: message && message !== "Something went wrong." ? message : tryAgain }, { status: res.status === 403 ? 403 : 400 });
     }
     const d = json.doc;
     // the next step for the buyer: pay on the practice page (wallets, cards), transfer, or nothing

@@ -3,8 +3,7 @@
 import { useState } from "react";
 import { useCart, QtyControl, type CartLine } from "./Cart";
 import { vnd } from "../_lib/format";
-import { useLang } from "./Lang";
-import { SHOP_OPEN } from "../_lib/launch";
+import { useLang, useShopOpen } from "./Lang";
 
 type Item = Omit<CartLine, "qty">;
 
@@ -12,7 +11,8 @@ type Item = Omit<CartLine, "qty">;
 export function QuickAdd({ item, soldOut }: { item: Item; soldOut?: boolean }) {
   const cart = useCart();
   const { t } = useLang();
-  if (!SHOP_OPEN) return null; // the tile already says it is not on sale yet
+  const shopOpen = useShopOpen();
+  if (!shopOpen) return null; // the tile already says it is not on sale yet
   if (soldOut) return <span className="text-sm text-[var(--rs-ink-faint)]">{t.cart.soldOutShort}</span>;
   return (
     <button
@@ -31,7 +31,8 @@ export function AddToCart({ item, soldOut, preorder }: { item: Item; soldOut?: b
   const cart = useCart();
   const [qty, setQty] = useState(1);
   const { lang, t } = useLang();
-  if (!SHOP_OPEN)
+  const shopOpen = useShopOpen();
+  if (!shopOpen)
     return (
       <div className="rounded-[8px] border border-[var(--rs-line)] p-5">
         <p className="font-semibold">{t.comingSoon.tag}</p>

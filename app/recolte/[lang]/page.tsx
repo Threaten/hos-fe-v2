@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { resolveBackendMediaUrl } from "@/app/utils/media";
-import { categoryOf, fetchCategories, fetchProducts, fetchSite, isMedia, type RecolteProduct } from "../_lib/data";
+import { categoryOf, fetchCategories, fetchProducts, fetchSite, isMedia, isShopOpen, type RecolteProduct } from "../_lib/data";
 import { mixByCategory } from "../_lib/product";
 import { inSeason, saigonMonth, signed, vnd } from "../_lib/format";
 import { ProductGrid, ProductVisual } from "../_components/ProductCard";
@@ -119,7 +119,7 @@ export default async function RecolteHome({ params }: Props) {
             <p className="rs-eyebrow">{allSeasonal ? h.seasonEyebrow(month) : h.loved}</p>
             <h2 className="rs-display rs-h2 mt-3">{allSeasonal ? h.seasonTitle : h.lovedTitle}</h2>
           </div>
-          <ProductGrid products={menu} lang={lang} />
+          <ProductGrid products={menu} lang={lang} shopOpen={isShopOpen(site)} />
           <div className="mt-14 text-center">
             <Link href={href("/san-pham")} className="rs-btn rs-btn--ghost">
               {h.seeAll(products.length)} <ArrowRight size={15} />

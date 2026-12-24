@@ -5,10 +5,9 @@ import { CartProvider } from "../_components/Cart";
 import Header from "../_components/Header";
 import Footer from "../_components/Footer";
 import ComingSoon from "../_components/ComingSoon";
-import { LangProvider } from "../_components/Lang";
-import { RECOLTE_URL, fetchSite, isMedia } from "../_lib/data";
+import { LangProvider, ShopOpenProvider } from "../_components/Lang";
+import { RECOLTE_URL, fetchSite, isMedia, isShopOpen } from "../_lib/data";
 import { dict } from "../_lib/dict";
-import { SHOP_OPEN } from "../_lib/launch";
 import { LANGS, isLang } from "../_lib/i18n";
 import { alternatesFor, defaultShareImage, describe } from "../_lib/seo";
 import { notFound } from "next/navigation";
@@ -47,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const site = await fetchSite(lang);
   const t = dict(lang);
   const title = site.metaTitle || (lang === "en" ? "Bonne Saison · Seasonal jams, sauces and syrups" : "Bonne Saison · Mứt, xốt và siro theo mùa");
-  const description = describe(lang, site.metaDescription || t.footer.about);
+  const description = describe(lang, site, site.metaDescription || t.footer.about);
   const image = isMedia(site.shareImage) ? resolveBackendMediaUrl(site.shareImage) : "";
   return {
     metadataBase: new URL(RECOLTE_URL),
@@ -66,10 +65,12 @@ export default async function RecolteLayout({ children, params }: { children: Re
   if (!isLang(lang)) notFound();
   const site = await fetchSite(lang);
   const t = dict(lang);
+  const shopOpen = isShopOpen(site);
   const announcement = site.announcement?.enabled !== false ? site.announcement?.message : null;
   return (
     <div className={`rs ${inter.variable} ${display.variable}`} lang={lang}>
       <LangProvider lang={lang}>
+        <ShopOpenProvider open={shopOpen}>
         <CartProvider>
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--rs-cream)] focus:px-4 focus:py-2">
             {t.skip}
@@ -79,8 +80,9 @@ export default async function RecolteLayout({ children, params }: { children: Re
             {children}
           </main>
           <Footer site={site} lang={lang} />
-          {!SHOP_OPEN && <ComingSoon />}
+          {!shopOpen && <ComingSoon />}
         </CartProvider>
+        </ShopOpenProvider>
       </LangProvider>
     </div>
   );

@@ -1,7 +1,6 @@
-import { RECOLTE_URL, type RecolteSite } from "./data";
+import { RECOLTE_URL, isShopOpen, type RecolteSite } from "./data";
 import { dict } from "./dict";
 import { href, shelfHref, type Lang } from "./i18n";
-import { SHOP_OPEN } from "./launch";
 
 /** canonical + hreflang for a page, from its folder path ("/san-pham/x") */
 export function alternatesFor(lang: Lang, path: string) {
@@ -21,9 +20,9 @@ export function shelfAlternates(lang: Lang, slug: string) {
  * A search description from real copy: sentences are added while they fit in what Google shows
  * (about 160 characters). Until the shop opens it starts by saying so.
  */
-export function describe(lang: Lang, ...texts: (string | null | undefined)[]) {
+export function describe(lang: Lang, site: RecolteSite, ...texts: (string | null | undefined)[]) {
   const MAX = 160;
-  let out = SHOP_OPEN ? "" : dict(lang).comingSoon.metaNote;
+  let out = isShopOpen(site) ? "" : dict(lang).comingSoon.metaNote;
   const sentences = texts.flatMap((t) => (t ?? "").replace(/\s+/g, " ").trim().match(/[^.!?]+(?:[.!?]+|$)/g) ?? []).map((s) => s.trim());
   let added = false;
   for (const s of sentences) {
@@ -37,8 +36,8 @@ export function describe(lang: Lang, ...texts: (string | null | undefined)[]) {
 }
 
 /** What Google is told about buying a product: nothing can be bought before the shop opens */
-export const availability = (stock?: string | null) =>
-  `https://schema.org/${!SHOP_OPEN || stock === "out" ? "OutOfStock" : stock === "preorder" ? "PreOrder" : "InStock"}`;
+export const availability = (site: RecolteSite, stock?: string | null) =>
+  `https://schema.org/${!isShopOpen(site) || stock === "out" ? "OutOfStock" : stock === "preorder" ? "PreOrder" : "InStock"}`;
 
 /**
  * The picture a link shows on Zalo, Facebook or Messenger when the CMS has none

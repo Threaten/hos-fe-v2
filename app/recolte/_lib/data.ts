@@ -59,6 +59,8 @@ export interface RecolteProduct {
 type Titled = { title?: string | null; text?: string | null; image?: CmsMedia | string | null };
 
 export interface RecolteSite {
+  /** Whether the shop takes orders yet: read it through isShopOpen */
+  shopOpen?: boolean | null;
   announcement?: { enabled?: boolean | null; message?: string | null } | null;
   hero?: { eyebrow?: string | null; title?: string | null; text?: string | null; image?: CmsMedia | string | null } | null;
   promises?: Titled[] | null;
@@ -122,6 +124,14 @@ async function get<T>(path: string): Promise<T | null> {
 export async function fetchSite(lang: Lang = "vi"): Promise<RecolteSite> {
   return localize((await get<RecolteSite>("globals/recolte-site?depth=2")) ?? {}, lang);
 }
+
+/**
+ * Whether the shop takes orders yet: the "Shop open" tick in the CMS (Bonne Saison → Site & checkout).
+ * While it is off, or the CMS cannot be read, the "opening soon" popup shows and the basket and
+ * checkout say so instead of asking for details. The CMS itself refuses the orders, at once; pages
+ * follow the tick within a minute or two. Orders already placed can still be tracked and paid.
+ */
+export const isShopOpen = (site: RecolteSite) => site.shopOpen === true;
 
 export async function fetchCategories(lang: Lang = "vi"): Promise<RecolteCategory[]> {
   const res = await get<{ docs: RecolteCategory[] }>("recolte-categories?limit=50&sort=order&depth=0");

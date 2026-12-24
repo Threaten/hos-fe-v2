@@ -6,7 +6,6 @@ import { dict } from "../_lib/dict";
 import { href, type Lang } from "../_lib/i18n";
 import { cartItem, coverOf } from "../_lib/product";
 import { QuickAdd } from "./AddToCart";
-import { SHOP_OPEN } from "../_lib/launch";
 
 /**
  * The product's picture: its first photo from the CMS, or until there is one, the Bonne Saison de
@@ -35,12 +34,12 @@ export function ProductVisual({ product, className = "", priority }: { product: 
  * A product on the shelf: its picture with one small note on it (sold out, few left, a badge or
  * in season), then the name, the French name, the size, the price and a small add button.
  */
-export default function ProductCard({ product, lang, priority }: { product: RecolteProduct; lang: Lang; priority?: boolean }) {
+export default function ProductCard({ product, lang, shopOpen, priority }: { product: RecolteProduct; lang: Lang; shopOpen: boolean; priority?: boolean }) {
   const t = dict(lang);
   const url = href(lang, `/san-pham/${product.slug}`);
   const soldOut = product.stock === "out";
   const badge = (product.badges ?? [])[0];
-  const note = !SHOP_OPEN
+  const note = !shopOpen
     ? t.comingSoon.tag
     : soldOut
     ? t.stock.out
@@ -89,11 +88,11 @@ export default function ProductCard({ product, lang, priority }: { product: Reco
 }
 
 /** The grid every shelf uses: two across on phones, three or four on wider screens */
-export function ProductGrid({ products, lang, wide = true }: { products: RecolteProduct[]; lang: Lang; wide?: boolean }) {
+export function ProductGrid({ products, lang, shopOpen, wide = true }: { products: RecolteProduct[]; lang: Lang; shopOpen: boolean; wide?: boolean }) {
   return (
     <div className={`grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 ${wide ? "lg:grid-cols-4" : ""}`}>
       {products.map((p, i) => (
-        <ProductCard key={p.id} product={p} lang={lang} priority={i < 4} />
+        <ProductCard key={p.id} product={p} lang={lang} shopOpen={shopOpen} priority={i < 4} />
       ))}
     </div>
   );

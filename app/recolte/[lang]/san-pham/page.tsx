@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { categoryOf, fetchCategories, fetchProducts } from "../../_lib/data";
+import { categoryOf, fetchCategories, fetchProducts, fetchSite, isShopOpen } from "../../_lib/data";
 import { mixByCategory } from "../../_lib/product";
 import { inSeason, saigonMonth } from "../../_lib/format";
 import { ProductGrid } from "../../_components/ProductCard";
@@ -19,13 +19,13 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   if (!isLang(lang)) return {};
   const t = dict(lang);
   const q = await searchParams;
-  const [products, categories] = await Promise.all([fetchProducts(lang), fetchCategories(lang)]);
+  const [products, categories, site] = await Promise.all([fetchProducts(lang), fetchCategories(lang), fetchSite(lang)]);
   const shelf = categories.find((c) => c.slug === (q.loai ?? q.type));
   const names = shelf ? products.filter((p) => categoryOf(p)?.id === shelf.id).map((p) => p.name) : [];
   // A stocked shelf is a page of its own for search; "in season", and an empty shelf, belong to the shop page
   const own = shelf && names.length > 0;
   const title = own ? (t.shop.shelfMeta[shelf.slug] ?? shelf.name) : t.shop.metaTitle;
-  const description = own ? describe(lang, shelf.intro, `${names.slice(0, 4).join(", ")}.`) : describe(lang, t.shop.metaDescription);
+  const description = own ? describe(lang, site, shelf.intro, `${names.slice(0, 4).join(", ")}.`) : describe(lang, site, t.shop.metaDescription);
   return {
     title,
     description,
@@ -40,7 +40,7 @@ export default async function Shop({ params, searchParams }: Props) {
   const t = dict(lang);
   const q = await searchParams;
   const loai = q.loai ?? q.type;
-  const [products, categories] = await Promise.all([fetchProducts(lang), fetchCategories(lang)]);
+  const [products, categories, site] = await Promise.all([fetchProducts(lang), fetchCategories(lang), fetchSite(lang)]);
   const month = saigonMonth();
   const current = categories.find((c) => c.slug === loai);
   const seasonOnly = loai === "mua-nay";
@@ -109,7 +109,7 @@ export default async function Shop({ params, searchParams }: Props) {
 
       {sorted.length ? (
         <div className="pt-4">
-          <ProductGrid products={sorted} lang={lang} />
+          <ProductGrid products={sorted} lang={lang} shopOpen={isShopOpen(site)} />
         </div>
       ) : (
         <div className="py-24 text-center">

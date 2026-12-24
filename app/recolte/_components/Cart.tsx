@@ -7,8 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { X, Minus, Plus } from "lucide-react";
 import Logo from "./Logo";
 import { vnd } from "../_lib/format";
-import { useLang } from "./Lang";
-import { SHOP_OPEN } from "../_lib/launch";
+import { useLang, useShopOpen } from "./Lang";
 
 /**
  * The basket, kept in the browser (localStorage) so it survives a reload. Prices here are only
@@ -143,6 +142,7 @@ export function QtyControl({ value, onChange, label }: { value: number; onChange
 function CartDrawer() {
   const cart = useCart();
   const { lang, t, href } = useLang();
+  const shopOpen = useShopOpen();
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={t.cart.title}>
       <button className="rs-fade-enter absolute inset-0 bg-[#3a1210]/40" aria-label={t.cart.close} onClick={() => cart.setOpen(false)} />
@@ -195,7 +195,7 @@ function CartDrawer() {
                 <span className="tabular-nums">{vnd(cart.subtotal, lang)}</span>
               </div>
               <p className="text-sm text-[var(--rs-ink-faint)]">{t.cart.shippingLater}</p>
-              {SHOP_OPEN ? (
+              {shopOpen ? (
                 <Link href={href("/gio-hang")} className="rs-btn w-full" onClick={() => cart.setOpen(false)}>
                   {t.cart.checkout}
                 </Link>

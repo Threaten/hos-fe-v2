@@ -6,10 +6,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useCart, LineThumb, QtyControl, type CartLine } from "../../_components/Cart";
 import { vnd } from "../../_lib/format";
-import { SHOP_OPEN } from "../../_lib/launch";
 import { rememberOrder } from "../../_lib/orders";
 import type { PaymentMethod } from "../../_lib/data";
-import { useLang } from "../../_components/Lang";
+import { useLang, useShopOpen } from "../../_components/Lang";
 import { MethodMark } from "../../_components/MethodMark";
 import ServiceNotes from "../../_components/ServiceNotes";
 
@@ -27,6 +26,7 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
   const cart = useCart();
   const router = useRouter();
   const { lang, t, href } = useLang();
+  const shopOpen = useShopOpen();
   const c = t.checkout;
   const money = (n: number) => vnd(n, lang);
   const [delivery, setDelivery] = useState<"delivery" | "pickup">("delivery");
@@ -128,7 +128,7 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
 
       <form onSubmit={submit} className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         {/* Closed: nobody should type their address into a form that goes nowhere */}
-        {!SHOP_OPEN ? (
+        {!shopOpen ? (
           <div className="self-start rounded-[12px] border border-[var(--rs-line)] p-6 sm:p-10">
             <h2 className="rs-display rs-h2">{t.comingSoon.locked}</h2>
             <p className="rs-lead mt-4 max-w-[46ch]">{t.comingSoon.lockedText}</p>
@@ -249,10 +249,10 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
                 {error}
               </p>
             )}
-            <button type="submit" className="rs-btn mt-6 w-full" disabled={sending || !SHOP_OPEN}>
-              {!SHOP_OPEN ? t.comingSoon.locked : sending ? c.sending : online ? c.placePay(money(total)) : c.place(money(total))}
+            <button type="submit" className="rs-btn mt-6 w-full" disabled={sending || !shopOpen}>
+              {!shopOpen ? t.comingSoon.locked : sending ? c.sending : online ? c.placePay(money(total)) : c.place(money(total))}
             </button>
-            {SHOP_OPEN && <p className="mt-3 text-center text-xs text-[var(--rs-ink-faint)]">{c.confirmNote}</p>}
+            {shopOpen && <p className="mt-3 text-center text-xs text-[var(--rs-ink-faint)]">{c.confirmNote}</p>}
             <ServiceNotes lang={lang} cod={checkout.methods.includes("cod")} className="mt-6" />
             <p className="mt-4 text-xs leading-relaxed text-[var(--rs-ink-faint)]">
               {t.policies.agree[0]}
