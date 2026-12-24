@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   const en = body.lang === "en";
   const say = (vi: string, english: string) => (en ? english : vi);
   // A field people never see: filled in only by bots
-  if (str(body.website, 100)) return NextResponse.json({ error: say("Không gửi được đơn.", "The order could not be sent.") }, { status: 400 });
+  if (str(body.website, 100)) return NextResponse.json({ error: say("Chưa gửi được đơn hàng.", "We couldn't place your order.") }, { status: 400 });
 
   const items = (Array.isArray(body.items) ? body.items : [])
     .map((i) => ({ product: str((i as { id?: unknown })?.id, 40), quantity: Math.floor(Number((i as { qty?: unknown })?.qty)) }))
@@ -41,9 +41,9 @@ export async function POST(request: Request) {
     items,
   };
   if (!order.customerName || !order.phone)
-    return NextResponse.json({ error: say("Vui lòng cho biết tên và số điện thoại.", "Please give your name and phone number.") }, { status: 400 });
-  if (!items.length) return NextResponse.json({ error: say("Giỏ hàng đang trống.", "Your basket is empty.") }, { status: 400 });
-  const tryAgain = say("Chưa gửi được đơn, vui lòng thử lại hoặc gọi cho chúng tôi.", "Your order could not be sent. Please try again or call us.");
+    return NextResponse.json({ error: say("Vui lòng nhập họ tên và số điện thoại.", "Please enter your name and phone number.") }, { status: 400 });
+  if (!items.length) return NextResponse.json({ error: say("Giỏ hàng đang trống.", "Your cart is empty.") }, { status: 400 });
+  const tryAgain = say("Chưa gửi được đơn hàng. Bạn vui lòng thử lại hoặc gọi cho chúng tôi.", "We couldn't place your order. Please try again or call us.");
 
   try {
     const res = await fetch(`${API_URL}/api/recolte-orders`, {

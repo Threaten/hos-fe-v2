@@ -76,7 +76,6 @@ export default async function RecolteHome({ params }: Props) {
             </span>
           ))}
         </h1>
-        <p className="rs-eyebrow mt-7">{t.label.range}</p>
         <p className="rs-lead mx-auto mt-8 max-w-[36rem]">{site.hero?.text || h.text}</p>
         <div className="relative z-10 mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link href={href("/san-pham")} className="rs-btn">
@@ -189,7 +188,6 @@ export default async function RecolteHome({ params }: Props) {
                     style={{ "--tint": lead?.color || undefined } as CSSProperties}
                   >
                     <span className="flex items-start justify-between gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.1em]">
-                      <span>{c.nameFr && c.nameFr !== c.name ? c.nameFr : "Bonne Saison"}</span>
                       <span className="whitespace-nowrap tabular-nums">{h.jars(inShelf.length)}</span>
                     </span>
                     <span className="mt-auto pt-8">

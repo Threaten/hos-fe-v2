@@ -72,8 +72,7 @@ export default async function Shop({ params, searchParams }: Props) {
               </>
             ) : current ? (
               <>
-                {current.name}{" "}
-                {current.nameFr && current.nameFr !== current.name && <span className="rs-italic text-[0.5em] text-[var(--rs-ink-faint)]">{current.nameFr}</span>}
+                {current.name}
               </>
             ) : (
               <>

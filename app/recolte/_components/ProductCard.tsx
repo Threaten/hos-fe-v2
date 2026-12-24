@@ -71,7 +71,6 @@ export default function ProductCard({ product, lang, shopOpen, priority }: { pro
             {product.name}
           </Link>
         </h3>
-        {product.nameFr && <p className="rs-italic mt-1 truncate text-[0.875rem] text-[var(--rs-ink-faint)]">{product.nameFr}</p>}
         <div className="mt-auto flex items-end justify-between gap-3 pt-4">
           <p className="min-w-0 leading-tight tabular-nums">
             <span className="whitespace-nowrap text-[1rem] font-semibold">{vnd(product.price, lang)}</span>

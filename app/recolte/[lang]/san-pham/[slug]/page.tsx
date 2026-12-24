@@ -126,7 +126,6 @@ export default async function ProductPage({ params }: Props) {
             {!shopOpen && <span className="rs-tag rs-tag--fill">{t.comingSoon.tag}</span>}
             {shopOpen && product.stock && t.stock[product.stock] && <span className="rs-tag rs-tag--fill">{t.stock[product.stock]}</span>}
           </div>
-          {product.nameFr && <p className="rs-italic text-xl text-[var(--rs-ink-faint)]">{product.nameFr}</p>}
           <h1 className="rs-display mt-1 text-[clamp(2.25rem,4vw,3.5rem)]">{product.name}</h1>
           {product.tagline && <p className="rs-lead mt-4">{product.tagline}</p>}
 

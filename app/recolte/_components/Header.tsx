@@ -2,19 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown, Menu, ShoppingBag, X } from "lucide-react";
+import { BranchList } from "./Branches";
 import { useCart } from "./Cart";
+import type { Branch } from "../_lib/branches";
 import { useLang } from "./Lang";
 import { Wordmark } from "./Logo";
 import { parsePath, switchLang } from "../_lib/i18n";
 
 /**
- * Set like the jar label: the logo dead centre, the links to its left and the
+ * Set like the jar label: the logo dead centre, the links to its left and the branches,
  * language and basket to its right, all in the one red on cream. A hairline appears under the bar
  * once the page scrolls. Below xl the links fold into a menu opened from the left.
  */
-export default function Header({ announcement }: { announcement?: string | null }) {
+export default function Header({ announcement, branches }: { announcement?: string | null; branches: Branch[] }) {
   const cart = useCart();
   const { lang, t, href } = useLang();
   const pathname = usePathname() ?? "/";
@@ -28,9 +30,14 @@ export default function Header({ announcement }: { announcement?: string | null 
   ];
   const other = lang === "vi" ? "en" : "vi";
   const [menu, setMenu] = useState(false);
+  const [homes, setHomes] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const bar = useRef<HTMLElement>(null);
 
-  useEffect(() => setMenu(false), [pathname]);
+  useEffect(() => {
+    setMenu(false);
+    setHomes(false);
+  }, [pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -38,11 +45,20 @@ export default function Header({ announcement }: { announcement?: string | null 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
-    if (!menu) return;
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
-    document.addEventListener("keydown", close);
-    return () => document.removeEventListener("keydown", close);
-  }, [menu]);
+    if (!menu && !homes) return;
+    const shut = () => {
+      setMenu(false);
+      setHomes(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && shut();
+    const onPress = (e: PointerEvent) => !bar.current?.contains(e.target as Node) && shut();
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPress);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPress);
+    };
+  }, [menu, homes]);
 
   const active = (path: string) => !path.includes("#") && path !== "/" && (here === path || here.startsWith(`${path}/`));
   const count = cart.ready ? cart.count : 0;
@@ -53,8 +69,9 @@ export default function Header({ announcement }: { announcement?: string | null 
         <div className="bg-[var(--rs-red)] px-4 py-2 text-center text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-[var(--rs-on-red)]">{announcement}</div>
       )}
       <header
+        ref={bar}
         className={`sticky top-0 z-40 border-b bg-[var(--rs-paper)] transition-colors duration-300 ${
-          scrolled || menu ? "border-[var(--rs-line)]" : "border-transparent"
+          scrolled || menu || homes ? "border-[var(--rs-line)]" : "border-transparent"
         }`}
       >
         <div className="rs-wrap grid h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-4">
@@ -62,7 +79,10 @@ export default function Header({ announcement }: { announcement?: string | null 
             <button
               type="button"
               className="p-2 xl:hidden"
-              onClick={() => setMenu((m) => !m)}
+              onClick={() => {
+                setHomes(false);
+                setMenu((m) => !m);
+              }}
               aria-expanded={menu}
               aria-controls="rs-menu"
               aria-label={menu ? t.nav.closeMenu : t.nav.openMenu}
@@ -97,6 +117,22 @@ export default function Header({ announcement }: { announcement?: string | null 
           </Link>
 
           <div className="-mr-2 flex items-center justify-self-end text-[0.8125rem] font-medium uppercase tracking-[0.06em]">
+            {/* Below md the branches are in the menu */}
+            {branches.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMenu(false);
+                  setHomes((o) => !o);
+                }}
+                aria-expanded={homes}
+                aria-controls="rs-branches"
+                className="hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 uppercase transition-colors hover:bg-[color-mix(in_oklab,var(--rs-red)_9%,transparent)] md:flex"
+              >
+                {t.branches.label}
+                <ChevronDown size={14} className={`transition-transform duration-300 ${homes ? "rotate-180" : ""}`} />
+              </button>
+            )}
             <Link
               href={switchLang(pathname, other)}
               hrefLang={other}
@@ -112,7 +148,8 @@ export default function Header({ announcement }: { announcement?: string | null 
               className="flex items-center gap-2 rounded-full py-1.5 pl-3 pr-1.5 uppercase transition-colors hover:bg-[color-mix(in_oklab,var(--rs-red)_9%,transparent)]"
               aria-label={t.cart.aria(count)}
             >
-              <span>{t.cart.short}</span>
+              <span className="hidden whitespace-nowrap sm:inline">{t.cart.short}</span>
+              <ShoppingBag size={20} strokeWidth={1.75} className="sm:hidden" aria-hidden />
               <span
                 className={`grid h-6 min-w-6 place-items-center rounded-full px-1 text-[0.6875rem] tabular-nums ${
                   count > 0 ? "bg-[var(--rs-red)] text-[var(--rs-on-red)]" : "border border-[var(--rs-line)]"
@@ -124,8 +161,17 @@ export default function Header({ announcement }: { announcement?: string | null 
           </div>
         </div>
 
+        {homes && (
+          <div id="rs-branches" className="rs-fade-enter absolute inset-x-0 top-full max-h-[calc(100dvh-7rem)] overflow-y-auto border-y border-[var(--rs-line)] bg-[var(--rs-paper)]">
+            <div className="rs-wrap py-10">
+              <p className="rs-eyebrow mb-6">{t.branches.title}</p>
+              <BranchList branches={branches} colors />
+            </div>
+          </div>
+        )}
+
         {menu && (
-          <nav id="rs-menu" aria-label={t.nav.menu} className="rs-fade-enter border-t border-[var(--rs-line)] bg-[var(--rs-paper)] xl:hidden">
+          <nav id="rs-menu" aria-label={t.nav.menu} className="rs-fade-enter max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-[var(--rs-line)] bg-[var(--rs-paper)] xl:hidden">
             <ul className="rs-wrap divide-y divide-[var(--rs-line)] pb-6 pt-2">
               {[...NAV, { href: "/tra-cuu", label: t.nav.track }, { href: switchLang(pathname, other), label: t.nav.otherLang, raw: true }].map((n) => (
                 <li key={n.href}>
@@ -141,6 +187,19 @@ export default function Header({ announcement }: { announcement?: string | null 
                   </Link>
                 </li>
               ))}
+              {branches.length > 0 && (
+                <li className="md:hidden">
+                  <details className="group">
+                    <summary className="rs-display flex cursor-pointer list-none items-center justify-between py-4 text-[1.75rem] [&::-webkit-details-marker]:hidden">
+                      {t.branches.label}
+                      <ChevronDown size={20} className="transition-transform duration-300 group-open:rotate-180" />
+                    </summary>
+                    <div className="pb-6 pt-2">
+                      <BranchList branches={branches} colors />
+                    </div>
+                  </details>
+                </li>
+              )}
             </ul>
           </nav>
         )}

@@ -7,6 +7,7 @@ import Footer from "../_components/Footer";
 import ComingSoon from "../_components/ComingSoon";
 import { LangProvider, ShopOpenProvider } from "../_components/Lang";
 import { RECOLTE_URL, fetchSite, isMedia, isShopOpen } from "../_lib/data";
+import { fetchBranches } from "../_lib/branches";
 import { dict } from "../_lib/dict";
 import { LANGS, isLang } from "../_lib/i18n";
 import { alternatesFor, defaultShareImage, describe } from "../_lib/seo";
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function RecolteLayout({ children, params }: { children: React.ReactNode } & Props) {
   const { lang } = await params;
   if (!isLang(lang)) notFound();
-  const site = await fetchSite(lang);
+  const [site, branches] = await Promise.all([fetchSite(lang), fetchBranches(lang)]);
   const t = dict(lang);
   const shopOpen = isShopOpen(site);
   const announcement = site.announcement?.enabled !== false ? site.announcement?.message : null;
@@ -75,11 +76,11 @@ export default async function RecolteLayout({ children, params }: { children: Re
           <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[var(--rs-cream)] focus:px-4 focus:py-2">
             {t.skip}
           </a>
-          <Header announcement={announcement} />
+          <Header announcement={announcement} branches={branches} />
           <main id="main" className="flex-1">
             {children}
           </main>
-          <Footer site={site} lang={lang} />
+          <Footer site={site} lang={lang} branches={branches} />
           {!shopOpen && <ComingSoon />}
         </CartProvider>
         </ShopOpenProvider>

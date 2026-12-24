@@ -30,7 +30,7 @@ function contactLine(site: RecolteSite, lang: Lang): string {
     site.email && `email ${site.email}`,
   ].filter(Boolean);
   if (ways.length) return ways.join(lang === "en" ? ", " : ", ");
-  return lang === "en" ? "the contact details on our FAQ page" : "thông tin liên hệ ở trang Hỏi đáp";
+  return lang === "en" ? "the contact details on our FAQ page" : "thông tin liên hệ ở trang Hỗ trợ";
 }
 
 export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy {
@@ -46,55 +46,55 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
       case "giao-hang":
         return {
           title,
-          intro: "Every jar leaves the kitchen wrapped against knocks, after we have called or messaged you to confirm the order.",
+          intro: "We'll call or message you to confirm your order before we send it. All glass jars and bottles are packed in protective wrapping.",
           sections: [
-            { heading: "Where and how long", body: [site.shippingNote || "Within Ho Chi Minh City in 1 to 2 days, other provinces in 3 to 5 days."] },
+            { heading: "Delivery times", body: [site.shippingNote || "Within Ho Chi Minh City in 1 to 2 days, other provinces in 3 to 5 days."] },
             {
-              heading: "Cost",
+              heading: "Delivery fee",
               body: [
                 fee ? `Delivery is ${fee} per order.` : "Delivery is free.",
-                ...(free ? [`Orders from ${free} travel free.`] : []),
-                "The exact fee is shown at checkout before you place the order.",
+                ...(free ? [`Delivery is free on orders over ${free}.`] : []),
+                "You will see the exact fee at checkout before you place your order.",
               ],
             },
-            ...(site.pickupAddress ? [{ heading: "Collect from the kitchen", body: [`You can also collect your order at ${site.pickupAddress}, free of charge, once we confirm it is ready.`] }] : []),
-            { heading: "On arrival", body: ["Please open the parcel in front of the courier. If a jar is cracked or leaking, take a photo and let us know (see Returns)."] },
+            ...(site.pickupAddress ? [{ heading: "Store pickup", body: [`You can pick up your order for free at ${site.pickupAddress} once we let you know it is ready.`] }] : []),
+            { heading: "When your order arrives", body: ["Please check your order while the courier is there. If anything is cracked or leaking, take a photo and contact us (see Returns & refunds)."] },
           ],
         };
       case "doi-tra":
         return {
           title,
-          intro: "Preserves are food, so we cannot take back an opened jar because of taste. Anything that arrives wrong is ours to put right.",
+          intro: "If your order arrives damaged or incorrect, we will replace it or refund you. As these are food products, we can't accept returns of opened items because of taste.",
           sections: [
-            { heading: "What we replace", body: ["A jar that arrives broken, cracked or leaking.", "A product that is not the one you ordered.", "A jar past its best-before date on arrival."] },
-            { heading: "How", body: [`Within 48 hours of delivery, send a photo of the jar and your order code (BS-…) to ${contact}. We send a new jar at no cost, or refund you if that product is out of season.`] },
-            { heading: "Refunds", body: ["Refunds go back by bank transfer, or to the wallet or card you paid with, within 7 working days of our confirmation."] },
-            { heading: "What we cannot take back", body: ["Opened jars, unless the product itself was faulty.", "Jars kept in a way that differs from the storage advice on the label."] },
+            { heading: "What we replace", body: ["Products that arrive broken, cracked or leaking.", "Products that don't match your order.", "Products past their best-before date on arrival."] },
+            { heading: "How to request a replacement", body: [`Within 48 hours of delivery, contact us via ${contact} with a photo of the product and your order number (BS-…). We will send a free replacement, or a refund if the product is sold out.`] },
+            { heading: "Refunds", body: ["We refund you by bank transfer, or to the wallet or card you paid with, within 7 working days of confirming your request."] },
+            { heading: "What we can't accept", body: ["Opened products, unless they are faulty.", "Products not stored as shown on the label."] },
           ],
         };
       case "bao-mat":
         return {
           title,
-          intro: "We ask only for what we need to get a jar to your door, and use it for nothing else.",
+          intro: "We only collect the information we need to process and deliver your order.",
           sections: [
-            { heading: "What we collect", body: ["Your name, phone number, delivery address, an email if you give one, and any note you add to the order."] },
-            { heading: "What it is for", body: ["Confirming your order, delivering it, and contacting you about that order. We do not send newsletters unless you ask for them."] },
-            { heading: "Who sees it", body: ["Our kitchen team, the courier who delivers your parcel, and the payment provider if you pay online. We never sell or rent your details."] },
-            { heading: "On your device", body: ["Your basket and recent order codes are kept in your own browser so they are still there when you come back. Clearing your browser data removes them."] },
-            { heading: "Your rights", body: [`To see, correct or delete what we hold about you, write to ${contact}.`] },
+            { heading: "What we collect", body: ["Your name, phone number, delivery address, email (if provided) and order notes."] },
+            { heading: "How we use it", body: ["To confirm and deliver your order, and to contact you about it. We don't send marketing messages unless you ask for them."] },
+            { heading: "Who can see it", body: ["Bonne Saison staff, the courier, and the payment provider if you pay online. We never sell or rent your information."] },
+            { heading: "On your device", body: ["Your cart and recent order numbers are saved in your browser. Clearing your browser data will remove them."] },
+            { heading: "Your rights", body: [`To view, correct or delete your information, contact us via ${contact}.`] },
           ],
         };
       case "dieu-khoan":
         return {
           title,
-          intro: "The short version of how buying from Bonne Saison works.",
+          intro: "These terms apply when you order from Bonne Saison.",
           sections: [
-            { heading: "Orders", body: ["An order is confirmed once we have called or messaged you. Prices are in Vietnamese dong and are those shown when you place the order."] },
-            { heading: "Seasonal stock", body: ["We cook in small batches while the fruit is in season. If a jar runs out after you order, we tell you and refund or swap it, as you prefer."] },
+            { heading: "Orders", body: ["Your order is confirmed once we have called or messaged you. Prices are in Vietnamese dong, as shown when you order."] },
+            { heading: "Seasonal products", body: ["We make small batches while ingredients are in season. If a product sells out after you order, we will contact you to offer a refund or another product."] },
             { heading: "Payment", body: [pay.length ? `We accept: ${pay.join(", ")}.` : "Payment options are shown at checkout."] },
-            { heading: "Keeping", body: ["Each label gives its storage advice and best-before date. Once open, keep the jar in the fridge and use a clean spoon."] },
-            { heading: "Pictures", body: ["Colours on screen can differ slightly from the jar; fruit changes from batch to batch."] },
-            { heading: "Questions", body: [`Write to ${contact}.`] },
+            { heading: "Storage", body: ["Storage instructions and the best-before date are on the label. Once opened, keep refrigerated and use a clean spoon."] },
+            { heading: "Product images", body: ["Actual products may look slightly different, as colour varies from batch to batch."] },
+            { heading: "Contact", body: [`Contact us via ${contact}.`] },
           ],
         };
     }
@@ -104,51 +104,51 @@ export function policy(slug: PolicySlug, site: RecolteSite, lang: Lang): Policy 
     case "giao-hang":
       return {
         title,
-        intro: "Mỗi hũ rời bếp đều được bọc chống sốc, sau khi chúng tôi đã gọi hoặc nhắn Zalo để xác nhận đơn với bạn.",
+        intro: "Chúng tôi gọi hoặc nhắn Zalo để xác nhận đơn trước khi giao. Hũ và chai thủy tinh được bọc chống sốc.",
         sections: [
-          { heading: "Giao đến đâu, bao lâu", body: [site.shippingNote || "Nội thành TP.HCM trong 1–2 ngày, các tỉnh khác 3–5 ngày."] },
+          { heading: "Thời gian giao hàng", body: [site.shippingNote || "Nội thành TP.HCM trong 1–2 ngày, các tỉnh khác 3–5 ngày."] },
           {
             heading: "Phí giao hàng",
-            body: [fee ? `Phí giao hàng ${fee} mỗi đơn.` : "Giao hàng miễn phí.", ...(free ? [`Miễn phí giao hàng cho đơn từ ${free}.`] : []), "Phí chính xác hiện ở bước thanh toán trước khi bạn đặt."],
+            body: [fee ? `Phí giao hàng ${fee} mỗi đơn.` : "Giao hàng miễn phí.", ...(free ? [`Miễn phí giao hàng cho đơn từ ${free}.`] : []), "Phí giao hàng được hiển thị trước khi bạn xác nhận đặt hàng."],
           },
-          ...(site.pickupAddress ? [{ heading: "Nhận tại bếp", body: [`Bạn có thể nhận hàng miễn phí tại ${site.pickupAddress} khi chúng tôi báo đơn đã sẵn sàng.`] }] : []),
-          { heading: "Khi nhận hàng", body: ["Bạn nên mở kiện trước mặt người giao. Nếu hũ nứt hoặc rò, hãy chụp ảnh và báo cho chúng tôi (xem mục Đổi trả)."] },
+          ...(site.pickupAddress ? [{ heading: "Nhận tại cửa hàng", body: [`Bạn có thể nhận hàng miễn phí tại ${site.pickupAddress} khi chúng tôi báo đơn đã sẵn sàng.`] }] : []),
+          { heading: "Khi nhận hàng", body: ["Bạn nên kiểm tra hàng khi người giao còn ở đó. Nếu sản phẩm bị nứt, vỡ hoặc rò rỉ, vui lòng chụp ảnh và liên hệ với chúng tôi (xem mục Đổi trả & hoàn tiền)."] },
         ],
       };
     case "doi-tra":
       return {
         title,
-        intro: "Mứt là thực phẩm nên chúng tôi không nhận lại hũ đã mở vì không hợp khẩu vị. Còn mọi thứ đến tay bạn không đúng, chúng tôi chịu trách nhiệm.",
+        intro: "Chúng tôi đổi hàng hoặc hoàn tiền nếu sản phẩm bị hư hỏng hoặc giao sai. Vì là thực phẩm, chúng tôi không nhận lại sản phẩm đã mở vì lý do khẩu vị.",
         sections: [
-          { heading: "Trường hợp được đổi", body: ["Hũ bị vỡ, nứt hoặc rò khi nhận.", "Giao sai sản phẩm so với đơn.", "Hũ đã quá hạn sử dụng khi đến tay bạn."] },
-          { heading: "Cách đổi", body: [`Trong 48 giờ sau khi nhận hàng, gửi ảnh hũ và mã đơn (BS-…) qua ${contact}. Chúng tôi gửi hũ mới miễn phí, hoặc hoàn tiền nếu sản phẩm đã hết mùa.`] },
-          { heading: "Hoàn tiền", body: ["Tiền được hoàn bằng chuyển khoản, hoặc về ví hay thẻ bạn đã dùng, trong 7 ngày làm việc kể từ khi chúng tôi xác nhận."] },
-          { heading: "Không áp dụng", body: ["Hũ đã mở, trừ khi sản phẩm bị lỗi.", "Hũ bảo quản khác với hướng dẫn trên nhãn."] },
+          { heading: "Trường hợp được đổi", body: ["Sản phẩm bị vỡ, nứt hoặc rò rỉ khi nhận.", "Sản phẩm giao không đúng đơn hàng.", "Sản phẩm đã quá hạn sử dụng khi nhận."] },
+          { heading: "Cách đổi", body: [`Trong vòng 48 giờ sau khi nhận hàng, bạn gửi ảnh sản phẩm và mã đơn hàng (BS-…) cho chúng tôi qua ${contact}. Chúng tôi sẽ gửi sản phẩm mới miễn phí, hoặc hoàn tiền nếu đã hết hàng.`] },
+          { heading: "Hoàn tiền", body: ["Chúng tôi hoàn tiền qua chuyển khoản, hoặc về ví hay thẻ bạn đã thanh toán, trong 7 ngày làm việc kể từ khi xác nhận."] },
+          { heading: "Không áp dụng", body: ["Sản phẩm đã mở, trừ khi bị lỗi.", "Sản phẩm không được bảo quản theo hướng dẫn trên nhãn."] },
         ],
       };
     case "bao-mat":
       return {
         title,
-        intro: "Chúng tôi chỉ hỏi những gì cần để đưa hũ đến tận cửa nhà bạn, và không dùng vào việc gì khác.",
+        intro: "Chúng tôi chỉ thu thập thông tin cần thiết để xử lý và giao đơn hàng.",
         sections: [
-          { heading: "Thông tin chúng tôi lưu", body: ["Họ tên, số điện thoại, địa chỉ giao hàng, email nếu bạn để lại, và ghi chú kèm đơn."] },
-          { heading: "Dùng để làm gì", body: ["Xác nhận đơn, giao hàng và liên hệ với bạn về đơn đó. Chúng tôi không gửi tin quảng cáo nếu bạn không yêu cầu."] },
-          { heading: "Ai được xem", body: ["Nhân viên bếp Bonne Saison, đơn vị giao hàng mang kiện đến bạn, và cổng thanh toán nếu bạn trả trực tuyến. Chúng tôi không bán hay cho thuê thông tin của bạn."] },
-          { heading: "Trên thiết bị của bạn", body: ["Giỏ hàng và mã các đơn gần đây được lưu ngay trong trình duyệt của bạn để lần sau vẫn còn. Xoá dữ liệu trình duyệt sẽ xoá chúng."] },
-          { heading: "Quyền của bạn", body: [`Để xem, sửa hoặc xoá thông tin chúng tôi đang lưu, hãy liên hệ qua ${contact}.`] },
+          { heading: "Thông tin thu thập", body: ["Họ tên, số điện thoại, địa chỉ giao hàng, email (nếu có) và ghi chú đơn hàng."] },
+          { heading: "Mục đích sử dụng", body: ["Xác nhận đơn, giao hàng và liên hệ về đơn hàng của bạn. Chúng tôi không gửi tin quảng cáo nếu bạn không yêu cầu."] },
+          { heading: "Ai được xem thông tin", body: ["Nhân viên Bonne Saison, đơn vị giao hàng và cổng thanh toán nếu bạn thanh toán online. Chúng tôi không bán hay cho thuê thông tin của bạn."] },
+          { heading: "Thông tin lưu trên thiết bị", body: ["Giỏ hàng và mã đơn hàng gần đây được lưu trong trình duyệt của bạn, và sẽ mất khi bạn xóa dữ liệu trình duyệt."] },
+          { heading: "Quyền của bạn", body: [`Để xem, sửa hoặc xóa thông tin của mình, bạn liên hệ với chúng tôi qua ${contact}.`] },
         ],
       };
     case "dieu-khoan":
       return {
         title,
-        intro: "Tóm tắt cách mua hàng tại Bonne Saison.",
+        intro: "Điều khoản áp dụng khi bạn đặt hàng tại Bonne Saison.",
         sections: [
-          { heading: "Đặt hàng", body: ["Đơn được xác nhận sau khi chúng tôi gọi hoặc nhắn tin cho bạn. Giá tính bằng đồng Việt Nam, theo giá hiển thị lúc bạn đặt."] },
-          { heading: "Hàng theo mùa", body: ["Chúng tôi nấu từng mẻ nhỏ khi trái cây vào mùa. Nếu một hũ hết sau khi bạn đặt, chúng tôi sẽ báo và hoàn tiền hoặc đổi hũ khác, tuỳ bạn chọn."] },
-          { heading: "Thanh toán", body: [pay.length ? `Chúng tôi nhận: ${pay.join(", ")}.` : "Các cách thanh toán hiện ở bước đặt hàng."] },
-          { heading: "Bảo quản", body: ["Mỗi nhãn ghi cách bảo quản và hạn dùng. Sau khi mở, giữ hũ trong tủ lạnh và dùng thìa sạch."] },
-          { heading: "Hình ảnh", body: ["Màu trên màn hình có thể khác hũ thật một chút; trái cây mỗi mẻ cũng mỗi khác."] },
-          { heading: "Thắc mắc", body: [`Liên hệ qua ${contact}.`] },
+          { heading: "Đặt hàng", body: ["Đơn hàng được xác nhận sau khi chúng tôi gọi hoặc nhắn tin cho bạn. Giá tính bằng đồng Việt Nam, theo giá hiển thị lúc đặt hàng."] },
+          { heading: "Sản phẩm theo mùa", body: ["Chúng tôi nấu từng mẻ nhỏ khi nguyên liệu vào mùa. Nếu sản phẩm hết hàng sau khi bạn đặt, chúng tôi sẽ liên hệ để hoàn tiền hoặc đổi sang sản phẩm khác."] },
+          { heading: "Thanh toán", body: [pay.length ? `Chúng tôi chấp nhận: ${pay.join(", ")}.` : "Các phương thức thanh toán được hiển thị khi đặt hàng."] },
+          { heading: "Bảo quản", body: ["Cách bảo quản và hạn sử dụng được ghi trên nhãn. Sau khi mở, bảo quản trong tủ lạnh và dùng muỗng sạch."] },
+          { heading: "Hình ảnh", body: ["Sản phẩm thực tế có thể khác đôi chút so với hình, vì màu sắc thay đổi theo từng mẻ."] },
+          { heading: "Liên hệ", body: [`Bạn liên hệ với chúng tôi qua ${contact}.`] },
         ],
       };
   }

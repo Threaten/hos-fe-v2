@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 import { Wordmark } from "./Logo";
+import { BranchList, BranchNames } from "./Branches";
+import type { Branch } from "../_lib/branches";
 import { paymentMethods, type RecolteSite } from "../_lib/data";
 import { POLICY_SLUGS, policyTitle } from "../_lib/policies";
 import { PaymentBadge } from "./MethodMark";
 import { dict } from "../_lib/dict";
 import { href as hrefFor, shelfHref, type Lang } from "../_lib/i18n";
 
-export default function Footer({ site, lang }: { site: RecolteSite; lang: Lang }) {
+export default function Footer({ site, lang, branches }: { site: RecolteSite; lang: Lang; branches: Branch[] }) {
   const t = dict(lang);
   const href = (p: string) => hrefFor(lang, p);
   const contacts = [
@@ -92,6 +95,27 @@ export default function Footer({ site, lang }: { site: RecolteSite; lang: Lang }
           </div>
         )}
       </div>
+      {/* Every House of Senses branch, folded away until asked for */}
+      {branches.length > 0 && (
+        <div className="rs-wrap">
+          <details className="group border-t border-[var(--rs-line)]">
+            <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-8 gap-y-3 py-7 [&::-webkit-details-marker]:hidden">
+              <span className="rs-eyebrow w-full lg:w-auto">{t.branches.title} ({branches.length + 1})</span>
+              <span className="rs-display w-full min-w-0 text-[1.25rem] sm:w-auto sm:flex-1 leading-snug sm:text-[1.5rem]">
+                <BranchNames branches={branches} />
+              </span>
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.9375rem]">
+                <span className="group-open:hidden">{t.branches.show}</span>
+                <span className="hidden group-open:inline">{t.branches.hide}</span>
+                <ChevronDown size={16} className="transition-transform duration-300 group-open:rotate-180" />
+              </span>
+            </summary>
+            <div className="pb-12 pt-3">
+              <BranchList branches={branches} />
+            </div>
+          </details>
+        </div>
+      )}
       <div className="rs-wrap">
         {methods.length > 0 && (
           <div className="border-t border-[var(--rs-line)] py-8">
@@ -107,7 +131,6 @@ export default function Footer({ site, lang }: { site: RecolteSite; lang: Lang }
         )}
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-t border-[var(--rs-line)] py-6 text-xs text-[var(--rs-ink-faint)]">
           <span>© {new Date().getFullYear()} Bonne Saison · {t.footer.brandOf}</span>
-          <span className="rs-italic text-sm">{t.footer.motto}</span>
         </div>
       </div>
     </footer>
