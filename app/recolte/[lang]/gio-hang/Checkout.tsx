@@ -1,5 +1,6 @@
 "use client";
 
+import { isPhone } from "@/app/utils/guestDetails";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -67,7 +68,7 @@ export default function Checkout({ products, checkout }: { products: Fresh[]; ch
     setError(null);
     const form = new FormData(e.currentTarget);
     const get = (k: string) => String(form.get(k) ?? "").trim();
-    if (!/^\+?[0-9 .-]{8,15}$/.test(get("phone"))) {
+    if (!isPhone(get("phone"))) {
       setError(c.badPhone);
       return;
     }

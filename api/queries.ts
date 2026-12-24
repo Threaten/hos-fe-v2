@@ -39,6 +39,9 @@ async function gqlFetch<T>(
   return null;
 }
 
+/** The CMS read the form and refused it */
+class RefusedError extends Error {}
+
 /**
  * Mutation helper – re-throws errors so callers can handle them.
  */
@@ -58,9 +61,11 @@ async function gqlMutate<T>(
       });
       if (!res.ok) throw new Error(`GraphQL request failed: ${res.status}`);
       const json = await res.json();
-      if (json.errors?.length) throw new Error(json.errors[0].message);
+      if (json.errors?.length) throw new RefusedError(json.errors[0].message);
       return json.data as T;
     } catch (err) {
+      // The CMS answered no: asking again through the other address would only send the form twice
+      if (err instanceof RefusedError) throw err;
       lastError = err;
     }
   }
@@ -261,17 +266,6 @@ interface TenantResponse {
 
 interface HomeInformationResponse {
   HomeInformation: HomeInformation;
-}
-
-
-interface CustomerResponse {
-  Customers: {
-    docs: Array<{
-      id: string;
-      customerName: string;
-      customerPhone: string;
-    }>;
-  };
 }
 
 /**
@@ -551,37 +545,14 @@ const GET_HOME_INFORMATION = `
 `;
 
 
-const GET_CUSTOMER = `
-  query getCustomer($customerPhone: String) {
-    Customers(where: { customerPhone: { equals: $customerPhone } }) {
-      docs {
-        id
-        customerName
-        customerPhone
-      }
-    }
-  }
-`;
-
 /**
  * MUTATIONS
  */
 
-const CREATE_CUSTOMER = `
-  mutation CreateCustomer($customerName: String!, $customerPhone: String!) {
-    createCustomer(
-      data: { customerName: $customerName, customerPhone: $customerPhone }
-    ) {
-      id
-      customerName
-      customerPhone
-    }
-  }
-`;
-
 const CREATE_RESERVATION = `
   mutation CreateReservation(
-    $customer: String!
+    $guestName: String!
+    $guestPhone: String!
     $reservationDateTime: String!
     $numberOfGuests: Float!
     $specialRequests: String
@@ -590,7 +561,8 @@ const CREATE_RESERVATION = `
   ) {
     createReservation(
       data: {
-        customer: $customer
+        guestName: $guestName
+        guestPhone: $guestPhone
         reservationDateTime: $reservationDateTime
         numberOfGuests: $numberOfGuests
         specialRequests: $specialRequests
@@ -609,14 +581,16 @@ const CREATE_RESERVATION = `
 
 const CREATE_CONTACT_MESSAGE = `
   mutation CreateContactMessage(
-    $customer: String!
+    $guestName: String!
+    $guestPhone: String!
     $message: String
     $branch: String!
     $status: ContactMessage_status_MutationInput!
   ) {
     createContactMessage(
       data: {
-        customer: $customer
+        guestName: $guestName
+        guestPhone: $guestPhone
         message: $message
         branch: $branch
         status: $status
@@ -624,17 +598,6 @@ const CREATE_CONTACT_MESSAGE = `
       }
     ) {
       id
-      customer {
-        id
-        customerName
-        customerPhone
-      }
-      message
-      branch {
-        id
-        name
-      }
-      status
     }
   }
 `;
@@ -749,36 +712,8 @@ export const fetchFullTimes = async (branchId: string, guests: number, from: str
  */
 
 /**
- * Get customer by phone number
- * @param phone - Customer phone number
- * @returns Promise with customer data or null
- */
-export const getCustomerByPhone = async (phone: string) => {
-  const data = await gqlFetch<CustomerResponse>(GET_CUSTOMER, {
-    customerPhone: phone,
-  });
-  return data?.Customers?.docs?.[0] || null;
-};
-
-/**
- * Create a new customer
- * @param name - Customer name
- * @param phone - Customer phone
- * @returns Promise with created customer data
- */
-export const createCustomer = async (name: string, phone: string) => {
-  const data = await gqlMutate<{
-    createCustomer: { id: string; customerName: string; customerPhone: string };
-  }>(CREATE_CUSTOMER, {
-    customerName: name,
-    customerPhone: phone,
-  });
-  return data?.createCustomer;
-};
-
-/**
  * Create a new reservation
- * @param customerId - Customer ID (from Customers collection)
+ * @param guest - Name and phone number as typed; the CMS finds or makes the customer
  * @param reservationDateTime - ISO date-time string
  * @param numberOfGuests - Number of guests
  * @param specialRequests - Special requests/notes
@@ -796,7 +731,7 @@ const consentLiteral = (c: FormConsent) =>
   `consent: { dataProcessing: ${c.dataProcessing === true}, language: "${c.language === "vi" ? "vi" : "en"}" }`;
 
 export const createReservation = async (
-  customerId: string,
+  guest: { name: string; phone: string },
   reservationDateTime: string,
   numberOfGuests: number,
   specialRequests: string | undefined,
@@ -804,7 +739,8 @@ export const createReservation = async (
   consent: FormConsent,
 ) => {
   return gqlMutate<{ createReservation: { id: string; letterCode?: string | null } }>(CREATE_RESERVATION.replace("__CONSENT__", consentLiteral(consent)), {
-    customer: customerId,
+    guestName: guest.name.trim(),
+    guestPhone: guest.phone.trim(),
     reservationDateTime,
     numberOfGuests,
     specialRequests,
@@ -815,19 +751,20 @@ export const createReservation = async (
 
 /**
  * Create a new contact message
- * @param customerId - Customer ID (from Customers collection)
+ * @param guest - Name and phone number as typed; the CMS finds or makes the customer
  * @param message - Message content
  * @param branchId - Branch/Tenant ID
  * @returns Promise with created contact message data
  */
 export const createContactMessage = async (
-  customerId: string,
+  guest: { name: string; phone: string },
   message: string | undefined,
   branchId: string,
   consent: FormConsent,
 ) => {
   return gqlMutate(CREATE_CONTACT_MESSAGE.replace("__CONSENT__", consentLiteral(consent)), {
-    customer: customerId,
+    guestName: guest.name.trim(),
+    guestPhone: guest.phone.trim(),
     message: message || "",
     branch: branchId,
     status: "Pending",

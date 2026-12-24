@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { API_URL } from "@/app/utils/constants";
 import { format, type Lang } from "@/app/i18n/translate";
+import { isName, isPhone } from "@/app/utils/guestDetails";
 import type { RequestFormText } from "@/app/utils/privacy";
 
 const TYPES = [
@@ -30,8 +31,11 @@ export default function DataRequestForm({ text, lang, branchId }: { text: Reques
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const phone = String(data.get("phone") ?? "").trim();
-    if (!name) return setError(t("Please enter your name."));
+    if (!isName(name)) return setError(t("Please enter your name."));
     if (!phone) return setError(t("Please enter your phone number."));
+    if (!isPhone(phone)) return setError(t("Please enter a valid phone number."));
+    const email = form.elements.namedItem("email");
+    if (email instanceof HTMLInputElement && !email.validity.valid) return setError(t("Please enter a valid email address."));
     setError("");
     setStatus("sending");
     try {

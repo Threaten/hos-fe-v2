@@ -1,4 +1,5 @@
 "use client";
+import { NAME_MAX, isName, isVietnamesePhone } from "@/app/utils/guestDetails";
 import { tidyBreaks } from "@/app/utils/keepNames";
 import AddressText from "@/app/(main)/components/AddressText";
 import React, { useState, useEffect, useRef } from "react";
@@ -67,6 +68,9 @@ function nowInVietnam(): Date {
   const d = new Date(Date.now() + 7 * 3600_000);
   return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
 }
+
+/** The last day that can be booked: a year from today. The CMS refuses later ones too. */
+const lastDay = (today: Date) => new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
 
 function isSameLocalDay(a: Date, b: Date): boolean {
   return (
@@ -172,7 +176,7 @@ function CalendarPicker({
   const isDisabled = (day: number) => {
     const d = new Date(viewYear, viewMonth, day);
     d.setHours(0, 0, 0, 0);
-    if (d < today) return true;
+    if (d < today || d > lastDay(today)) return true;
     if (closedOn(day) || fullOn(day)) return true;
     // Today is closed once the last bookable slot is no longer in the future
     const now = nowInVietnam();
@@ -293,8 +297,6 @@ function CalendarPicker({
 import {
   fetchTenants,
   fetchTenantBySlug,
-  getCustomerByPhone,
-  createCustomer,
   createReservation,
   fetchClosedDays,
   fetchFullTimes,
@@ -508,16 +510,6 @@ const ReservationForm = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [toast, setToast] = useState<Toast | null>(null);
 
-  const validateVietnamesePhone = (phone: string): boolean => {
-    // Vietnamese phone number patterns:
-    // Mobile: 03, 05, 07, 08, 09 + 8 digits
-    // Landline: 02 + 9 digits
-    const mobileRegex = /^(03|05|07|08|09)[0-9]{8}$/;
-    const landlineRegex = /^02[0-9]{9}$/;
-    const cleanPhone = phone.replace(/\s+/g, "");
-    return mobileRegex.test(cleanPhone) || landlineRegex.test(cleanPhone);
-  };
-
   const validateDate = (date: string, time: string): string | null => {
     if (!date) return t("Date is required");
 
@@ -528,6 +520,7 @@ const ReservationForm = ({
     if (selectedDate < today) {
       return t("Date must be today or later");
     }
+    if (selectedDate > lastDay(today)) return t("We take bookings up to a year ahead. Please choose an earlier day.");
 
     const closedRange = closedRangeOn(closed, date);
     if (closedRange) return closedMessage(closedRange, lang);
@@ -553,7 +546,7 @@ const ReservationForm = ({
   };
 
   const validateTime = (time: string, date = formData.date): string | null => {
-    if (!time) return t("Time is required");
+    if (!/^\d{2}:\d{2}$/.test(time)) return t("Time is required");
     const slots = windowFor(date);
 
     const [hours, minutes] = time.split(":").map(Number);
@@ -572,14 +565,14 @@ const ReservationForm = ({
     // Validate name
     if (!formData.name.trim()) {
       newErrors.name = t("Name is required");
-    } else if (formData.name.trim().length < 5) {
-      newErrors.name = t("Name must be at least 5 characters");
+    } else if (!isName(formData.name)) {
+      newErrors.name = t("Please enter your name.");
     }
 
     // Validate phone
     if (!formData.phone.trim()) {
       newErrors.phone = t("Phone number is required");
-    } else if (!validateVietnamesePhone(formData.phone)) {
+    } else if (!isVietnamesePhone(formData.phone)) {
       newErrors.phone = t("Please enter a valid Vietnamese phone number");
     }
 
@@ -601,6 +594,18 @@ const ReservationForm = ({
     return Object.keys(newErrors).length === 0;
   };
 
+  /** Why the CMS refused the booking, in the guest's language; null when it gave no reason we know */
+  const refusedMessage = (message: string): string | null => {
+    if (/already have a booking/i.test(message)) return t("You already have a booking at this time. To change it, please call us.");
+    if (/not taking bookings on this day/i.test(message)) return t("We are not taking bookings on this day. Please choose another day.");
+    if (/not taking bookings now/i.test(message)) return t("This branch is not taking bookings now.");
+    if (/outside our booking hours/i.test(message)) return t("This time is outside our booking hours. Please choose another time.");
+    if (/time has passed/i.test(message)) return t("Please choose a time later than now");
+    if (/too far ahead/i.test(message)) return t("We take bookings up to a year ahead. Please choose an earlier day.");
+    if (/valid phone number/i.test(message)) return t("Please enter a valid Vietnamese phone number");
+    return null;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -613,19 +618,6 @@ const ReservationForm = ({
     setIsSubmitting(true);
 
     try {
-      // First, check if customer exists by phone
-      let customer = await getCustomerByPhone(formData.phone);
-
-      // If customer doesn't exist, create them
-      if (!customer) {
-        customer = await createCustomer(formData.name, formData.phone);
-      }
-
-      // Ensure customer exists
-      if (!customer) {
-        throw new Error("Failed to create or retrieve customer");
-      }
-
       // Find the branch/tenant ID by name
       const selectedTenant = tenants.find((t) => t.name === formData.branch);
       if (!selectedTenant) {
@@ -639,7 +631,7 @@ const ReservationForm = ({
 
       // Now create the reservation with the customer ID
       const created = await createReservation(
-        customer.id,
+        { name: formData.name, phone: formData.phone },
         reservationDateTime,
         formData.quantity,
         formData.notes || undefined,
@@ -679,11 +671,9 @@ const ReservationForm = ({
       const full = /fully booked/i.test(message);
       if (full) setFullCheck((n) => n + 1);
       setToast({
-        message: /not taking bookings/i.test(message)
-          ? message
-          : full
-            ? t("This time has just been fully booked. Please choose another time.")
-            : t("We could not submit the reservation. Please check the details and try again."),
+        message: full
+          ? t("This time has just been fully booked. Please choose another time.")
+          : (refusedMessage(message) ?? t("We could not submit the reservation. Please check the details and try again.")),
         type: "error",
       });
     } finally {
@@ -790,6 +780,7 @@ const ReservationForm = ({
                   value={formData.name}
                   onChange={handleChange}
                   autoComplete="name"
+                  maxLength={NAME_MAX}
                   className="hs-input"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "name-error" : undefined}
@@ -806,6 +797,7 @@ const ReservationForm = ({
                   value={formData.phone}
                   onChange={handleChange}
                   autoComplete="tel"
+                  maxLength={40}
                   inputMode="tel"
                   placeholder="09xx xxx xxx"
                   className="hs-input"
@@ -965,6 +957,7 @@ const ReservationForm = ({
               <textarea
                 id="notes"
                 name="notes"
+                maxLength={1000}
                 value={formData.notes}
                 onChange={handleChange}
                 rows={3}

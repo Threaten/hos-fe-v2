@@ -1,10 +1,9 @@
 "use client";
+import { NAME_MAX, isName, isVietnamesePhone } from "@/app/utils/guestDetails";
 import React, { useState, useEffect } from "react";
 import {
   fetchTenants,
   fetchTenantBySlug,
-  getCustomerByPhone,
-  createCustomer,
   createContactMessage,
   type Tenant,
 } from "@/api/queries";
@@ -125,30 +124,20 @@ const ContactForm = ({
   // Set once the note is sent: the form gives way to a thank-you letter
   const [sent, setSent] = useState<{ name: string; branch: Tenant } | null>(null);
 
-  const validateVietnamesePhone = (phone: string): boolean => {
-    // Vietnamese phone number patterns:
-    // Mobile: 03, 05, 07, 08, 09 + 8 digits
-    // Landline: 02 + 9 digits
-    const mobileRegex = /^(03|05|07|08|09)[0-9]{8}$/;
-    const landlineRegex = /^02[0-9]{9}$/;
-    const cleanPhone = phone.replace(/\s+/g, "");
-    return mobileRegex.test(cleanPhone) || landlineRegex.test(cleanPhone);
-  };
-
   const validateForm = (): boolean => {
     const newErrors: FormErrors = {};
 
     // Validate name
     if (!formData.name.trim()) {
       newErrors.name = t("Name is required");
-    } else if (formData.name.trim().length < 5) {
-      newErrors.name = t("Name must be at least 5 characters");
+    } else if (!isName(formData.name)) {
+      newErrors.name = t("Please enter your name.");
     }
 
     // Validate phone
     if (!formData.phone.trim()) {
       newErrors.phone = t("Phone number is required");
-    } else if (!validateVietnamesePhone(formData.phone)) {
+    } else if (!isVietnamesePhone(formData.phone)) {
       newErrors.phone = t("Please enter a valid Vietnamese phone number");
     }
 
@@ -171,29 +160,16 @@ const ContactForm = ({
     setIsSubmitting(true);
 
     try {
-      // Step 1: Check if customer exists
-      let customer = await getCustomerByPhone(formData.phone);
-
-      // Step 2: Create customer if doesn't exist
-      if (!customer) {
-        customer = await createCustomer(formData.name, formData.phone);
-      }
-
-      // Step 3: Ensure customer exists
-      if (!customer) {
-        throw new Error("Failed to create or retrieve customer");
-      }
-
-      // Step 4: Find the selected tenant
+      // Find the selected tenant
       const selectedTenant = tenants.find((t) => t.name === formData.branch);
 
       if (!selectedTenant) {
         throw new Error("Selected branch not found");
       }
 
-      // Step 5: Create contact message
+      // Create contact message
       await createContactMessage(
-        customer.id,
+        { name: formData.name, phone: formData.phone },
         formData.message,
         selectedTenant.id,
         { dataProcessing: consentShown, language: lang },
@@ -300,6 +276,7 @@ const ContactForm = ({
                   value={formData.name}
                   onChange={handleChange}
                   autoComplete="name"
+                  maxLength={NAME_MAX}
                   className="hs-input"
                   aria-invalid={!!errors.name}
                   aria-describedby={errors.name ? "name-error" : undefined}
@@ -316,6 +293,7 @@ const ContactForm = ({
                   value={formData.phone}
                   onChange={handleChange}
                   autoComplete="tel"
+                  maxLength={40}
                   inputMode="tel"
                   placeholder="09xx xxx xxx"
                   className="hs-input"
@@ -350,6 +328,7 @@ const ContactForm = ({
                 <textarea
                   id="message"
                   name="message"
+                  maxLength={2000}
                   value={formData.message}
                   onChange={handleChange}
                   rows={4}
